@@ -562,6 +562,42 @@
     }
   }
   .print-section-banner { display: none; }
+
+  /* ============ Glosario ============ */
+  .gl {
+    cursor: help;
+    text-decoration: underline dotted var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    border-radius: 2px;
+  }
+  .gl:hover, .gl:focus-visible { background: var(--accent-soft); }
+  .gl-pop {
+    position: fixed; z-index: 100;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    padding: 12px 14px;
+    box-shadow: 4px 4px 0 var(--hl-yellow);
+    font-size: 15px; line-height: 1.5;
+  }
+  .gl-pop[hidden] { display: none; }
+  .gl-pop-term { display: flex; flex-direction: column; margin-bottom: 6px; }
+  .gl-pop-term strong { font: 800 18px/1.2 var(--font-display); }
+  .gl-pop-term span { color: var(--ink-muted); font-weight: 600; font-size: 14px; }
+  .gl-pop p { margin: 0 0 8px; }
+  .gl-pop-link { background: none; border: 0; padding: 0; color: var(--accent); font: 600 14px var(--font-sans); cursor: pointer; text-decoration: underline; }
+  .gl-list { margin: 0 0 8px; }
+  .gl-list dt { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; scroll-margin-top: 90px; }
+  .gl-list dt strong { font: 800 18px/1.2 var(--font-display); background: var(--hl-yellow); padding: 0 6px; border-radius: 3px 8px 3px 9px; color: var(--ink); }
+  :root[data-theme="dark"] .gl-list dt strong { color: #fff; }
+  .gl-list dt span { font-weight: 700; color: var(--ink-muted); }
+  .gl-list dd { margin: 4px 0 0; max-width: 72ch; }
+  .gl-flash { animation: gl-flash 1.6s ease-out; }
+  @keyframes gl-flash { 0%, 40% { background: var(--accent-soft); } 100% { background: transparent; } }
+  .tab-btn[data-tab="tab-glosario"].active { box-shadow: inset 0 4px 0 var(--ink-muted); }
+  @media print { .gl { text-decoration: none; } .gl-pop { display: none !important; } }
 </style>
 </head>
 <body>
@@ -595,6 +631,7 @@
         <button class="tab-btn" data-tab="tab-teoria">2. Teoría (UT I–V)</button>
         <button class="tab-btn" data-tab="tab-practica">3. Práctica y Modelos</button>
         <button class="tab-btn" data-tab="tab-quiz">4. Entrenador Final</button>
+        <button class="tab-btn" data-tab="tab-glosario">Glosario de siglas</button>
       </div>
       <div class="search-wrap">
         <input type="search" id="global-search" class="search-input" placeholder="Buscar tema, fórmula, CYK, traverse...">
@@ -2100,6 +2137,15 @@ A → SS | d              B → A[e]
     </div>
   </section>
 
+  <section id="tab-glosario" class="tab-panel">
+    <div class="print-section-banner">GLOSARIO DE SIGLAS</div>
+    <div class="card">
+      <h2>Glosario de siglas</h2>
+      <p>Todas las siglas y términos de la cátedra que aparecen en la guía. En el resto de las pestañas, las palabras subrayadas con puntos muestran su significado: pasá el mouse o tocalas en el celular.</p>
+      <div id="glossary-list"></div>
+    </div>
+  </section>
+
   <footer class="footer-note">
     Sintaxis y Semántica de los Lenguajes · UTN-FRRe (Cátedra Ing. Gabriela Tomaselli) · Consolidado de apuntes oficiales (SSL1/2/3, SSL.pdf, Guía 2025) y exámenes 2000–2026.
   </footer>
@@ -2353,6 +2399,196 @@ A → SS | d              B → A[e]
   }
   renderQuiz();
   updateQuizScore();
+})();
+</script>
+<script>
+/* ===== GLOSARIO + TOOLTIPS ===== */
+(function () {
+  const GLOSSARY = [
+    // General
+    { t: 'UT', g: 'General', full: 'Unidad Temática', def: 'Las unidades del programa: UT I Introducción, UT II Lingüística Matemática, UT III Autómatas Finitos, UT IV Autómatas Pushdown y GLC, UT V Máquinas de Turing.' },
+    { t: '1P', g: 'General', full: 'Primer parcial', def: 'Cubre las primeras unidades (strings, gramáticas, máquinas de estados finitos, AEF, ER).' },
+    { t: '2P', g: 'General', full: 'Segundo parcial', def: 'Cubre la UT IV: APD, construcción de GLC, simplificación de gramáticas y formas canónicas.' },
+    { t: 'MC', g: 'General', full: 'Multiple choice', def: 'Pregunta de opción múltiple. En el teórico suelen valer 2 puntos cada una.' },
+    { t: 'V/F', g: 'General', full: 'Verdadero o falso', def: 'Afirmaciones para marcar como verdaderas o falsas. El banco se repite mucho entre finales.' },
+    { t: 'λ', g: 'General', full: 'Lambda: el string vacío', def: 'El string de longitud 0. Una "transición λ" es un cambio de estado sin leer nada; una "producción λ" es A → λ.' },
+    // UT II
+    { t: 'NT', g: 'UT II · Gramáticas', full: 'No terminal', def: 'Símbolo "variable" de una gramática (A, B, Σ…). Se reemplaza usando las producciones hasta que solo quedan terminales.' },
+    { t: 'GLC', g: 'UT II · Gramáticas', full: 'Gramática Libre de Contexto (tipo 2)', def: 'Cada producción tiene un solo no terminal a la izquierda: A → α. Se reconoce con un APD. Ej: S → aSb | ab genera aⁿbⁿ.' },
+    { t: 'GSC', g: 'UT II · Gramáticas', full: 'Gramática Sensible al Contexto (tipo 1)', def: 'Producciones φAψ → φωψ: A solo se puede reemplazar si está rodeada por φ y ψ. Se reconoce con un ALA.' },
+    { t: 'ALA', g: 'UT II · Gramáticas', full: 'Autómata Linealmente Acotado', def: 'La máquina que reconoce los lenguajes tipo 1 (los de las GSC) en la jerarquía de Chomsky.' },
+    { t: 'GR', g: 'UT II · Gramáticas', full: 'Gramática Regular (tipo 3)', def: 'La más simple de Chomsky. Puede ser lineal por derecha (GRLD) o por izquierda (GRLI). Equivale a un AEF y a una ER.' },
+    { t: 'GRLD', g: 'UT II · Gramáticas', full: 'Gramática Regular Lineal por Derecha', def: 'Producciones A → aB o A → a: el no terminal queda a la derecha. Se pasa a AEF y viceversa con la Tabla 1/2 de UT III.' },
+    { t: 'GRLI', g: 'UT II · Gramáticas', full: 'Gramática Regular Lineal por Izquierda', def: 'Producciones A → Ba o A → a: el no terminal queda a la izquierda. Muy tomado en 2025–2026 (GRLI ↔ AEF).' },
+    // UT III
+    { t: 'MEF', g: 'UT III · Autómatas finitos', full: 'Máquina de Estados Finitos', def: 'Autómata con entrada y salida y una cantidad finita de estados. Las dos variantes son Mt (Mealy) y Ms (Moore).' },
+    { t: 'Mt', g: 'UT III · Autómatas finitos', full: 'Máquina con salida asociada a la transición (Mealy)', def: 'Mt = (Q, S, R, f, g, q_I). La salida g depende del estado actual y del símbolo leído.' },
+    { t: 'Ms', g: 'UT III · Autómatas finitos', full: 'Máquina con salida asociada al estado (Moore)', def: 'Ms = (Q, S, R, f, h, q_I). La salida h depende solo del estado al que se llega.' },
+    { t: 'AEF', g: 'UT III · Autómatas finitos', full: 'Aceptor de Estados Finitos', def: 'Autómata que lee un string y al final dice "acepto" o "no acepto". Es una 5-tupla. Puede ser no determinístico. Reconoce lenguajes regulares.' },
+    { t: 'AEFD', g: 'UT III · Autómatas finitos', full: 'AEF Determinístico', def: 'Desde cada estado, con cada símbolo, va a exactamente un estado. Se obtiene de un AEF con la construcción de subconjuntos.' },
+    { t: 'AEF-λ', g: 'UT III · Autómatas finitos', full: 'AEF con transiciones λ', def: 'Puede cambiar de estado sin leer ningún símbolo. Se pasa a AEF usando la λ-clausura de cada estado.' },
+    { t: 'AFD', g: 'UT III · Autómatas finitos', full: 'Autómata Finito Determinístico', def: 'Nombre que usan los libros para lo que la cátedra llama AEFD.' },
+    { t: 'ER', g: 'UT III · Autómatas finitos', full: 'Expresión Regular', def: 'Fórmula con unión (∪), concatenación y clausura (*) que describe un lenguaje regular. Ej: (a ∪ b)*ab = strings que terminan en ab.' },
+    // UT IV
+    { t: 'APD', g: 'UT IV · Pushdown y GLC', full: 'Aceptor Push-Down (autómata con pila)', def: 'Es una 6-tupla. Tiene una pila además de los estados, por eso puede "contar" (ej. aⁿbⁿ). Reconoce los lenguajes de las GLC.' },
+    { t: 'APDP', g: 'UT IV · Pushdown y GLC', full: 'APD Propio', def: 'Un APD sin instrucciones impropias. Se obtiene agregando y borrando instrucciones a cualquier APD, y es el punto de partida para sacar la GLC (Tabla 2).' },
+    { t: 'APD2P', g: 'UT IV · Pushdown y GLC', full: 'APD de dos pilas', def: 'Variante con dos pilas. Solo aparece en finales viejos (2013).' },
+    { t: 'SCAN', g: 'UT IV · Pushdown y GLC', full: 'Instrucción scan del APD', def: 'Lee el próximo símbolo de la cinta de entrada y salta al estado indicado para ese símbolo.' },
+    { t: 'WRITE', g: 'UT IV · Pushdown y GLC', full: 'Instrucción write del APD', def: 'Almacena (apila) un símbolo en la pila.' },
+    { t: 'READ', g: 'UT IV · Pushdown y GLC', full: 'Instrucción read del APD', def: 'Lee y saca el símbolo del tope de la pila, y salta según cuál era.' },
+    { t: 'traverse', g: 'UT IV · Pushdown y GLC', full: 'Traverse (conjunto traverse)', def: 'Secuencia de movimientos de un APDP que lee un string y deja la pila igual que al principio, sin bajar nunca de esa altura. T(q,q\') son los strings leídos así de q a q\'. Cada T(q,q\') se vuelve un no terminal de la GLC.', alias: ['Traverse', 'TRAVERSE'] },
+    { t: 'handle', g: 'UT IV · Pushdown y GLC', full: 'Handle (mango)', def: 'El primer símbolo del lado derecho de una producción: en A → xα, el handle es x.', alias: ['Handle'] },
+    { t: 'GBC', g: 'UT IV · Pushdown y GLC', full: 'Gramática Bien Conformada', def: 'Forma canónica de GLC: cada producción (salvo las de Σ) es A → α con |α| > 1 o α un terminal. Un string de longitud n se deriva en como máximo 2n pasos.' },
+    { t: 'GFN', g: 'UT IV · Pushdown y GLC', full: 'Gramática en Forma Normal (de Chomsky)', def: 'Producciones A → BC o A → a. Un string de longitud n se deriva en exactamente 2n pasos (según el apunte). Es la que usa CYK.', alias: ['FN', 'FNC'] },
+    { t: 'GFS', g: 'UT IV · Pushdown y GLC', full: 'Gramática en Forma Stándard (Normal de Greibach)', def: 'Cada producción empieza con un terminal: A → aα. Un string de longitud n se deriva en como máximo n+1 pasos.', alias: ['FS', 'FNG'] },
+    { t: 'CYK', g: 'UT IV · Pushdown y GLC', full: 'Algoritmo Cocke-Younger-Kasami', def: 'Con una gramática en Forma Normal, arma una tabla triangular para decidir si un string pertenece al lenguaje.' },
+    { t: 'LL(1)', g: 'UT IV · Pushdown y GLC', full: 'Analizador LL(1)', def: 'Analizador descendente: lee de izquierda a derecha (L), arma la derivación por izquierda (L) y mira 1 símbolo por adelantado.', alias: ['LL'] },
+    { t: 'LR', g: 'UT IV · Pushdown y GLC', full: 'Analizador LR', def: 'Analizador ascendente: lee de izquierda a derecha y arma la derivación por derecha al revés. Describe más lenguajes que LL. El más poderoso es el LR canónico.' },
+    { t: 'SLR', g: 'UT IV · Pushdown y GLC', full: 'LR simple', def: 'La variante más débil de LR.' },
+    { t: 'LALR', g: 'UT IV · Pushdown y GLC', full: 'LR con look-ahead', def: 'Variante intermedia entre SLR y LR canónico.' },
+    // UT V
+    { t: 'MT', g: 'UT V · Turing', full: 'Máquina de Turing', def: 'Cinta infinita que puede leer y escribir, moviéndose a izquierda (L), derecha (R) o quedándose (S). Reconoce los lenguajes tipo 0. Termina en h_a (acepta) o h_r (rechaza), que no pertenecen a Q.' },
+  ];
+
+  const LETTER = 'A-Za-zÁÉÍÓÚÜáéíóúüÑñ0-9';
+  const byKey = new Map();
+  GLOSSARY.forEach(e => { [e.t, ...(e.alias || [])].forEach(k => byKey.set(k, e)); });
+  const keys = [...byKey.keys()].sort((a, b) => b.length - a.length)
+    .map(k => k.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'));
+  const RE = new RegExp(`(?<![${LETTER}])(${keys.join('|')})(?![${LETTER}])`, 'g');
+  const SKIP = 'button, summary, input, textarea, script, style, pre, svg, code, .cloze-blank, .gl, h1, .badge, #tab-glosario, .print-section-banner, .subnav, footer';
+  const SCOPE = '.quiz-card, details, .card';
+
+  function annotate(rootEl) {
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        RE.lastIndex = 0;
+        return RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const scope = n.parentElement.closest(SCOPE) || document.body;
+      scope._glSeen = scope._glSeen || new Set();
+      const text = n.nodeValue;
+      const frag = document.createDocumentFragment();
+      let last = 0, m, changed = false;
+      RE.lastIndex = 0;
+      while ((m = RE.exec(text))) {
+        const entry = byKey.get(m[1]);
+        if (scope._glSeen.has(entry.t)) continue;
+        scope._glSeen.add(entry.t);
+        frag.append(text.slice(last, m.index));
+        const s = document.createElement('span');
+        s.className = 'gl';
+        s.tabIndex = 0;
+        s.dataset.term = entry.t;
+        s.setAttribute('role', 'button');
+        s.setAttribute('aria-label', `${m[1]}: ${entry.full}`);
+        s.textContent = m[1];
+        frag.append(s);
+        last = m.index + m[1].length;
+        changed = true;
+      }
+      if (!changed) return;
+      frag.append(text.slice(last));
+      n.replaceWith(frag);
+    });
+  }
+
+  /* Popover */
+  const pop = document.createElement('div');
+  pop.className = 'gl-pop';
+  pop.setAttribute('role', 'tooltip');
+  pop.hidden = true;
+  document.body.append(pop);
+  let current = null;
+
+  function show(el) {
+    const e = byKey.get(el.dataset.term);
+    if (!e) return;
+    current = el;
+    shownAt = window.scrollY;
+    pop.innerHTML = '';
+    const h = document.createElement('div'); h.className = 'gl-pop-term';
+    const t = document.createElement('strong'); t.textContent = e.t;
+    const f = document.createElement('span'); f.textContent = e.full;
+    h.append(t, f);
+    const d = document.createElement('p'); d.textContent = e.def;
+    const a = document.createElement('button'); a.type = 'button'; a.className = 'gl-pop-link'; a.textContent = 'Ver todo el glosario';
+    a.addEventListener('click', () => { hide(); openGlossary(e.t); });
+    pop.append(h, d, a);
+    pop.hidden = false;
+    const r = el.getBoundingClientRect();
+    const w = Math.min(320, window.innerWidth - 24);
+    pop.style.width = w + 'px';
+    let left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+    pop.style.left = left + 'px';
+    const below = r.bottom + 8;
+    const ph = pop.offsetHeight;
+    pop.style.top = (below + ph > window.innerHeight - 8 ? Math.max(8, r.top - ph - 8) : below) + 'px';
+  }
+  function hide() { pop.hidden = true; current = null; }
+
+  const hoverable = matchMedia('(hover: hover)').matches;
+  let hideTimer;
+  document.addEventListener('mouseover', ev => {
+    if (!hoverable) return;
+    const el = ev.target.closest('.gl');
+    if (el) { clearTimeout(hideTimer); show(el); }
+    else if (ev.target.closest('.gl-pop')) clearTimeout(hideTimer);
+    else if (current) { hideTimer = setTimeout(hide, 180); }
+  });
+  document.addEventListener('click', ev => {
+    const el = ev.target.closest('.gl');
+    if (el) { ev.preventDefault(); ev.stopPropagation(); current === el && !hoverable ? hide() : show(el); return; }
+    if (!ev.target.closest('.gl-pop')) hide();
+  }, true);
+  document.addEventListener('focusin', ev => { const el = ev.target.closest && ev.target.closest('.gl'); if (el) show(el); });
+  document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape') hide();
+    if ((ev.key === 'Enter' || ev.key === ' ') && document.activeElement.classList.contains('gl')) { ev.preventDefault(); show(document.activeElement); }
+  });
+  let shownAt = 0;
+  window.addEventListener('scroll', () => { if (current && Math.abs(window.scrollY - shownAt) > 60) hide(); }, { passive: true });
+
+  /* Pestaña Glosario */
+  const list = document.getElementById('glossary-list');
+  const groups = [...new Set(GLOSSARY.map(e => e.g))];
+  groups.forEach(g => {
+    const h = document.createElement('h3'); h.textContent = g;
+    const dl = document.createElement('dl'); dl.className = 'gl-list';
+    GLOSSARY.filter(e => e.g === g).forEach(e => {
+      const dt = document.createElement('dt'); dt.id = 'gl-' + e.t.replace(/[^A-Za-z0-9]/g, '_');
+      const term = document.createElement('strong'); term.textContent = e.t;
+      const full = document.createElement('span'); const alts = (e.alias || []).filter(x => x.toLowerCase() !== e.t.toLowerCase());
+      full.textContent = e.full + (alts.length ? ` (también ${alts.join(', ')})` : '');
+      dt.append(term, full);
+      const dd = document.createElement('dd'); dd.textContent = e.def;
+      dl.append(dt, dd);
+    });
+    list.append(h, dl);
+  });
+
+  function openGlossary(term) {
+    const btn = document.querySelector('.tab-btn[data-tab="tab-glosario"]');
+    btn && btn.click();
+    const target = document.getElementById('gl-' + term.replace(/[^A-Za-z0-9]/g, '_'));
+    if (target) setTimeout(() => {
+      target.scrollIntoView({ block: 'center' });
+      target.classList.add('gl-flash');
+      setTimeout(() => target.classList.remove('gl-flash'), 1600);
+    }, 60);
+  }
+
+  annotate(document.querySelector('.app-shell'));
+  new MutationObserver(muts => {
+    muts.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && !n.closest('.gl-pop')) annotate(n); }));
+  }).observe(document.querySelector('.app-shell'), { childList: true, subtree: true });
 })();
 </script>
 </body>
