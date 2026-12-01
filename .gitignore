@@ -1,0 +1,8 @@
+# Directorio interno de skills del entorno local
+skills/
+
+# Archivos de sistema / metadata
+.DS_Store
+Thumbs.db
+.picasa.ini
+.picasaoriginals/

@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Definitiva de Final — Sintaxis y Semántica de los Lenguajes (UTN-FRRe)</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --surface-alt: #f2f0eb;
+    --surface-code: #f5f4f0;
+    --border: #e4e1d8;
+    --border-strong: #cbc6b8;
+    --ink: #18181b;
+    --ink-muted: #52525b;
+    --ink-soft: #71717a;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --siosi: #be123c;
+    --siosi-bg: #fff1f2;
+    --siosi-border: #fecdd3;
+    --alta: #b45309;
+    --alta-bg: #fffbeb;
+    --alta-border: #fde68a;
+    --media: #047857;
+    --media-bg: #ecfdf5;
+    --media-border: #a7f3d0;
+    --comp: #475569;
+    --comp-bg: #f1f5f9;
+    --comp-border: #cbd5e1;
+    --shadow: 0 1px 2px rgba(24,24,27,0.05), 0 4px 12px rgba(24,24,27,0.04);
+    --radius: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #111215;
+    --surface: #181a1f;
+    --surface-alt: #20232a;
+    --surface-code: #14161a;
+    --border: #2a2e38;
+    --border-strong: #3d4352;
+    --ink: #f4f4f5;
+    --ink-muted: #a1a1aa;
+    --ink-soft: #71717a;
+    --accent: #60a5fa;
+    --accent-soft: #172554;
+    --accent-border: #1e3a8a;
+    --siosi: #fb7185;
+    --siosi-bg: #3b0d19;
+    --siosi-border: #881337;
+    --alta: #fbbf24;
+    --alta-bg: #332106;
+    --alta-border: #78350f;
+    --media: #34d399;
+    --media-bg: #062e22;
+    --media-border: #065f46;
+    --comp: #94a3b8;
+    --comp-bg: #1e293b;
+    --comp-border: #334155;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 16px 56px;
+  }
+
+  /* Header */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    max-width: 72ch;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--surface-alt); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+
+  /* Progress Bar */
+  .progress-strip {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 16px;
+    align-items: center;
+  }
+  .progress-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .progress-meta strong { color: var(--ink); }
+  .progress-track {
+    grid-column: 1 / -1;
+    height: 8px;
+    background: var(--surface-alt);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--media));
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+
+  /* Navigation Bar */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    padding: 10px 0 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .search-wrap {
+    flex: 1 1 200px;
+    max-width: 300px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13.5px;
+  }
+  .search-input:focus { outline: 2px solid var(--accent-border); border-color: var(--accent); }
+
+  /* Panels */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Cards & Typography */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-tight { padding: 14px 18px; }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 1.28rem;
+    letter-spacing: -0.015em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  h4 {
+    margin: 14px 0 6px;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .b-siosi { background: var(--siosi-bg); color: var(--siosi); border-color: var(--siosi-border); }
+  .b-alta { background: var(--alta-bg); color: var(--alta); border-color: var(--alta-border); }
+  .b-media { background: var(--media-bg); color: var(--media); border-color: var(--media-border); }
+  .b-comp { background: var(--comp-bg); color: var(--comp); border-color: var(--comp-border); }
+  .b-unit { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+
+  /* Formal definition & alert boxes */
+  .def-box {
+    background: var(--surface-code);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin: 10px 0 14px;
+  }
+  .def-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .trap-box {
+    background: var(--siosi-bg);
+    border: 1px solid var(--siosi-border);
+    border-left: 4px solid var(--siosi);
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin: 10px 0 14px;
+    font-size: 14px;
+  }
+  .trap-box strong.trap-head { color: var(--siosi); }
+  .tip-box {
+    background: var(--media-bg);
+    border: 1px solid var(--media-border);
+    border-left: 4px solid var(--media);
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin: 10px 0 14px;
+    font-size: 14px;
+  }
+  .tip-box strong.tip-head { color: var(--media); }
+  .warn-box {
+    background: var(--alta-bg);
+    border: 1px solid var(--alta-border);
+    border-left: 4px solid var(--alta);
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin: 10px 0 14px;
+    font-size: 14px;
+  }
+
+  .math, code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--surface-alt);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  pre.formula {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.55;
+    background: var(--surface-code);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    overflow-x: auto;
+    margin: 8px 0 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* Grids & Tables */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .kpi {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .kpi-num {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .kpi-lbl {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 10px 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.8px;
+  }
+  th, td {
+    padding: 9px 11px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ink-muted);
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .bar-cell { min-width: 90px; }
+  .freq-bar {
+    height: 8px;
+    background: var(--surface-alt);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .freq-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+  }
+
+  /* Unit pill bar */
+  .subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .subnav a, .pill-filter {
+    text-decoration: none;
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-muted);
+    cursor: pointer;
+  }
+  .subnav a:hover, .pill-filter:hover { color: var(--ink); background: var(--surface-alt); }
+  .pill-filter.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+  /* Accordions */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  summary {
+    padding: 12px 15px;
+    font-weight: 650;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface-alt);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "▾";
+    font-size: 14px;
+    color: var(--ink-muted);
+    transition: transform 0.15s;
+  }
+  details[open] summary::after { transform: rotate(180deg); }
+  .details-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 7px;
+    background: var(--surface);
+    cursor: pointer;
+  }
+  .check-item:hover { background: var(--surface-alt); }
+  .check-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--media);
+    cursor: pointer;
+  }
+  .check-item.done .check-text {
+    text-decoration: line-through;
+    color: var(--ink-soft);
+  }
+
+  /* Quiz styles */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .quiz-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .quiz-q {
+    font-weight: 650;
+    margin-bottom: 10px;
+    font-size: 14.8px;
+  }
+  .quiz-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .quiz-opt {
+    text-align: left;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13.8px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .quiz-opt:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--accent); }
+  .quiz-opt.correct { background: var(--media-bg); border-color: var(--media); color: var(--ink); font-weight: 600; }
+  .quiz-opt.wrong { background: var(--siosi-bg); border-color: var(--siosi); color: var(--ink); }
+  .quiz-exp {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    border-left: 3px solid var(--accent);
+    font-size: 13.5px;
+  }
+  .quiz-exp.show { display: block; }
+
+  .cloze-blank {
+    display: inline-block;
+    min-width: 80px;
+    padding: 1px 8px;
+    border-bottom: 2px dashed var(--accent);
+    background: var(--accent-soft);
+    color: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s, background 0.15s;
+    font-weight: 700;
+  }
+  .cloze-blank.revealed {
+    color: var(--accent);
+    border-bottom-style: solid;
+  }
+
+  .svg-wrap {
+    margin: 12px 0;
+    padding: 12px;
+    background: var(--surface-code);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+
+  .search-hit { outline: 2px solid var(--alta); }
+  .hidden-by-search { display: none !important; }
+
+  .footer-note {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  /* Print / PDF styles */
+  @media print {
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f4f4f5;
+      --surface-code: #f8f8f9;
+      --border: #d4d4d8;
+      --ink: #111111;
+      --ink-muted: #444444;
+    }
+    body { font-size: 9.2pt; line-height: 1.38; background: #fff; color: #111; }
+    .app-shell { max-width: 100%; padding: 0; }
+    .nav-bar, .hero-actions, .progress-strip, .subnav, .quiz-controls, .no-print { display: none !important; }
+    .tab-panel { display: block !important; page-break-before: always; }
+    #tab-mapa { page-break-before: auto; }
+    @page { margin: 11mm; }
+    .card {
+      box-shadow: none !important;
+      border: 1px solid #d4d4d8;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      break-inside: auto;
+      page-break-inside: auto;
+    }
+    .def-box, .trap-box, .tip-box, .warn-box, .quiz-card, tr, .svg-wrap {
+      box-shadow: none !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    details { border: 1px solid #d4d4d8; }
+    details:not([open]) .details-body { display: block !important; }
+    summary::after { display: none; }
+    .cloze-blank { color: #1d4ed8 !important; border-bottom-style: solid !important; }
+    .quiz-exp { display: block !important; margin-top: 4px; padding: 5px 8px; font-size: 8.6pt; }
+    .quiz-card { padding: 8px 10px; margin-bottom: 7px; }
+    .quiz-opt { padding: 3px 7px; font-size: 8.6pt; }
+    .quiz-opts { gap: 3px; }
+    .print-section-banner {
+      display: block !important;
+      font-size: 15pt;
+      font-weight: 800;
+      color: #1d4ed8;
+      border-bottom: 2px solid #1d4ed8;
+      padding-bottom: 4px;
+      margin: 12px 0 12px;
+    }
+  }
+  .print-section-banner { display: none; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">UTN — Facultad Regional Resistencia · Ing. en Sistemas · Cátedra Ing. Gabriela Tomaselli</div>
+        <h1>Guía Completa de Final: Sintaxis y Semántica de los Lenguajes</h1>
+        <p class="subtitle">Teoría formal verbatim (UT I a UT V), práctica con recetas paso a paso, banco de parciales y finales 2000–2026 (4 Drives + Guía 2025 + Apuntes Oficiales), ranking real por frecuencia y entrenador interactivo.</p>
+      </div>
+      <div class="hero-actions no-print">
+        <button class="btn" id="btn-theme" title="Cambiar tema claro/oscuro">🌓 Tema</button>
+        <button class="btn btn-primary" onclick="window.print()" title="Imprimir o guardar como PDF">🖨️ Imprimir / PDF</button>
+      </div>
+    </div>
+    <div class="progress-strip no-print">
+      <div class="progress-meta">
+        <span>Progreso checklist: <strong id="prog-count">0 / 0</strong> (<strong id="prog-pct">0%</strong>)</span>
+        <span>Entrenador teoría: <strong id="quiz-score-top">0 / 0</strong></span>
+      </div>
+      <button class="btn" id="btn-reset-prog" style="font-size:12px;padding:4px 9px;">Reiniciar progreso</button>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>
+  </header>
+
+  <nav class="nav-bar no-print">
+    <div class="nav-row">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-mapa">1. Mapa y Ranking</button>
+        <button class="tab-btn" data-tab="tab-teoria">2. Teoría (UT I–V)</button>
+        <button class="tab-btn" data-tab="tab-practica">3. Práctica y Modelos</button>
+        <button class="tab-btn" data-tab="tab-quiz">4. Entrenador Final</button>
+      </div>
+      <div class="search-wrap">
+        <input type="search" id="global-search" class="search-input" placeholder="Buscar tema, fórmula, CYK, traverse...">
+      </div>
+    </div>
+  </nav>
+  <!-- =========================================================
+       TAB 1: MAPA DEL FINAL, CRONOGRAMA Y RANKING
+       ========================================================= -->
+  <section id="tab-mapa" class="tab-panel active">
+    <div class="print-section-banner">SECCIÓN 1 — MAPA DEL FINAL, RANKING DE FRECUENCIAS Y PLAN DE ESTUDIO</div>
+
+    <div class="card">
+      <h2>Cómo es realmente el Examen Final en UTN-FRRe</h2>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="kpi">
+          <div class="kpi-num">5 Unidades</div>
+          <div class="kpi-lbl">UT I Intro · UT II Lingüística · UT III AF y LR · UT IV APD y GLC · UT V Turing</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">60% + Filtro</div>
+          <div class="kpi-lbl">En finales recientes: primero Práctica (mín. 5 pts en c/problema de diseño) → después Teoría.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">~60 Exámenes</div>
+          <div class="kpi-lbl">Analizados entre 4 Drives (2000–2026), Guía 2025 y apuntes oficiales SSL1/2/3.</div>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <strong class="trap-head">REGLA FILTRO EN FINALES (2023–2026):</strong> En los finales recientes (ej. 02/03/2023, 05/04/2023) y en los 2dos parciales 2024–2026 la hoja aclara explícitamente:
+        <br>• <em>"Para aprobar el examen, y rendir la Teoría en caso que corresponda, se requiere obtener un mínimo de 5 puntos en cada una de las preguntas 4 y 5, consistentes en problemas de diseño."</em> (En 2P 2025/2026: mínimo 8–10 pts en el ejercicio de diseño de APD).
+        <br>• <em>"En los problemas de diseño NO SE DEBEN utilizar los procedimientos de construcción de gramáticas a partir de máquinas o viceversa."</em>
+      </div>
+
+      <div class="grid-2">
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Estructura típica del Final PRÁCTICO (50 pts)</div>
+          <ol style="margin-bottom:0;">
+            <li><strong>(10 pts) Algoritmo UT III:</strong> AEF-λ → AEF/AEFD, o Minimizar AEF/Mealy, o Sistema de ecuaciones → ER, o GRLI/GRLD ↔ AEF.</li>
+            <li><strong>(10–15 pts) Algoritmo UT IV:</strong> GLC → APD Propio (con W expandidos), o APDP → GLC, o APD → APDP, o Inútiles/No generativas/λ, o GFN + <strong>CYK</strong>, o Forma Stándard.</li>
+            <li><strong>(5–10 pts) Punto corto / segundo algoritmo:</strong> ER a partir de lenguaje o ER → AEF-λ, o segundo procedimiento de UT III/IV.</li>
+            <li><strong>(10–15 pts) DISEÑO 1 (FILTRO):</strong> Diseñar Gramática del tipo más simple posible (Regular o GLC) <em>o</em> AEFD (modular / subcadena única / ADN / restricciones).</li>
+            <li><strong>(15–20 pts) DISEÑO 2 (FILTRO):</strong> Diseñar APD + programa (lenguaje con índices o problema aplicado tipo Pikachu / Charmander / estructuras <code>si-sino-mientras</code>) o máquina + gramática para un mismo L.</li>
+          </ol>
+        </div>
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Estructura típica del Final TEÓRICO (50 pts)</div>
+          <ol style="margin-bottom:0;">
+            <li><strong>(10–14 pts) Desarrollo formal + "con sus palabras":</strong> 1 o 2 definiciones fuertes (ej. Derivación por izquierda y ambigüedad; Configuración inicial/final APD; Producciones inútiles + marcados T y Σ; GFN vs GFS; APD vs AEF; Tipo 1 vs Tipo 2).</li>
+            <li><strong>(6–8 pts) Verdadero/Falso o "Encontrá UN error y corregí":</strong> Banco muy estable (Chomsky, analizador léxico vs sintáctico, enfoque generativo vs analítico, suficiencia, definición de GBC, 4 formas de traverse, factorización por izquierda).</li>
+            <li><strong>(6–12 pts) Completar Tabla o Proposición:</strong> Tabla 1/2 UT III (GRLD ↔ AEF), Proposición 2 (ecuaciones de conjuntos), Tabla 1/2 UT IV (APD ↔ GLC), o Definición de Traverse / Tabla de equivalencia fuerte.</li>
+            <li><strong>(10–20 pts) Multiple Choice (2 pts c/u):</strong> 5 a 10 preguntas ultra repetidas que cubren UT I–V (incluye 1–2 preguntas de <strong>Máquina de Turing</strong>: δ, configuración inicial, aceptación, ha/hr).</li>
+            <li><strong>(Opcional, muy 2023–2024) Clasificar 3 lenguajes:</strong> Indicar el tipo más simple de gramática (T1/T2/T3) y justificar.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- RANKING TEORIA -->
+    <div class="card">
+      <h2>Ranking de TEORÍA — Qué tenés que llevar SÍ O SÍ</h2>
+      <p>Frecuencias consolidadas sobre exámenes teóricos reales de la cátedra (Finales 2000–2024 + 1P Teoría 2012–2024 + 2P Teoría 2012–2026 + Cuestionarios MT). <strong>La teoría del final sale exactamente del mismo banco que 1P + 2P + Cuestionario de Turing.</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tema de Teoría</th>
+              <th>Unidad</th>
+              <th>Prioridad</th>
+              <th class="bar-cell">Frecuencia</th>
+              <th>Cómo lo toman (2022–2026)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td><strong>Traverse, las 4 formas y Tabla 2 (GLC desde APDP + conjunto B)</strong></td>
+              <td><span class="badge b-unit">UT IV</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ</span></td>
+              <td class="bar-cell"><strong>~95%</strong><div class="freq-bar"><span style="width:95%;background:var(--siosi)"></span></div></td>
+              <td>Completar def. de traverse, detectar 1 error en las 4 formas (2022–2026), diferencia entre casos 1°-2° o 3°-4°, MC sobre formas de traverse, Tabla 2 completa.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td><strong>Producciones Inútiles (Marcado T y Σ) y No Generativas (AEF M(G) vs Sustitución)</strong></td>
+              <td><span class="badge b-unit">UT IV</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ</span></td>
+              <td class="bar-cell"><strong>~90%</strong><div class="freq-bar"><span style="width:90%;background:var(--siosi)"></span></div></td>
+              <td>Definir inútiles + explicar marcados T y Σ (12p); MC paso 2 marcado T/Σ (trampa <code>φψ≠λ</code>); cuándo se pierde equiv. fuerte en no generativas (sustitución) o inútiles (nunca).</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td><strong>Formas Canónicas: GBC, Forma Normal (Chomsky) y Forma Stándard (Greibach)</strong></td>
+              <td><span class="badge b-unit">UT IV</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ</span></td>
+              <td class="bar-cell"><strong>~88%</strong><div class="freq-bar"><span style="width:88%;background:var(--siosi)"></span></div></td>
+              <td>"Encontrá el error" en def. GBC (<code>|α|≥2</code> / <code>α∈(N∪T)*−N</code>); comparar FN vs FS; MC de <strong>objetivo principal</strong> y <strong>pasos de derivación</strong> (<code>≤2n</code>, <code>=2n</code>, <code>≤n+1</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td><strong>APD Formal: 6-tupla, Configuraciones (Inicial/Final), L(M), Instrucciones, APD vs AEF</strong></td>
+              <td><span class="badge b-unit">UT IV</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ</span></td>
+              <td class="bar-cell"><strong>~85%</strong><div class="freq-bar"><span style="width:85%;background:var(--siosi)"></span></div></td>
+              <td>Definir y graficar Config. Inicial o Final (6–10p, salió 2022, 2023, 2024, 2026); semejanzas/diferencias APD vs AEF; cuándo es aplicable READ; convertir <code>δ</code> Hopcroft a SCAN/READ/WRITE.</td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td><strong>Derivación por izquierda mínima, Ambigüedad (2 defs) y Equivalencia Débil vs Fuerte</strong></td>
+              <td><span class="badge b-unit">UT II / IV</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ</span></td>
+              <td class="bar-cell"><strong>~82%</strong><div class="freq-bar"><span style="width:82%;background:var(--siosi)"></span></div></td>
+              <td>Final 04/04/2024 (14p): der. izquierda + 2 defs ambigüedad; Tabla clasificar las 7 transformaciones según pierdan o no equiv. fuerte (14p en 2023 y 2026!); MC derivación mínima.</td>
+            </tr>
+            <tr>
+              <td><strong>6</strong></td>
+              <td><strong>Banco fijo V/F y "Encontrá el error" (Intro + Jerarquía + Analizadores + Semántica)</strong></td>
+              <td><span class="badge b-unit">UT I / II / IV</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ</span></td>
+              <td class="bar-cell"><strong>~80%</strong><div class="freq-bar"><span style="width:80%;background:var(--siosi)"></span></div></td>
+              <td>Gramática vs lenguaje (Chomsky), léxico vs sintáctico, enfoque generativo vs analítico, suficiencia ignora semántica, ALA↔GSC, LL(1), LR, mangos. Salió en 2012, 2013, 2014, 2023, 2024.</td>
+            </tr>
+            <tr>
+              <td><strong>7</strong></td>
+              <td><strong>Gramática formal, L(G), L(G,A), Tipos 0–3 y Clasificación de Lenguajes</strong></td>
+              <td><span class="badge b-unit">UT II</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ</span></td>
+              <td class="bar-cell"><strong>~78%</strong><div class="freq-bar"><span style="width:78%;background:var(--siosi)"></span></div></td>
+              <td>Definir Tipo 1 y Tipo 2 + diferencia (12p en 2023 y 2024); MC de <code>φAψ→φωψ</code> y <code>L(G,A)</code>; clasificar 3 lenguajes y justificar (12p en 1P 2023, 2024 y Final 2023).</td>
+            </tr>
+            <tr>
+              <td><strong>8</strong></td>
+              <td><strong>Tabla 1 y Tabla 2 de UT III (GRLD ↔ AEF) + Conjuntos Finales E(q) y Proposición 2</strong></td>
+              <td><span class="badge b-unit">UT III</span></td>
+              <td><span class="badge b-alta">MUY ALTA</span></td>
+              <td class="bar-cell"><strong>~75%</strong><div class="freq-bar"><span style="width:75%;background:var(--alta)"></span></div></td>
+              <td>Final 04/04/2024 (10p): completar Proposición 2; 1P 2023/2024 (6p): completar Tabla 1 o Tabla 2; MC de la razón <code>E(q) ⊇ sE(q')</code> y <code>L(G,A) ⊇ sL(G,B)</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>9</strong></td>
+              <td><strong>Tabla 1 de UT IV (Analizador Push-Down desde GLC) + Instrucción impropia y APDP</strong></td>
+              <td><span class="badge b-unit">UT IV</span></td>
+              <td><span class="badge b-alta">MUY ALTA</span></td>
+              <td class="bar-cell"><strong>~72%</strong><div class="freq-bar"><span style="width:72%;background:var(--alta)"></span></div></td>
+              <td>2P 2025 (12p): completar Tabla 1 + graficar; 2P Recup 2024 (12p): definir instrucción impropia, APDP y procedimiento APD→APDP.</td>
+            </tr>
+            <tr>
+              <td><strong>10</strong></td>
+              <td><strong>Máquinas secuenciales (Mt / Ms), Conversión Mt↔Ms, Equivalencia de estados y Particionado</strong></td>
+              <td><span class="badge b-unit">UT III</span></td>
+              <td><span class="badge b-alta">MUY ALTA</span></td>
+              <td class="bar-cell"><strong>~70%</strong><div class="freq-bar"><span style="width:70%;background:var(--alta)"></span></div></td>
+              <td>Diferencia Mt vs Ms (6p en 2023/2024); MC fórmula <code>fS((q,r'),s)=(fT(q,s),g(q,s))</code> y <code>g(q,s)=h(f(q,s))</code>; k-equivalencia; máquina conectada <code>∀q ∃ω qI⇒ω q</code>; teorema equiv. estados.</td>
+            </tr>
+            <tr>
+              <td><strong>11</strong></td>
+              <td><strong>AEF ND / D, Conversión AEF→AEFD, AEF-λ y λ-clausura</strong></td>
+              <td><span class="badge b-unit">UT III</span></td>
+              <td><span class="badge b-alta">MUY ALTA</span></td>
+              <td class="bar-cell"><strong>~65%</strong><div class="freq-bar"><span style="width:65%;background:var(--alta)"></span></div></td>
+              <td>MC siempre presente (2013, 2023, 2024): cuál NO corresponde a AEF→AEFD (<code>Qd</code> mal escrita) y definición incorrecta de <code>λ[q]</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>12</strong></td>
+              <td><strong>Máquina de Turing (5-tupla John Martin, δ, configuraciones, aceptación, ha/hr)</strong></td>
+              <td><span class="badge b-unit">UT V</span></td>
+              <td><span class="badge b-alta">MUY ALTA</span></td>
+              <td class="bar-cell"><strong>~60%</strong><div class="freq-bar"><span style="width:60%;background:var(--alta)"></span></div></td>
+              <td>Aparece en el bloque MC del final (Final 04/04/2024 ej. 4.10, finales 2012–2014) y en el cuestionario obligatorio (4 pts). Muy fácil asegurar esos puntos estudiando el banco de 15 preguntas.</td>
+            </tr>
+            <tr>
+              <td><strong>13</strong></td>
+              <td><strong>Definiciones varias UT IV (Regla A, Handle, NT recursivo izq, cíclico, Anulables/λ)</strong></td>
+              <td><span class="badge b-unit">UT IV</span></td>
+              <td><span class="badge b-media">MEDIA-ALTA</span></td>
+              <td class="bar-cell"><strong>~55%</strong><div class="freq-bar"><span style="width:55%;background:var(--media)"></span></div></td>
+              <td>Preguntas cortas de 5p (2022: Handle / Regla A; 2013: identificación de anulables).</td>
+            </tr>
+            <tr>
+              <td><strong>14</strong></td>
+              <td><strong>Operaciones con strings y lenguajes (Wk, concatenación, propiedades, reverso, clausura)</strong></td>
+              <td><span class="badge b-unit">UT II</span></td>
+              <td><span class="badge b-media">MEDIA</span></td>
+              <td class="bar-cell"><strong>~48%</strong><div class="freq-bar"><span style="width:48%;background:var(--media)"></span></div></td>
+              <td>MC de <code>Wk</code>, <code>W</code>, y propiedad falsa <code>A.(B∩C) = A.B ∩ A.C</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>15</strong></td>
+              <td><strong>Textos para completar (Finitud/Discretitud AEF y Análisis Semántico) + Parsing LL/LR</strong></td>
+              <td><span class="badge b-unit">UT III / IV</span></td>
+              <td><span class="badge b-media">MEDIA</span></td>
+              <td class="bar-cell"><strong>~40%</strong><div class="freq-bar"><span style="width:40%;background:var(--media)"></span></div></td>
+              <td>Cloze muy tomado en 2012–2015; LL(1) / LR / Análisis semántico aparece en V/F de finales.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RANKING PRACTICA -->
+    <div class="card">
+      <h2>Ranking de PRÁCTICA — Qué tenés que dominar SÍ O SÍ</h2>
+      <p>Ranking basado en ~45 exámenes prácticos reales (Finales 2011–2024 + 1P 2013–2026 + 2P 2013–2026 + Parcialitos 2020–2026). Recordá que los <strong>2 ejercicios de diseño (Gramática + AEFD o APD) son condición eliminatoria</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tipo de Ejercicio Práctico</th>
+              <th>Unidad</th>
+              <th>Prioridad</th>
+              <th class="bar-cell">Frecuencia</th>
+              <th>Detalles clave (2019–2026)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td><strong>Diseño de Gramática del tipo más simple (GLC / Regular, y L2^R·L1)</strong></td>
+              <td><span class="badge b-unit">UT II</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ (FILTRO)</span></td>
+              <td class="bar-cell"><strong>~96%</strong><div class="freq-bar"><span style="width:96%;background:var(--siosi)"></span></div></td>
+              <td>Está en prácticamente TODOS los finales y 1P (2023–2026). Exponentes acoplados tipo <code>a^(n+m) b^(m+t) a^t b^n</code>, <code>(0∪1)^x 1^(k-1) 2^m 0^(2k) (0∪1)^(x+1)</code>, paridad, o <code>L2^R·L1</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td><strong>Diseño de APD + Programa (SCAN / WRITE / READ)</strong></td>
+              <td><span class="badge b-unit">UT IV</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ (FILTRO)</span></td>
+              <td class="bar-cell"><strong>~90%</strong><div class="freq-bar"><span style="width:90%;background:var(--siosi)"></span></div></td>
+              <td>En todo 2P (vale 18–20 pts con mínimo 8–10) y en casi todos los finales. Dos variantes: (a) índices lineales (<code>x=k+z-1</code>, <code>j≥2i-1</code>) y (b) problemas aplicados (Pikachu 2023, Charmander 2025, <code>si-sino-mientras</code> 2026).</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td><strong>Diseño de AEF / AEFD (modular, paridad, subcadenas únicas, ADN)</strong></td>
+              <td><span class="badge b-unit">UT III</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ (FILTRO)</span></td>
+              <td class="bar-cell"><strong>~85%</strong><div class="freq-bar"><span style="width:85%;background:var(--siosi)"></span></div></td>
+              <td>En todo 1P (15 pts) y en la mayoría de finales. Tendencia 2024–2026: suma mod k + paridad de longitud (producto de estados), única subcadena de <code>*</code> o <code>#</code> o <code>c</code> + múltiplos entre medio, ADN.</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td><strong>AEF-λ → AEF → AEFD (λ-clausura y construcción de subconjuntos)</strong></td>
+              <td><span class="badge b-unit">UT III</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ</span></td>
+              <td class="bar-cell"><strong>~80%</strong><div class="freq-bar"><span style="width:80%;background:var(--siosi)"></span></div></td>
+              <td>En 1P 2023, 2024, 2025, 2026 y Finales 2019, 2023. Siempre vale 10–15 pts "seguros" si hacés bien la tabla.</td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td><strong>Conversiones de APD: APD → APDP, APDP → GLC (Tabla 2) y GLC → APD Propio</strong></td>
+              <td><span class="badge b-unit">UT IV</span></td>
+              <td><span class="badge b-siosi">SÍ O SÍ</span></td>
+              <td class="bar-cell"><strong>~80%</strong><div class="freq-bar"><span style="width:80%;background:var(--siosi)"></span></div></td>
+              <td>En TODOS los 2P (2024, 2025, 2026 tienen TANTO APD→APDP como APDP→GLC!) y en casi todos los finales (2019, 2023: GLC→APD con W expandidos + secuencia de configuraciones).</td>
+            </tr>
+            <tr>
+              <td><strong>6</strong></td>
+              <td><strong>Simplificación de GLC: Inútiles (T y Σ), No Generativas (AEF), λ (ANUL) → GBC</strong></td>
+              <td><span class="badge b-unit">UT IV</span></td>
+              <td><span class="badge b-alta">MUY ALTA</span></td>
+              <td class="bar-cell"><strong>~72%</strong><div class="freq-bar"><span style="width:72%;background:var(--alta)"></span></div></td>
+              <td>2P 2024 (GBC), 2P 2025 (Inútiles y λ), Recup 2023 (No generativas), Final 2019 (λ) y Final 2020 (No generativas: método cátedra vs sustitución).</td>
+            </tr>
+            <tr>
+              <td><strong>7</strong></td>
+              <td><strong>Forma Normal (Chomsky) + Algoritmo CYK</strong></td>
+              <td><span class="badge b-unit">UT IV</span></td>
+              <td><span class="badge b-alta">MUY ALTA</span></td>
+              <td class="bar-cell"><strong>~68%</strong><div class="freq-bar"><span style="width:68%;background:var(--alta)"></span></div></td>
+              <td>2P 2026 (CYK <code>baaba</code>), Final 05/04/2023 y Final Pikachu (misma gramática <code>debde</code>!), 2P 2021, Final 2019 (CYK + árboles). Mecánico y muy rentable.</td>
+            </tr>
+            <tr>
+              <td><strong>8</strong></td>
+              <td><strong>GRLD / GRLI ↔ AEF y Sistema de Ecuaciones de Conjuntos → ER mínima</strong></td>
+              <td><span class="badge b-unit">UT III</span></td>
+              <td><span class="badge b-alta">MUY ALTA</span></td>
+              <td class="bar-cell"><strong>~65%</strong><div class="freq-bar"><span style="width:65%;background:var(--alta)"></span></div></td>
+              <td><strong>¡Ojo tendencia 2025–2026!</strong> GRLI ↔ AEF salió en 1P 2025 (F1 y F2), 1P 2026 y Final 20/02/2020. Ecuaciones → ER salió en 1P 2023, Recup 2023 y Final 2019.</td>
+            </tr>
+            <tr>
+              <td><strong>9</strong></td>
+              <td><strong>Minimización de AEF / Mealy (Particiones) y Conversión Mt → Ms</strong></td>
+              <td><span class="badge b-unit">UT III</span></td>
+              <td><span class="badge b-media">MEDIA-ALTA</span></td>
+              <td class="bar-cell"><strong>~55%</strong><div class="freq-bar"><span style="width:55%;background:var(--media)"></span></div></td>
+              <td>Final 05/04/2023 (minimizar AEF), Final Pikachu (AFD mínimo), 1P 2024 (F1 minimizar Mt, F2 Mt→Ms), Final 2019 (minimizar AEF y Mt).</td>
+            </tr>
+            <tr>
+              <td><strong>10</strong></td>
+              <td><strong>Forma Stándard (Greibach) — Eliminación de recursión por izquierda</strong></td>
+              <td><span class="badge b-unit">UT IV</span></td>
+              <td><span class="badge b-media">MEDIA</span></td>
+              <td class="bar-cell"><strong>~45%</strong><div class="freq-bar"><span style="width:45%;background:var(--media)"></span></div></td>
+              <td>Recup 2P 2023, Parcialitos, Finales 2011–2015. Atención a Proposición 7 + sustitución de handles.</td>
+            </tr>
+            <tr>
+              <td><strong>11</strong></td>
+              <td><strong>Expresiones Regulares (escribir ER, simplificar, ER → AEF-λ por gráficas)</strong></td>
+              <td><span class="badge b-unit">UT III</span></td>
+              <td><span class="badge b-media">MEDIA</span></td>
+              <td class="bar-cell"><strong>~40%</strong><div class="freq-bar"><span style="width:40%;background:var(--media)"></span></div></td>
+              <td>Finales 2019–2020 (5 pts rápidos): escribir ER o pasar ER a AEF-λ paso a paso.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CRONOGRAMA & CHECKLIST -->
+    <div class="card">
+      <h2>Plan de Estudio Interactivo: ¿10 de diciembre o 17 de diciembre?</h2>
+      <p>Hoy es <strong>1 de diciembre</strong>. Marcá los casilleros a medida que domines cada bloque (se guarda automáticamente en tu navegador). Si llegás al 85%+ antes del 8/12, rendí el <strong>10/12</strong>; si todavía te trabás en diseño de APD o en las tablas de UT IV, tiralo al <strong>17/12</strong> y llegás sobrado.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3>Bloque A — Cimientos + UT I, II y III (Días 1–3 para 10/12 · Días 1–5 para 17/12)</h3>
+          <label class="check-item"><input type="checkbox" data-id="c1"><span class="check-text"><strong>UT I–II Teoría:</strong> Enfoque generativo/analítico, suficiencia, Chomsky (T0–T3), <code>L(G,A)</code>, derivación izquierda, 2 defs ambigüedad, clasificar lenguajes.</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c2"><span class="check-text"><strong>UT II Práctica (FILTRO):</strong> Diseñar 10 gramáticas (regulares + GLC con índices acoplados + <code>L2^R·L1</code>).</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c3"><span class="check-text"><strong>UT III Teoría:</strong> Mt vs Ms y fórmulas de conversión, k-equivalencia, conectada, AEF→AEFD, Tabla 1 y 2 (GRLD↔AEF), Proposición 2 (Ecuaciones), texto finitud/discretitud.</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c4"><span class="check-text"><strong>UT III Práctica Mecánica:</strong> AEF-λ → AEF → AEFD, GRLI ↔ AEF, Ecuaciones → ER (Arden), Minimizar AEF/Mt y Mt→Ms.</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c5"><span class="check-text"><strong>UT III Práctica (FILTRO):</strong> Diseñar 8 AEFD (suma mod k + paridad, única subcadena de <code>*</code>/<code>#</code>, ADN, patrones prohibidos).</span></label>
+        </div>
+        <div>
+          <h3>Bloque B — UT IV, UT V y Simulacros (Días 4–9 para 10/12 · Días 6–16 para 17/12)</h3>
+          <label class="check-item"><input type="checkbox" data-id="c6"><span class="check-text"><strong>UT IV Teoría (Núcleo del final):</strong> Config. inicial/final APD, APDP, Tabla 1 (APD←GLC), <strong>Traverse + 4 formas + Tabla 2 (GLC←APDP)</strong>.</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c7"><span class="check-text"><strong>UT IV Teoría (Gramáticas):</strong> Marcado T y Σ, No generativas (AEF vs sustitución), Anulables, Tabla equivalencia fuerte (7 transf.), GBC/GFN/GFS (objetivos y pasos <code>≤2n</code>, <code>=2n</code>, <code>≤n+1</code>).</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c8"><span class="check-text"><strong>UT IV Práctica Mecánica:</strong> APD→APDP, APDP→GLC, GLC→APD Propio (W expandidos + configs), Inútiles/No Gen/λ→GBC, GFN+<strong>CYK</strong>, GFS.</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c9"><span class="check-text"><strong>UT IV Práctica (FILTRO):</strong> Diseñar 8 APD + programa (relaciones lineales de índices + Pikachu/Charmander + <code>si-sino-mientras</code>).</span></label>
+          <label class="check-item"><input type="checkbox" data-id="c10"><span class="check-text"><strong>UT V Turing + Semántica + Simulacros:</strong> Banco de 15 preguntas MT (John Martin), V/F LL(1)/LR/Semántica, 2 simulacros completos cronometrados (2 hs práctica + 1 h teoría) + ≥85% en el Entrenador (Pestaña 4).</span></label>
+        </div>
+      </div>
+
+      <div class="warn-box" style="margin-top:12px;margin-bottom:0;">
+        <strong>Nota de cobertura de fuentes:</strong> Se integraron los 6 PDFs locales oficiales (<code>SSL.pdf</code>, <code>SSL1/2/3 2023.pdf</code>, <code>Guia Practico SSL 2025.pdf</code>, <code>resumen teoria toda la materia</code>) y los 4 Google Drives (exámenes 2000–2026). <strong>Cobertura 100% completa:</strong> incluidos los 3 <code>.rar</code> grandes del Drive 1 (<code>Finales Teoricos Sintaxis.rar</code>, <code>Finales Sintaxis (2).rar</code> y <code>final.rar</code> — con los finales teóricos 06/12/2012, 20/12/2012, 01/08/2013, <code>Preguntas Teoría FINAL.doc</code>, <code>Finales practicos Sintaxis.rar</code> y <code>sintaxis1erParcial.pdf</code>).
+      </div>
+    </div>
+  </section>
+  <!-- =========================================================
+       TAB 2: TEORÍA COMPLETA POR UNIDAD (UT I A UT V)
+       ========================================================= -->
+  <section id="tab-teoria" class="tab-panel">
+    <div class="print-section-banner">SECCIÓN 2 — TEORÍA COMPLETA POR UNIDAD (UT I A UT V — CÁTEDRA TOMASELLI)</div>
+
+    <div class="subnav no-print">
+      <a href="#ut1">UT I · Introducción</a>
+      <a href="#ut2">UT II · Lingüística y Gramáticas</a>
+      <a href="#ut3">UT III · Autómatas Finitos y LR</a>
+      <a href="#ut4">UT IV · APD, GLC, Formas Canónicas y Semántica</a>
+      <a href="#ut5">UT V · Máquinas de Turing</a>
+    </div>
+
+    <!-- ==================== UT I ==================== -->
+    <div class="card" id="ut1">
+      <h2><span class="badge b-unit">UT I</span> Introducción y Conceptos Fundamentales <span class="badge b-siosi">V/F SIEMPRE</span></h2>
+
+      <div class="def-box">
+        <div class="def-title">Abstracciones centrales: Lenguaje Abstracto, Gramática y Máquina Abstracta</div>
+        <ul>
+          <li><strong>Lenguaje abstracto:</strong> Conjunto de sentencias o secuencias (strings de longitud finita sobre un alfabeto finito <code>V</code>) que satisfacen ciertas propiedades o reglas de construcción.</li>
+          <li><strong>Gramática:</strong> Conjunto finito de reglas capaces de <strong>generar</strong> todas las oraciones posibles y aceptables de un lenguaje. <em>El concepto de <strong>gramática</strong> procede de los estudios de Noam Chomsky</em> en su búsqueda de una descripción formalizada de las oraciones de un lenguaje natural.</li>
+          <li><strong>Máquina abstracta o autómata:</strong> Dispositivo teórico capaz de recibir y transmitir información, manipulando cadenas de entrada y produciendo salidas o aceptación mediante un conjunto de estados.</li>
+          <li><strong>Equivalencia fundamental:</strong> <code>Gramática (genera) ≡ Máquina (reconoce) ≡ Lenguaje</code>.</li>
+          <li><strong>Algoritmo (Turing):</strong> Procedimiento que puede ser llevado a cabo en un tipo específico de autómata, hoy conocido como Máquina de Turing.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Enfoques de representación y Suficiencia</div>
+          <ul>
+            <li><strong>Enfoque generativo (sintético) = Gramática:</strong> reglas que permiten <em>construir</em> únicamente strings pertenecientes al lenguaje.</li>
+            <li><strong>Enfoque analítico (reconocedor) = Autómata/Máquina:</strong> dispositivo que permite <em>verificar</em> si un string dado pertenece o no al lenguaje.</li>
+            <li><strong>Suficiencia:</strong> Una descripción de un lenguaje <code>L</code> es <em>suficiente</em> si puede usarse para decidir si un miembro cualquiera de <code>V*</code> es o no miembro de <code>L</code>. <strong>Esta noción se refiere exclusivamente a la SINTAXIS e IGNORA el significado (semántica).</strong></li>
+            <li><strong>Parsing (análisis sintáctico):</strong> Proceso de construir el árbol de derivación (<em>parse tree</em>) para una sentencia; es <strong>reversible</strong> (del árbol se recupera la derivación y viceversa).</li>
+          </ul>
+        </div>
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Tipos de Autómatas y Jerarquía de Chomsky</div>
+          <ul>
+            <li><strong>Tipos de autómatas:</strong> <em>Traductores</em> (entrada → salida, ej. Mealy/Moore), <em>Generadores</em>, y <em>Reconocedores o Aceptores</em> (determinísticos / no determinísticos). Una máquina reconoce <code>L</code> si acepta todo <code>ω ∈ L</code> y nada fuera de <code>L</code>.</li>
+            <li><strong>Tipo 0 (No restringidas):</strong> ↔ Máquinas de Turing (MT).</li>
+            <li><strong>Tipo 1 (Sensibles al contexto, GSC):</strong> ↔ <strong>Autómatas Linealmente Acotados (ALA)</strong>.</li>
+            <li><strong>Tipo 2 (Libres de contexto, GLC):</strong> ↔ Autómatas Pushdown (APD). (Pascal/C usan sintaxis tipo 2 + aspectos sensibles al contexto).</li>
+            <li><strong>Tipo 3 (Regulares, GR):</strong> ↔ Autómatas de Estados Finitos (AEF). Se aplican en los <strong>analizadores léxicos</strong> (reconocen palabras/tokens).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <strong class="trap-head">TRAMPAS CLÁSICAS DE V/F Y "ENCONTRÁ EL ERROR" (2012, 2013, 2014, 2023, 2024):</strong>
+        <br>1. <em>"El concepto de <u>lenguaje</u> procede de Chomsky"</em> → <strong>FALSO</strong> (es el concepto de <strong>gramática</strong>).
+        <br>2. <em>"La definición mediante gramática es un enfoque <u>analítico</u>"</em> → <strong>FALSO</strong> (es <strong>generativo</strong>; el analítico es el reconocedor/autómata).
+        <br>3. <em>"La noción de suficiencia tiene en cuenta la <u>semántica</u>"</em> → <strong>FALSO</strong> (ignora la semántica; solo sintaxis).
+        <br>4. <em>"El analizador <u>sintáctico</u> reconoce palabras / Los AF se aplican en analizadores <u>sintácticos</u>"</em> → <strong>FALSO</strong> (palabras/tokens = <strong>analizador léxico</strong>; ahí se aplican los AF).
+        <br>5. <em>"La teoría de Máquinas de Turing proviene de la <u>ingeniería eléctrica</u>"</em> → <strong>FALSO</strong> (matemática/lógica).
+        <br>6. <em>"Lenguajes Tipo 1 ↔ Autómatas Pushdown"</em> → <strong>FALSO</strong> (Tipo 1 ↔ <strong>ALA</strong>; Tipo 2 ↔ APD).
+      </div>
+    </div>
+
+    <!-- ==================== UT II ==================== -->
+    <div class="card" id="ut2">
+      <h2><span class="badge b-unit">UT II</span> Lingüística Matemática: Strings, Lenguajes y Gramáticas Formales <span class="badge b-siosi">SÍ O SÍ</span></h2>
+
+      <h3>1. Strings y Operaciones con Lenguajes <span class="badge b-media">MEDIA</span></h3>
+      <div class="def-box">
+        <div class="def-title">Notación oficial de la cátedra</div>
+        <ul>
+          <li><strong>Alfabeto <code>V</code>:</strong> conjunto finito y no vacío de símbolos.</li>
+          <li><strong><code>W_k</code>:</strong> conjunto de todos los strings de longitud exactamente <code>k</code> sobre <code>V</code>. <strong><code>W_0 = {λ}</code></strong> (<code>|λ| = 0</code>).</li>
+          <li><strong><code>W = V* = ⋃_{k≥0} W_k</code>:</strong> conjunto de todos los strings (longitud finita ≥ 0) sobre <code>V</code>. <code>V+ = V* − {λ}</code>.</li>
+          <li><strong>Concatenación de strings:</strong> <code>α·β = αβ</code>. Asociativa, no conmutativa, elemento neutro <code>λ</code>, <code>|αβ| = |α| + |β|</code>.</li>
+          <li><strong>Reverso de string:</strong> <code>λ^R = λ</code>; si <code>ω = a_1 a_2 … a_n</code> entonces <code>ω^R = a_n … a_2 a_1</code>. Propiedad: <code>(αβ)^R = β^R α^R</code>.</li>
+          <li><strong>Concatenación de lenguajes:</strong> <code>L_1 · L_2 = { αβ / α ∈ L_1 ∧ β ∈ L_2 }</code>.</li>
+          <li><strong>Reverso de lenguaje:</strong> <code>L^R = { ω^R / ω ∈ L }</code>. Propiedad: <code>(L_1 L_2)^R = L_2^R L_1^R</code>.</li>
+          <li><strong>Potencia y Clausura:</strong> <code>L^0 = {λ}</code>, <code>L^n = L·L^{n-1}</code>. Clausura de Kleene: <code>L* = ⋃_{n≥0} L^n</code>. Clausura positiva: <code>L+ = ⋃_{n≥1} L^n = L·L*</code>.</li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <strong class="trap-head">PROPIEDADES DE CONCATENACIÓN DE LENGUAJES (MC REPETIDO):</strong>
+        <br>✓ <strong>Válidas:</strong> Asociativa <code>(AB)C = A(BC)</code>; neutro <code>A{λ} = {λ}A = A</code>; absorbente <code>A∅ = ∅A = ∅</code>; distributiva respecto de la <strong>UNIÓN</strong>: <code>A(B ∪ C) = AB ∪ AC</code> y <code>(B ∪ C)A = BA ∪ CA</code>.
+        <br>✗ <strong>FALSA (trampa de examen):</strong> <code>A·(B ∩ C) = A·B ∩ A·C</code> <strong>NO se cumple en general</strong> (solo vale la inclusión <code>⊆</code>). Tampoco es conmutativa.
+      </div>
+
+      <h3>2. Gramáticas Formales y Tipos de Chomsky <span class="badge b-siosi">SÍ O SÍ</span></h3>
+      <div class="def-box">
+        <div class="def-title">Definición Formal de Gramática, Producción, Derivación, L(G) y L(G,A)</div>
+        <ul>
+          <li><strong>Gramática formal:</strong> Cuádrupla <code>G = (N, T, P, Σ)</code> donde: <code>N</code> conjunto finito de símbolos no terminales; <code>T</code> conjunto finito de símbolos terminales (<code>N ∩ T = ∅</code>); <code>Σ</code> símbolo inicial (<code>Σ ∉ N ∪ T</code> en la notación de Denning/Tomaselli, por eso se escribe <code>N ∪ {Σ}</code>); <code>P</code> conjunto finito de producciones.</li>
+          <li><strong>Producción gramatical:</strong> Par ordenado de strings <code>(α, β)</code>, escrito <code>α → β</code>, con <code>α = φ A ψ</code>, <code>β = φ ω ψ</code>, donde <strong><code>φ, ω, ψ ∈ (N ∪ T)*</code> y <code>A ∈ N ∪ {Σ}</code></strong>. <em>(MC: ojo que <code>A ∈ N ∪ {Σ}</code>, NO solo <code>A ∈ N</code>, y <code>φ, ω, ψ</code> pueden ser <code>λ</code>).</em></li>
+          <li><strong>Derivación directa (<code>⇒</code>):</strong> <code>ξ ⇒ η</code> si <code>ξ = μ α ν</code>, <code>η = μ β ν</code> y <code>α → β ∈ P</code>. Derivación en ≥0 pasos: <code>⇒*</code> (en ≥1 paso: <code>⇒+</code>).</li>
+          <li><strong>Forma sentencial:</strong> Cualquier string <code>ξ ∈ (N ∪ T ∪ {Σ})*</code> tal que <code>Σ ⇒* ξ</code>.</li>
+          <li><strong>Lenguaje generado por G:</strong> <code>L(G) = { ω ∈ T* / Σ ⇒* ω }</code>.</li>
+          <li><strong>Conjunto de frases de tipo A:</strong> <code>L(G, A) = { ω ∈ T* / A ⇒* ω }</code>. <em>(MC Final 04/04/2024!).</em></li>
+        </ul>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Nombre</th>
+              <th>Forma exacta de producciones (<code>φAψ → φωψ</code>)</th>
+              <th>Autómata equivalente</th>
+              <th>Diferencia clave ("con sus palabras")</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tipo 0</strong></td>
+              <td>No restringida</td>
+              <td><code>φ, ω, ψ ∈ (N ∪ T)*</code>, <code>A ∈ N ∪ {Σ}</code> (sin restricción; puede acortar o borrar)</td>
+              <td>Máquina de Turing (MT)</td>
+              <td>Cualquier reemplazo de subcadena con al menos un NT.</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo 1</strong></td>
+              <td>Sensible al contexto (GSC)</td>
+              <td><code>φ A ψ → φ ω ψ</code> con <strong><code>ω ≠ λ</code></strong> (salvo <code>Σ → λ</code> si <code>Σ</code> no aparece en ninguna parte derecha). Equiv.: <code>|α| ≤ |β|</code> (monótona).</td>
+              <td>Autómata Linealmente Acotado (ALA)</td>
+              <td>El reemplazo de <code>A</code> por <code>ω</code> <strong>depende del contexto</strong> <code>φ</code> (izq.) y <code>ψ</code> (der.), y no acorta la forma sentencial.</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo 2</strong></td>
+              <td>Libre de contexto (GLC)</td>
+              <td><code>φ A ψ → φ ω ψ</code> con <strong><code>φ = ψ = λ</code> y <code>ω ≠ λ</code></strong> (es decir, <code>A → ω</code> con <code>A ∈ N ∪ {Σ}</code>; salvo <code>Σ → λ</code>).</td>
+              <td>Autómata Pushdown (APD)</td>
+              <td>El lado izquierdo es <strong>un único no terminal</strong>: <code>A</code> puede reemplazarse por <code>ω</code> independientemente de los símbolos que lo rodean.</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo 3</strong></td>
+              <td>Regular (GR)</td>
+              <td>Lineal por derecha: <code>A → a</code> o <code>A → aB</code> (y <code>Σ → λ</code>). Lineal por izquierda: <code>A → a</code> o <code>A → Ba</code> (y <code>Σ → λ</code>). <em>(No mezclar izq. y der. en la misma gramática).</em></td>
+              <td>Autómata de Estados Finitos (AEF)</td>
+              <td>A lo sumo un NT en el lado derecho, siempre en el mismo extremo (derecho o izquierdo). Solo memoria finita.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tip-box">
+        <strong class="tip-head">CÓMO CLASIFICAR EL TIPO MÁS SIMPLE DE UN LENGUAJE Y JUSTIFICAR (12p EN 1P 2023/2024 Y FINALES):</strong>
+        <ul style="margin-bottom:0;">
+          <li><strong>Tipo 3 (Regular):</strong> No hay dependencia entre exponentes no acotados; solo cantidades fijas, paridades, múltiplos (<code>y = 2n−1</code>) o patrones locales. Ej: <code>{a^x b^y c^z / x≥0, y=2n−1, n,z≥1}</code> → <strong>Tipo 3 (Regular)</strong>.</li>
+          <li><strong>Tipo 2 (GLC):</strong> Relación lineal entre <strong>dos</strong> bloques (o bloques anidados / consecutivos emparejables con 1 pila). Ej: <code>{a^x b^y c^z / x≥0, y>1, z−1≥2x}</code> (<code>z</code> depende solo de <code>x</code>) → <strong>Tipo 2 (GLC)</strong>. También <code>{a^x b^y c^z / x,z≥0, y=x+z}</code> es GLC (<code>a^x b^x b^z c^z</code>). ¡Ojo con <code>y = x − z</code> o <code>y = 2x − z</code>!: como <code>x = y + z</code> (o <code>2x = y + z</code>), se puede emparejar <code>a^x</code> con <code>b^y c^z</code> usando 1 pila → <strong>GLC</strong> (en <code>a^x b^y c^z</code> con <code>x=y+z</code>: apilo por cada <code>a</code>, desapilo por cada <code>b</code> y luego por cada <code>c</code>!).</li>
+          <li><strong>Tipo 1 (GSC):</strong> Dependencia simultánea entre <strong>3 o más</strong> bloques que no pueden emparejarse con una sola pila (o cruce de dependencias). Ej: <code>{a^x b^y c^z / x=z, y=2z}</code> (<code>a^n b^(2n) c^n</code>), o <code>{0^x 1^y 2^x 3^z / z=2y}</code> (cruza <code>x</code> con <code>y</code>) → <strong>Tipo 1 (GSC)</strong>.</li>
+        </ul>
+      </div>
+
+      <h3>3. Derivación por Izquierda y Ambigüedad <span class="badge b-siosi">FINAL 04/04/2024 (14p)</span></h3>
+      <div class="def-box">
+        <div class="def-title">Definición formal (Pregunta 1 del Final 04/04/2024)</div>
+        <ul>
+          <li><strong>Derivación por izquierda:</strong> Una derivación <code>ξ_0 ⇒ ξ_1 ⇒ … ⇒ ξ_m</code> en una GLC es <em>por izquierda</em> si en cada paso <code>ξ_i ⇒ ξ_{i+1}</code> la producción aplicada se reemplaza sobre el <strong>símbolo no terminal situado más a la izquierda</strong> en la forma sentencial <code>ξ_i</code>.</li>
+          <li><strong>Ambigüedad (las 2 definiciones alternativas y su relación):</strong>
+            <ol style="margin-top:4px;margin-bottom:4px;">
+              <li>Una GLC <code>G</code> es <strong>ambigua</strong> si existe al menos un string <code>ω ∈ L(G)</code> que posee <strong>dos o más árboles de derivación distintos</strong>.</li>
+              <li>Equivalentemente, <code>G</code> es <strong>ambigua</strong> si existe al menos un string <code>ω ∈ L(G)</code> que posee <strong>dos o más derivaciones por izquierda distintas</strong> (o dos o más derivaciones por derecha distintas).</li>
+            </ol>
+            <em>Relación:</em> A cada árbol de derivación le corresponde una <strong>única</strong> derivación por izquierda (y viceversa, correspondencia 1 a 1). Fijar el orden "siempre el NT más a la izquierda" elimina las diferencias triviales por orden de expansión de NT independientes; por lo tanto, si existen dos derivaciones por izquierda distintas para el mismo <code>ω</code>, necesariamente corresponden a dos estructuras sintácticas (árboles) distintas.
+          </li>
+          <li><strong>Lenguaje inherentemente ambiguo:</strong> Un LLC <code>L</code> es <em>inherentemente ambiguo</em> si <strong>TODAS</strong> las gramáticas libres de contexto que lo generan son ambiguas (ej. <code>{a^i b^j c^k / i=j ∨ j=k}</code>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== UT III ==================== -->
+    <div class="card" id="ut3">
+      <h2><span class="badge b-unit">UT III</span> Autómatas Finitos y Lenguajes Regulares <span class="badge b-siosi">MUY ALTA</span></h2>
+
+      <h3>1. Propiedades Físicas de las MEF — Texto Cloze Oficial <span class="badge b-media">COMPLETAR</span></h3>
+      <div class="def-box">
+        <div class="def-title">Párrafos exactos de SSL2 (las palabras subrayadas son las que borran en examen)</div>
+        <p style="margin-bottom:8px;">«Dado que ninguna señal puede ser medida con gran exactitud dentro de tolerancias arbitrariamente <strong><u>pequeñas</u></strong>, los diseñadores de dispositivos físicos se limitan a un número reducido de <strong><u>valores</u></strong> fácilmente distinguibles, tanto en el caso de las <strong><u>señales</u></strong> propiamente dichas como en el de las condiciones internas (<strong><u>estados</u></strong>) de los dispositivos. Resumiendo, podemos decir que la realidad física impone una ineludible <strong><u>"finitud"</u></strong> en los sistemas físicos.»</p>
+        <p style="margin-bottom:8px;">«Una dada señal o estado requiere de un intervalo pequeño (pero no nulo) para su medida. Por ello, sólo un número finito de operaciones puede ser efectuado confiablemente en una cantidad de tiempo finita. Nuevamente, la realidad física impone <strong><u>"discretitud"</u></strong> en los sistemas, no sólo en los <strong><u>símbolos</u></strong> que ellos pueden procesar, o en los <strong><u>estados</u></strong> que ellos pueden asumir, sino también en los <strong><u>tiempos</u></strong> en los cuales ellos pueden cambiar de estado.»</p>
+        <p style="margin-bottom:0;">«Nuestra tendencia natural a descomponer la solución de un problema en una secuencia de etapas se manifiesta en nuestro modelo de máquina simple mediante <strong><u>acciones secuenciales</u></strong>. Al diseñar una máquina que opera efectuando una etapa por vez se emplea la forma más simple conocida de hacer que su comportamiento sea <strong><u>determinístico</u></strong>, es decir, no sujeto a <strong><u>incertidumbre</u></strong>.»</p>
+      </div>
+
+      <h3>2. Máquinas con Salida Asociada a Transición (Mt / Mealy) y a Estado (Ms / Moore) <span class="badge b-alta">MUY ALTA</span></h3>
+      <div class="grid-2">
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Máquina con salida asociada a transición (Mt — Mealy)</div>
+          <p>6-tupla <code>M_t = (Q, S, R, f, g, q_I)</code>:</p>
+          <ul style="margin-bottom:0;">
+            <li><code>Q</code>: conjunto finito de estados; <code>q_I ∈ Q</code> estado inicial.</li>
+            <li><code>S</code>: alfabeto de entrada; <code>R</code>: alfabeto de salida.</li>
+            <li><code>f: Q × S → Q</code> función de transición: <code>q(t) = f(q(t−1), s(t))</code> para <code>t &gt; 0</code>.</li>
+            <li><code>g: Q × S → R</code> función de salida: <strong><code>r(t) = g(q(t−1), s(t))</code> para <code>t &gt; 0</code></strong>.</li>
+            <li>La salida depende del <strong>estado actual Y el símbolo de entrada</strong>. Si entran <code>n</code> símbolos, produce <code>n</code> salidas. En la tabla, cada celda <code>(q, s)</code> tiene el par <code>(f(q,s), g(q,s))</code>.</li>
+          </ul>
+        </div>
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Máquina con salida asociada a estado (Ms — Moore)</div>
+          <p>6-tupla <code>M_s = (Q, S, R, f, h, q_I)</code>:</p>
+          <ul style="margin-bottom:0;">
+            <li><code>f: Q × S → Q</code> función de transición: <code>q(t) = f(q(t−1), s(t))</code>.</li>
+            <li><code>h: Q → R</code> función de salida: <strong><code>r(t) = h(q(t))</code> para <code>t ≥ 0</code></strong>.</li>
+            <li>La salida depende <strong>únicamente del estado</strong> (en <code>t=0</code> ya emite <code>h(q_I)</code>). Si entran <code>n</code> símbolos, produce <code>n+1</code> salidas (si contamos <code>r(0)</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="def-box">
+        <div class="def-title">Conversión entre Mt y Ms (Fórmulas que SIEMPRE salen en MC)</div>
+        <ul style="margin-bottom:0;">
+          <li><strong>Máquinas similares:</strong> <code>M_s</code> y <code>M_t</code> son similares si para cualquier secuencia de entrada <code>s(1)…s(n)</code> producen la misma salida para <code>t = 1…n</code> (ignorando <code>r(0) = h(q_I)</code> de <code>M_s</code>).</li>
+          <li><strong>Construcción de <code>M_t</code> a partir de <code>M_s</code>:</strong> Mismos estados <code>Q</code>, misma <code>f</code>, mismo <code>q_I</code>, y <strong><code>g(q, s) = h(f(q, s))</code></strong>.</li>
+          <li><strong>Construcción de <code>M_s</code> a partir de <code>M_t</code>:</strong> Estados pares <code>Q_S = Q_T × R</code>; salida <code>h((q, r)) = r</code>; estado inicial <code>(q_I, r_0)</code> arbitrario; transición:
+            <br><strong><code>f_S((q, r'), s) = (f_T(q, s), g(q, s)) = (q', r)   ∀ q ∈ Q, s ∈ S, r' ∈ R</code></strong>. <em>(MC Final 04/04/2024 y 1P 2024!).</em></li>
+        </ul>
+      </div>
+
+      <h3>3. Equivalencia de Estados, k-Equivalencia y Particionado <span class="badge b-alta">MUY ALTA</span></h3>
+      <div class="def-box">
+        <div class="def-title">Definiciones y Teorema de Equivalencia de Estados</div>
+        <ul>
+          <li><strong>Estados equivalentes (<code>q_a ∼ q_b</code>):</strong> Dos estados <code>q_a, q_b</code> son equivalentes si para <em>todo</em> string de entrada <code>ω ∈ S*</code> las máquinas iniciadas en <code>q_a</code> y <code>q_b</code> producen exactamente la misma respuesta.</li>
+          <li><strong>Estados <code>k</code>-equivalentes (<code>q_a ∼_k q_b</code>):</strong> Si <strong>NO</strong> existe ningún string <code>ω ∈ S*</code> con <code>|ω| ≤ k</code> (en MC de examen suele aparecer <code>|ω| = k</code>) para el cual las respuestas difieran en al menos un símbolo.</li>
+          <li><strong>Estados <code>k</code>-distinguibles:</strong> Si <strong>existe</strong> al menos un string <code>ω</code> de longitud <code>k</code> que produce respuestas distintas; dicho <code>ω</code> es un <strong>string de distinción</strong>.</li>
+          <li><strong>Teorema de equivalencia de estados:</strong> <code>q_a ∼ q_b</code> si y sólo si:
+            <ol style="margin-top:4px;margin-bottom:4px;">
+              <li><code>∀ s ∈ S, f(q_a, s) ∼ f(q_b, s)</code> <em>(sus s-sucesores son <strong>equivalentes</strong>, ¡NO necesariamente iguales!).</em></li>
+              <li>Para <code>M_t</code>: <code>∀ s ∈ S, g(q_a, s) = g(q_b, s)</code>. Para <code>M_s</code>: <code>h(q_a) = h(q_b)</code>.</li>
+            </ol>
+          </li>
+          <li><strong>Máquina reducida:</strong> No posee dos estados distintos que sean equivalentes.</li>
+          <li><strong>Estado accesible:</strong> <code>q ∈ Q</code> tal que <code>∃ ω ∈ S* : q_I ⇒^ω q</code>.</li>
+          <li><strong>Máquina conectada:</strong> Todos sus estados son accesibles: <strong><code>∀ q ∈ Q : ∃ ω ∈ S* / q_I ⇒^ω q</code></strong> <em>(MC Final 04/04/2024 y 1P 2024!).</em></li>
+          <li><strong>Máquina mínima:</strong> Máquina que es simultáneamente <strong>conectada y reducida</strong>.</li>
+          <li><strong>Particionado:</strong> Se construye <code>P_1</code> agrupando estados 1-equivalentes (igual salida para todo <code>s</code> en <code>M_t</code>; o finales vs no finales en AEF); luego <code>P_{k+1}</code> refina cada bloque de <code>P_k</code> separando estados cuyos <code>s</code>-sucesores caigan en distintos bloques de <code>P_k</code>. Se detiene cuando <code>P_{k+1} = P_k</code>.</li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <strong class="trap-head">TRAMPAS DE EXAMEN (UT III — MEF):</strong>
+        <br>• En el Teorema de equivalencia de estados, la condición <strong>INCORRECTA</strong> del MC es <code>∀ s ∈ S, f(q_a, s) = f(q_b, s)</code> (piden igualdad <code>=</code> en vez de equivalencia <code>∼</code>).
+        <br>• En función de salida de <code>M_t</code>, la correcta es <code>r(t) = g(q(t−1), s(t))</code> (NO <code>r(t+1) = g(q(t−1), s(t))</code>).
+        <br>• <code>∀ q ∈ Q : ∃ ω ∈ S* / q_I ⇒^ω q</code> define <strong>máquina conectada</strong> (no reducida ni estado accesible solo).
+      </div>
+
+      <h3>4. AEF, AEFD, AEF-λ y Conversión de Subconjuntos <span class="badge b-alta">MUY ALTA</span></h3>
+      <div class="def-box">
+        <div class="def-title">Definiciones Formales y Conversión AEF → AEFD</div>
+        <ul>
+          <li><strong>AEF No Determinístico:</strong> 5-tupla <code>M = (Q, S, P, I, F)</code> donde <code>Q</code> estados, <code>S</code> alfabeto de entrada, <code>P ⊆ Q × S × Q</code> conjunto de transiciones (escritas <code>q —s→ q'</code>), <code>I ⊆ Q</code> conjunto de estados iniciales, <code>F ⊆ Q</code> conjunto de estados finales.</li>
+          <li><strong>AEF Determinístico (AEFD):</strong> Caso particular donde <code>|I| = 1</code> (un único estado inicial) y para cada par <code>(q, s) ∈ Q × S</code> existe <strong>a lo sumo una</strong> transición saliente con símbolo <code>s</code> (completando con estado trampa si se exige total).</li>
+          <li><strong>Lenguaje reconocido:</strong> <code>L(M) = { ω ∈ S* / ∃ q ∈ I, q' ∈ F : q ⇒^ω q' }</code>.</li>
+          <li><strong>Conversión AEF <code>M_n = (Q_n, S, P_n, I_n, F_n)</code> → AEFD <code>M_d = (Q_d, S, P_d, I_d, F_d)</code>:</strong>
+            <pre class="formula">X[λ]   = I_n
+X[φs]  = { q' ∈ Q_n / q'' —s→ q' ∈ P_n para algún q'' ∈ X[φ] }
+Q_d    = colección de todos los conjuntos X[φ] distintos (con φ ∈ S*)
+I_d    = { X[λ] }
+F_d    = { X ∈ Q_d / X ∩ F_n ≠ ∅ }
+P_d    = { X[φ] —s→ X[φs] / X[φ] ∈ Q_d, s ∈ S }</pre>
+          </li>
+          <li><strong>AEF-λ y λ-clausura:</strong> AEF que admite transiciones etiquetadas con <code>λ</code> (<code>P ⊆ Q × (S ∪ {λ}) × Q</code>). La <strong>λ-clausura</strong> de un estado <code>q</code> es <code>λ[q] = { q' ∈ Q / q ⇒^λ* q' }</code> (siempre incluye a <code>q</code> mismo). Para convertir AEF-λ a AEF sin λ:
+            <br>1) <code>q —s→ q' ∈ P'</code> si <code>∃ q'' ∈ λ[q]</code> tal que <code>q'' —s→ q' ∈ P</code> (o usando <code>λ[q']</code> según variante equivalente; en la cátedra se usa la tabla: <code>λ[q] → transición s → λ[...]</code>).
+            <br>2) <code>F' = { q ∈ Q / λ[q] ∩ F ≠ ∅ }</code> (todo estado cuya λ-clausura alcanza un final se vuelve final).</li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <strong class="trap-head">TRAMPA MC REPETIDA 4 VECES (2013, 2023, 2024, FINAL 04/04/2024):</strong>
+        <br>Pregunta: <em>"¿Cuál NO corresponde a la conversión AEF→AEFD?"</em>
+        <br>✗ <strong>INCORRECTA:</strong> <code>Q_d = { X[φs] / q'' —s→ q' para algún q'' ∈ X[φ] }</code> (mezcla la definición de <code>X[φs]</code> con <code>Q_d</code> y omite <code>{q' / ...}</code>).
+        <br>✓ <strong>CORRECTAS:</strong> <code>I_d = { X[λ] }</code> y <code>F_d = { X ∈ Q_d / X ∩ F_n ≠ ∅ }</code>.
+      </div>
+
+      <h3>5. Expresiones Regulares, Conjuntos Finales E(q), Proposición 2 y Tablas 1 y 2 <span class="badge b-siosi">SÍ O SÍ</span></h3>
+      <div class="def-box">
+        <div class="def-title">Expresiones Regulares y Conjunto Final E(q)</div>
+        <ul>
+          <li><strong>Expresión Regular (ER) sobre S:</strong> <code>∅</code>, <code>λ</code> y cada <code>s ∈ S</code> son ER. Si <code>α, β</code> son ER, también lo son <code>(α ∪ β)</code>, <code>(α · β)</code> y <code>α*</code>. Dos ER son equivalentes si denotan el mismo conjunto regular. <strong>Identidades clave (MC Final 20/12/2012):</strong> <code>(α ∪ β)* = α*(βα*)* = (α*β)*α*</code> ✓ · <strong>¡OJO trampa!:</strong> <code>(α ∪ β)* ≠ α*(αβ*)*</code> ✗ (no genera <code>β</code> sola).</li>
+          <li><strong>Conjunto final de un estado <code>q</code>:</strong> <code>E(q) = { ω ∈ S* / ∃ q' ∈ F : q ⇒^ω q' }</code> (todos los strings que llevan desde <code>q</code> hasta algún estado final).</li>
+          <li><strong>Propiedades de <code>E(q)</code>:</strong>
+            <br>1) <code>λ ∈ E(q) ⇔ q ∈ F</code>.
+            <br>2) <code>sφ ∈ E(q) ⇔ ∃ q' ∈ Q : (q —s→ q' ∧ φ ∈ E(q'))</code>.
+            <br>3) <code>L(M) = ⋃_{q ∈ I} E(q)</code>.
+          </li>
+        </ul>
+      </div>
+
+      <div class="def-box">
+        <div class="def-title">Proposición 2 — Sistema de Ecuaciones Lineales de Conjuntos (Final 04/04/2024 — 10 pts)</div>
+        <p>Los conjuntos finales de un AEF <code>M = (Q, S, P, I, F)</code> satisfacen un sistema de ecuaciones lineales de conjuntos (por derecha). Por cada estado <code>q ∈ Q</code>:</p>
+        <pre class="formula">E(q) = ( ⋃_{q' ∈ Q} V(q, q') · E(q') ) ∪ W(q)
+
+donde:  V(q, q') = { s ∈ S / M tiene una transición q —s→ q' }
+        W(q)     = { λ } si q ∈ F  ;   ∅  de otra manera</pre>
+        <p style="margin-bottom:0;"><strong>Regla de Arden (resolución):</strong> La ecuación <code>X = P·X ∪ Q</code> (con <code>λ ∉ P</code>) tiene solución única <strong><code>X = P*·Q</code></strong>. (En forma lineal izquierda <code>X = X·P ∪ Q ⇒ X = Q·P*</code>).</p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h4>TABLA 1 (UT III): GRLD a partir de un AEF <span class="badge b-siosi">1P 2024</span></h4>
+          <p style="font-size:13px;color:var(--ink-muted);">Dado AEF <code>M=(Q,S,P_M,I,F)</code> con <code>{E(q)}</code> → Construir <code>G=(N,S,P_G,Σ)</code> con <code>N={N(q)/q∈Q}</code> t.q. <code>L(G,N(q))=E(q)</code>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Si M tiene</th><th>Luego G tiene</th><th>Razón</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><code>I ∩ F ≠ ∅</code></td><td><code>Σ → λ</code></td><td><code>λ ∈ L(M)</code></td></tr>
+                <tr><td>2</td><td><code>q ∈ I</code></td><td><code>Σ → N(q)</code></td><td><code>E(q) ⊆ L(M)</code></td></tr>
+                <tr><td>3</td><td><code>q —s→ q'</code>, <code>q' ∈ F</code></td><td><code>N(q) → s</code></td><td><code>s ∈ E(q)</code></td></tr>
+                <tr><td>4</td><td><code>q —s→ q'</code></td><td><code>N(q) → sN(q')</code></td><td><code>E(q) ⊇ sE(q')</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4>TABLA 2 (UT III): AEF a partir de una GRLD <span class="badge b-siosi">1P 2023</span></h4>
+          <p style="font-size:13px;color:var(--ink-muted);">Dada GRLD <code>G=(N,T,P_G,Σ)</code> → Construir <code>M=(Q,T,P_M,I,{q_F})</code> con <code>Q={q_A/A∈N}∪{q_F}</code> t.q. <code>L(G,A)=E(q_A)</code>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Si G tiene</th><th>Luego M tiene</th><th>Razón</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><code>Σ → λ</code></td><td><code>q_F ∈ I</code></td><td><code>λ ∈ L(G)</code></td></tr>
+                <tr><td>2</td><td><code>Σ → A</code></td><td><code>q_A ∈ I</code></td><td><code>L(G,A) ⊆ L(G)</code></td></tr>
+                <tr><td>3</td><td><code>A → s</code></td><td><code>q_A —s→ q_F</code></td><td><code>s ∈ L(G,A)</code></td></tr>
+                <tr><td>4</td><td><code>A → sB</code></td><td><code>q_A —s→ q_B</code></td><td><code>L(G,A) ⊇ sL(G,B)</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="tip-box">
+        <strong class="tip-head">MEMORIA RÁPIDA DE LAS RAZONES (MC REPETIDO):</strong> En la regla 4 la inclusión SIEMPRE apunta a que el conjunto de la izquierda <strong>CONTIENE (<code>⊇</code>)</strong> al de la derecha: <code>E(q) ⊇ sE(q')</code> y <code>L(G,A) ⊇ sL(G,B)</code>. En la regla 2 es <code>⊆</code> (<code>E(q) ⊆ L(M)</code> y <code>L(G,A) ⊆ L(G)</code>).
+        <br><strong>Equivalencia GRLI ↔ GRLD / AEF:</strong> Si <code>G</code> es lineal por izquierda, su reverso <code>G^R</code> (invirtiendo los lados derechos: <code>A → Bs</code> pasa a <code>A → sB</code>) es lineal por derecha y genera <code>L(G)^R</code>; construyendo el AEF de <code>G^R</code> e invirtiendo todas las flechas (e intercambiando <code>I</code> y <code>F</code>) se obtiene el AEF de <code>G</code>.
+      </div>
+    </div>
+    <!-- ==================== UT IV ==================== -->
+    <div class="card" id="ut4">
+      <h2><span class="badge b-unit">UT IV</span> Autómatas Pushdown, GLC, Formas Canónicas, Parsing y Semántica <span class="badge b-siosi">EL NÚCLEO DEL FINAL</span></h2>
+
+      <h3>1. Semejanzas y Diferencias entre APD y AEF <span class="badge b-alta">2P 2022 (12p)</span></h3>
+      <div class="grid-2">
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Semejanzas</div>
+          <ul style="margin-bottom:0;">
+            <li>Ambos son <strong>aceptores (reconocedores)</strong> con conjunto finito de estados <code>Q</code>, alfabeto de entrada finito <code>S</code>, estados iniciales <code>I</code> y finales <code>F</code>.</li>
+            <li>Ambos leen la cinta de entrada secuencialmente de izquierda a derecha (sin retroceder).</li>
+            <li>Ambos tienen versiones determinísticas y no determinísticas (aunque en APD el no determinismo es estrictamente más poderoso que el determinismo, a diferencia de los AEF).</li>
+          </ul>
+        </div>
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Diferencias</div>
+          <ul style="margin-bottom:0;">
+            <li><strong>Memoria:</strong> El AEF posee memoria finita (solo sus estados); el APD agrega una <strong>pila (stack LIFO) de capacidad potencialmente infinita</strong> con alfabeto de pila <code>U</code>.</li>
+            <li><strong>Poder de reconocimiento:</strong> El AEF reconoce Lenguajes Regulares (Tipo 3); el APD reconoce Lenguajes Libres de Contexto (Tipo 2, estrictamente mayor: puede contar/emparejar índices).</li>
+            <li><strong>Condición de aceptación:</strong> En el AEF basta consumir la entrada y terminar en <code>q ∈ F</code>; en el APD de la cátedra debe consumir toda la entrada, terminar en <code>q ∈ F</code> <strong>Y dejar la pila vacía</strong>.</li>
+            <li><strong>Equivalencia Det/NoDet:</strong> Todo AEF ND tiene un AEFD equivalente; en cambio, <strong>no todo APD ND tiene un APD determinístico equivalente</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>2. Definición Formal de APD, Instrucciones y Configuraciones <span class="badge b-siosi">SÍ O SÍ (2022–2026)</span></h3>
+      <div class="def-box">
+        <div class="def-title">APD Formal (Modelo de la cátedra: Denning / Tomaselli)</div>
+        <ul>
+          <li><strong>Aceptor Pushdown (APD):</strong> 6-tupla <code>M = (Q, S, U, P, I, F)</code> donde:
+            <code>Q</code> conjunto finito de estados; <code>S</code> alfabeto de entrada; <code>U</code> alfabeto de pila; <code>P</code> programa (conjunto finito de instrucciones <code>SCAN</code>, <code>WRITE</code>, <code>READ</code>, rotuladas por estados de <code>Q</code>); <code>I ⊆ Q</code> estados iniciales; <code>F ⊆ Q</code> estados finales.</li>
+          <li><strong>Instrucciones y aplicabilidad:</strong>
+            <ul>
+              <li><code>q] SCAN(s, q')</code>: aplicable si el próximo símbolo de entrada sin leer es <code>s</code>; avanza el cabezal de entrada leyendo <code>s</code> y pasa al estado <code>q'</code> (la pila no cambia): <code>(q, φ, σ) ⊢ (q', φs, σ)</code>.</li>
+              <li><code>q] WRITE(u, q')</code>: siempre aplicable en estado <code>q</code>; apila (escribe al tope) el símbolo <code>u ∈ U</code> y pasa a <code>q'</code> (la entrada no cambia): <code>(q, φ, σ) ⊢ (q', φ, σu)</code>.</li>
+              <li><code>q] READ(u, q')</code>: <strong>aplicable sí y sólo si la máquina está en el estado <code>q</code> Y el símbolo en el tope de la pila es <code>u</code></strong> (por ende la pila no está vacía); desapila (borra) <code>u</code> y pasa a <code>q'</code>: <code>(q, φ, σu) ⊢ (q', φ, σ)</code>. <em>(Pregunta textual 2P Recup 2024!).</em></li>
+            </ul>
+          </li>
+          <li><strong>Configuración:</strong> Terna <code>(q, φ, σ) ∈ Q × S* × U*</code> donde <code>q</code> es el estado actual, <code>φ</code> es el <strong>prefijo de la entrada ya leído</strong> (a la izquierda del cabezal de entrada), y <code>σ</code> es el contenido actual de la pila (con el tope a la derecha).</li>
+          <li><strong>Configuración INICIAL:</strong> <strong><code>(q_I, λ, λ)</code> con <code>q_I ∈ I</code></strong> — la máquina está en un estado inicial, no leyó ningún símbolo de la cinta de entrada (cabezal al principio) y la pila está vacía.</li>
+          <li><strong>Configuración FINAL (de aceptación para <code>ω</code>):</strong> <strong><code>(q_F, ω, λ)</code> con <code>q_F ∈ F</code></strong> — la máquina leyó la totalidad del string <code>ω</code> (cabezal al final de la cinta), la pila quedó vacía (<code>σ = λ</code>) y se encuentra en un estado final.</li>
+          <li><strong>Lenguaje reconocido por M:</strong> <strong><code>L(M) = { ω ∈ S* / ∃ q ∈ I, q' ∈ F : (q, λ, λ) ⊢* (q', ω, λ) }</code></strong>.</li>
+        </ul>
+      </div>
+
+      <!-- SVG Diagrama Configuracion Inicial y Final de APD -->
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 175" width="740" height="170" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+          <!-- Left: Configuracion Inicial -->
+          <rect x="8" y="8" width="356" height="158" rx="10" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"/>
+          <text x="186" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Configuración INICIAL: (qᵢ, λ, λ)</text>
+          <!-- Input tape -->
+          <text x="26" y="54" font-size="11" fill="#64748b">Cinta entrada:</text>
+          <rect x="112" y="40" width="32" height="24" fill="#e2e8f0" stroke="#475569"/><text x="128" y="56" text-anchor="middle" font-size="11" fill="#18181b">s₁</text>
+          <rect x="144" y="40" width="32" height="24" fill="#e2e8f0" stroke="#475569"/><text x="160" y="56" text-anchor="middle" font-size="11" fill="#18181b">s₂</text>
+          <rect x="176" y="40" width="32" height="24" fill="#e2e8f0" stroke="#475569"/><text x="192" y="56" text-anchor="middle" font-size="11" fill="#18181b">…</text>
+          <rect x="208" y="40" width="32" height="24" fill="#e2e8f0" stroke="#475569"/><text x="224" y="56" text-anchor="middle" font-size="11" fill="#18181b">sₙ</text>
+          <polygon points="112,67 107,77 117,77" fill="#1d4ed8"/>
+          <text x="112" y="90" text-anchor="middle" font-size="10" fill="#1d4ed8" font-weight="700">cabezal (φ=λ)</text>
+          <!-- Control box -->
+          <rect x="140" y="104" width="88" height="34" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="184" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Control: qᵢ ∈ I</text>
+          <!-- Empty stack -->
+          <text x="285" y="54" text-anchor="middle" font-size="11" fill="#64748b">Pila (σ=λ)</text>
+          <rect x="266" y="64" width="38" height="70" fill="none" stroke="#475569" stroke-width="1.5"/>
+          <line x1="266" y1="64" x2="304" y2="64" stroke="#f8f7f4" stroke-width="3"/>
+          <text x="285" y="124" text-anchor="middle" font-size="11" fill="#64748b">vacía</text>
+
+          <!-- Right: Configuracion Final -->
+          <rect x="396" y="8" width="356" height="158" rx="10" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"/>
+          <text x="574" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Configuración FINAL: (q_F, ω, λ)</text>
+          <!-- Input tape -->
+          <text x="414" y="54" font-size="11" fill="#64748b">Cinta entrada:</text>
+          <rect x="500" y="40" width="32" height="24" fill="#d1fae5" stroke="#047857"/><text x="516" y="56" text-anchor="middle" font-size="11" fill="#064e3b">s₁</text>
+          <rect x="532" y="40" width="32" height="24" fill="#d1fae5" stroke="#047857"/><text x="548" y="56" text-anchor="middle" font-size="11" fill="#064e3b">s₂</text>
+          <rect x="564" y="40" width="32" height="24" fill="#d1fae5" stroke="#047857"/><text x="580" y="56" text-anchor="middle" font-size="11" fill="#064e3b">…</text>
+          <rect x="596" y="40" width="32" height="24" fill="#d1fae5" stroke="#047857"/><text x="612" y="56" text-anchor="middle" font-size="11" fill="#064e3b">sₙ</text>
+          <polygon points="628,67 623,77 633,77" fill="#047857"/>
+          <text x="618" y="90" text-anchor="middle" font-size="10" fill="#047857" font-weight="700">fin (φ=ω)</text>
+          <!-- Control box -->
+          <rect x="524" y="104" width="96" height="34" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="572" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Control: q_F ∈ F</text>
+          <!-- Empty stack -->
+          <text x="678" y="54" text-anchor="middle" font-size="11" fill="#64748b">Pila (σ=λ)</text>
+          <rect x="659" y="64" width="38" height="70" fill="none" stroke="#047857" stroke-width="1.5"/>
+          <line x1="659" y1="64" x2="697" y2="64" stroke="#f8f7f4" stroke-width="3"/>
+          <text x="678" y="124" text-anchor="middle" font-size="11" fill="#047857">vacía</text>
+        </svg>
+      </div>
+
+      <div class="tip-box">
+        <strong class="tip-head">PREGUNTA INTEGRADORA (2P 2022 F1 y F2 — 10 pts):</strong> <em>"Dada la definición de Hopcroft <code>P=(Q,Σ,Γ,δ,q0,Z0,F)</code>, escribir las instrucciones de la cátedra que implementen <code>δ(q, a, X) = {(p, YZ)}</code>"</em> (donde <code>Y</code> queda en el tope, sobre <code>Z</code>).
+        <br><strong>Solución exacta (se lee <code>a</code> de entrada, se desapila <code>X</code>, y se apila primero <code>Z</code> y luego <code>Y</code> usando estados auxiliares):</strong>
+        <pre class="formula" style="margin:6px 0 0;">q ] SCAN(a, q1)     // (o primero READ(X,q1) y luego SCAN(a,q2); el orden SCAN/READ da igual si q1 es auxiliar)
+q1] READ(X, q2)     // desapila X
+q2] WRITE(Z, q3)    // apila Z (queda debajo)
+q3] WRITE(Y, p)     // apila Y (queda en el tope) y pasa a p</pre>
+      </div>
+
+      <h3>3. Instrucción Impropia, APD Propio (APDP) y Transformación APD → APDP <span class="badge b-alta">MUY ALTA</span></h3>
+      <div class="def-box">
+        <div class="def-title">Definiciones y Procedimiento de 3 Etapas (Proposición 1)</div>
+        <ul>
+          <li><strong>Instrucción impropia:</strong> Una instrucción <code>q] WRITE(u, q')</code> tal que el estado destino <code>q'</code> rotula una instrucción <code>READ</code> (es decir, se escribe en la pila y acto seguido se intenta leer sin haber realizado un <code>SCAN</code> en el medio).</li>
+          <li><strong>Aceptor Pushdown Propio (APDP):</strong> Es un APD que <strong>NO posee ninguna instrucción impropia</strong>. Consecuencia (Proposición 4): los únicos traverses de <code>λ</code> en un APDP son los <em>traverses triviales</em> <code>(q,φ,σ) ⊢* (q,φ,σ)</code>; todo traverse no trivial contiene al menos un <code>SCAN</code>.</li>
+          <li><strong>Procedimiento para transformar APD → APDP (Proposición 1):</strong>
+            <ol style="margin-top:4px;margin-bottom:0;">
+              <li><strong>Etapa 1 (Detectar movimientos "sin resultado neto"):</strong> Buscar todas las secuencias de <code>WRITE</code> y <code>READ</code> (sin <code>SCAN</code>) que parten de un estado <code>q</code> y llegan a un estado <code>q'</code> dejando la pila exactamente igual: <code>(q, φ, σ) ⊢* (q', φ, σ)</code> (solo con writes/reads).</li>
+              <li><strong>Etapa 2 (Agregar atajos equivalentes):</strong> Por cada secuencia sin resultado neto <code>q ⇝ q'</code>:
+                <ul>
+                  <li>Si <code>q' ∈ F</code>, agregar <code>q</code> a <code>F</code>.</li>
+                  <li>Por cada instrucción <code>q'] SCAN(s, r)</code> o <code>q'] READ(v, r)</code> o <code>q'] WRITE(v, r)</code> (propia) accesible desde <code>q'</code>, agregar la misma alternativa saliendo directamente desde <code>q</code> (evitando pasar por la secuencia impropia).</li>
+                </ul>
+              </li>
+              <li><strong>Etapa 3 (Eliminar impropias e inaccesibles):</strong> Borrar todas las instrucciones impropias <code>WRITE(u, q')</code> donde <code>q'</code> es <code>READ</code>, y eliminar estados/instrucciones que hayan quedado inalcanzables.</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+
+      <h3>4. Tabla 1 (UT IV): Analizador Push-Down a partir de una GLC <span class="badge b-siosi">SÍ O SÍ (2P 2025 — 12p)</span></h3>
+      <div class="def-box">
+        <div class="def-title">TABLA 1 (UT IV): Construcción de un Analizador Push-Down (SSL3 p. 71)</div>
+        <p style="margin-bottom:8px;"><strong>Dada:</strong> GLC <code>G = (N, T, P_G, Σ)</code> → <strong>Construir:</strong> APD <code>M = (Q, T, U, P_M, I, F)</code> t.q. <code>L(M) = L(G)</code>.<br>
+        <strong>Conjuntos:</strong> <code>U = N ∪ T ∪ {Σ}</code>; <code>Q = {q_I, q_R} ∪ {q_x / x ∈ U}</code>; <code>I = {q_I}</code>; <code>q_R ∈ F</code>.</p>
+        <div class="table-wrap" style="margin:6px 0;">
+          <table>
+            <thead><tr><th>Función</th><th>Condición</th><th>Instrucciones de M</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Inicializar</strong></td><td>Siempre</td><td><code>q_I ] WRITE(Σ, q_R)</code></td></tr>
+              <tr><td><strong>Expandir</strong></td><td><code>∀ A → ψ ∈ G</code>, <code>A ∈ N ∪ {Σ}</code>, <code>ψ ∈ (N ∪ T)* − {λ}</code></td><td><code>q_R ] READ(A, q_A)</code><br><code>q_A ] WRITE(ψ^R, q_R)</code> <em>(¡en orden inverso! Expandiendo 1 símbolo por transición si piden W expandidos)</em></td></tr>
+              <tr><td><strong>Matching</strong></td><td><code>∀ t ∈ T</code></td><td><code>q_R ] READ(t, q_t)</code><br><code>q_t ] SCAN(t, q_R)</code></td></tr>
+              <tr><td><strong>Aceptar λ</strong></td><td>Si <code>Σ → λ ∈ G</code></td><td><code>q_I ∈ F</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0;font-size:13.5px;"><em>Nota práctica:</em> El APD generado así NO es propio (porque <code>WRITE</code> apunta a <code>q_R</code> que rotula <code>READ</code>). Si piden <strong>APD Propio</strong> desde GLC, primero aplicás Tabla 1 (con <code>W</code> expandidos si piden un símbolo por transición) y luego lo pasás a APDP, o en el caso <code>Σ→A</code> inicializás directo con <code>A</code>.</p>
+      </div>
+
+      <!-- SVG Grafico Generico Analizador Pushdown -->
+      <div class="svg-wrap">
+        <svg viewBox="0 0 700 138" width="680" height="134" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+            </marker>
+          </defs>
+          <!-- qI -->
+          <polygon points="18,68 48,68" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr)"/>
+          <circle cx="72" cy="68" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="72" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">W</text>
+          <text x="72" y="79" text-anchor="middle" font-size="11" fill="#1d4ed8">q_I</text>
+          <text x="72" y="106" text-anchor="middle" font-size="10" fill="#64748b">(doble si Σ→λ)</text>
+          <!-- qI -> qR -->
+          <line x1="94" y1="68" x2="210" y2="68" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr)"/>
+          <text x="152" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Σ</text>
+          <!-- qR (final double circle) -->
+          <circle cx="240" cy="68" r="24" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+          <circle cx="240" cy="68" r="20" fill="none" stroke="#047857" stroke-width="1.4"/>
+          <text x="240" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">R</text>
+          <text x="240" y="79" text-anchor="middle" font-size="11" fill="#047857">q_R</text>
+          <!-- Upper loop: Expandir qA -->
+          <path d="M 262 56 Q 345 10 432 34" fill="none" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arr)"/>
+          <text x="348" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">A (∀ A→ψ)</text>
+          <circle cx="456" cy="36" r="20" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+          <text x="456" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">W</text>
+          <text x="456" y="46" text-anchor="middle" font-size="10.5" fill="#1d4ed8">q_A</text>
+          <path d="M 436 44 Q 350 66 265 64" fill="none" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arr)"/>
+          <text x="355" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">ψ^R</text>
+          <text x="580" y="38" text-anchor="middle" font-size="11" fill="#64748b">Expandir (no terminales)</text>
+          <!-- Lower loop: Matching qt -->
+          <path d="M 262 80 Q 345 126 432 104" fill="none" stroke="#047857" stroke-width="1.7" marker-end="url(#arr)"/>
+          <text x="348" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">t (∀ t∈T)</text>
+          <circle cx="456" cy="102" r="20" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+          <text x="456" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">S</text>
+          <text x="456" y="112" text-anchor="middle" font-size="10.5" fill="#047857">q_t</text>
+          <path d="M 436 94 Q 350 74 265 74" fill="none" stroke="#047857" stroke-width="1.7" marker-end="url(#arr)"/>
+          <text x="355" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">t</text>
+          <text x="580" y="106" text-anchor="middle" font-size="11" fill="#64748b">Matching (terminales)</text>
+        </svg>
+      </div>
+
+      <h3>5. TRAVERSE, las 4 Formas y Tabla 2 (GLC desde APDP) <span class="badge b-siosi">EL TEMA #1 DE TEORÍA</span></h3>
+      <div class="def-box">
+        <div class="def-title">Definición Formal de TRAVERSE (9 pts en 2P 2024; 8 pts en 2P 2023)</div>
+        <p>Sea <code>M = (Q, S, U, P, I, F)</code> un APDP. Una secuencia de movimientos de <code>M</code>:</p>
+        <pre class="formula">(q, φ, σ) ⊢* (q', φ', σ')</pre>
+        <p>es llamada un <strong>TRAVERSE</strong> si se cumplen las <strong>3 condiciones</strong>:</p>
+        <ol>
+          <li><strong><code>φ' = φω</code></strong> (para algún string <code>ω ∈ S*</code>, llamado el <em>string observado</em> por el traverse).</li>
+          <li><strong><code>σ' = σ</code></strong> (la pila termina exactamente con el mismo contenido con el que comenzó).</li>
+          <li>Cada configuración intermedia <code>(q_i, φ_i, σ_i)</code> de la secuencia satisface <strong><code>|σ_i| ≥ |σ|</code></strong> (la pila nunca decrece por debajo de su altura inicial <code>|σ|</code>; el cabezal de la pila nunca lee lo que ya estaba debajo de <code>σ</code>).</li>
+        </ol>
+        <ul style="margin-bottom:0;">
+          <li><strong>Notación:</strong> <code>(q, φ, σ) =ω⇒ (q', φω, σ)</code> (o <code>⊢_T</code>).</li>
+          <li><strong>Conjunto Traverse:</strong> <code>T(q, q') = { ω ∈ S* / (q, φ, σ) =ω⇒ (q', φω, σ) }</code>.</li>
+          <li><strong>Traverse trivial:</strong> <code>(q, φ, σ) ⊢^0 (q, φ, σ)</code> (0 movimientos, observa <code>λ</code>). En un APDP, <code>λ ∈ T(q, q') ⇔ q = q'</code> (Proposición 4).</li>
+          <li><strong>Lenguaje reconocido en función de traverses (Proposición 3):</strong> <code>ω ∈ L(M) ⇔ ω ∈ T(q, q')</code> para algún <code>q ∈ I, q' ∈ F</code>; es decir <code>L(M) = ⋃_{q∈I, q'∈F} T(q, q')</code>.</li>
+        </ul>
+      </div>
+
+      <div class="def-box">
+        <div class="def-title">Proposición 6 — LAS 4 FORMAS MUTUAMENTE EXCLUYENTES DE UN TRAVERSE (SALE EN TODOS LOS EXÁMENES 2022–2026)</div>
+        <div class="table-wrap" style="margin:6px 0;">
+          <table>
+            <thead><tr><th>Caso</th><th>Descripción</th><th>Fórmula EXACTA correcta</th><th>Regla que genera en Tabla 2</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>1°</strong></td>
+                <td>Un único movimiento de <code>SCAN</code> simple (<code>ω = s</code>)</td>
+                <td><code>(q, φ, σ) —S→ (q', φs, σ)</code></td>
+                <td><code>N(q, q') → s</code></td>
+              </tr>
+              <tr>
+                <td><strong>2°</strong></td>
+                <td>Más de un movimiento; el último es un <code>SCAN</code> (<code>ω = ψs</code>, <code>ψ ∈ T(q, q'')</code>)</td>
+                <td><code>(q, φ, σ) —T→ (q'', φψ, σ) —S→ (q', φψs, σ)</code></td>
+                <td><code>N(q, q') → N(q, q'') s</code></td>
+              </tr>
+              <tr>
+                <td><strong>3°</strong></td>
+                <td>Más de un movimiento; el último es un <code>READ</code> y su <code>WRITE</code> coincidente <strong>NO es el primero</strong> (<code>ω = ψθ</code>)</td>
+                <td><code>(q, φ, σ) —T→ (q'', φψ, σ) —W→ (p, φψ, σu) —T→ (p', φψθ, σu) —R→ (q', φψθ, σ)</code></td>
+                <td><code>N(q, q') → N(q, q'') N(p, p')</code></td>
+              </tr>
+              <tr>
+                <td><strong>4°</strong></td>
+                <td>Más de un movimiento; el último es un <code>READ</code> y su <code>WRITE</code> coincidente <strong>ES el primero</strong> (<code>ω = θ</code>)</td>
+                <td><code>(q, φ, σ) —W→ (p, φ, σu) —T→ (p', φθ, σu) —R→ (q', φθ, σ)</code></td>
+                <td><code>N(q, q') → N(p, p')</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <strong class="trap-head">LOS 4 ERRORES TÍPICOS QUE PONE LA CÁTEDRA EN LAS FORMAS DE TRAVERSE (2022, 2023, 2024, 2025, 2026):</strong>
+        <br>• <strong>Error clásico en 2° caso:</strong> ponen <code>(q'', φψ, σ<u>u</u>)</code> después del <code>—T→</code> → <strong>MAL!</strong> Después de un traverse la pila SIEMPRE vuelve a <code>σ</code> (sin <code>u</code>).
+        <br>• <strong>Error clásico en 3° caso:</strong> ponen <code>(p', <u>φθ</u>, σu)</code> olvidándose la <code>ψ</code> → <strong>MAL!</strong> Como antes ya se había leído <code>ψ</code>, debe decir <code>(p', φψθ, σu)</code>.
+        <br>• <strong>Error clásico en 4° caso:</strong> ponen <code>(p, <u>φθ</u>, σu)</code> justo después del <code>—W→</code> → <strong>MAL!</strong> Un <code>WRITE</code> NO lee la entrada; debe decir <code>(p, φ, σu)</code>. Y al final debe cerrar en <code>q'</code> (a veces ponen <code>q</code> por error).
+        <br>• <strong>Diferencia 1° vs 2° (6p en 2023/2024):</strong> Ambos terminan en <code>SCAN</code>, pero el 1° consiste en un único movimiento (<code>ω=s</code>), mientras el 2° tiene más de un movimiento (un traverse previo <code>ψ</code> seguido de un <code>SCAN</code> de <code>s</code>).
+        <br>• <strong>Diferencia 3° vs 4° (6p en 2025):</strong> Ambos tienen &gt;1 movimiento y terminan en <code>READ</code>, pero en el 3° el <code>WRITE</code> coincidente NO es el primer movimiento (hay un traverse previo <code>q→q''</code>), mientras que en el 4° el <code>WRITE</code> coincidente SÍ es el primer movimiento del traverse.
+      </div>
+
+      <div class="def-box">
+        <div class="def-title">TABLA 2 (UT IV): Construcción de una GLC a partir de un APDP (SSL3 p. 77)</div>
+        <p style="margin-bottom:8px;"><strong>Dado:</strong> APDP <code>M = (Q, S, U, P_M, I, F)</code> → <strong>Construir:</strong> GLC <code>G = (N, S, P_G, Σ)</code> t.q. <code>L(G) = L(M)</code>.<br>
+        <strong>Conjunto <code>B</code>:</strong> <strong><code>B = I ∪ { q' / q] WRITE(u, q') ∈ P_M ; q ∈ Q, u ∈ U }</code></strong> (estados iniciales + todos los destinos de instrucciones WRITE).<br>
+        <strong>No terminales:</strong> <code>N = { N(q, q') / q ∈ B, q' ∈ Q }</code> (verificando <code>N(q,q') ⇒* ω en G ⇔ ω ∈ T(q,q') en M</code>).</p>
+        <div class="table-wrap" style="margin:6px 0 0;">
+          <table>
+            <thead><tr><th>Regla</th><th>Si M tiene</th><th>Luego G tiene</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td><code>q] SCAN(s, q')</code>, con <code>q ∈ B</code></td><td><code>N(q, q') → s</code></td></tr>
+              <tr><td><strong>2</strong></td><td><code>q''] SCAN(s, q')</code>, con <code>q ∈ B</code> (y <code>q'' ∈ Q</code>)</td><td><code>N(q, q') → N(q, q'') s</code></td></tr>
+              <tr><td><strong>3</strong></td><td><code>q''] WRITE(u, p)</code> y <code>p'] READ(u, q')</code>, con <code>q ∈ B</code></td><td><code>N(q, q') → N(q, q'') N(p, p')</code></td></tr>
+              <tr><td><strong>4</strong></td><td><code>q] WRITE(u, p)</code> y <code>p'] READ(u, q')</code>, con <code>q ∈ B</code></td><td><code>N(q, q') → N(p, p')</code></td></tr>
+              <tr><td><strong>5</strong></td><td><code>q ∈ I, q' ∈ F</code></td><td><code>Σ → N(q, q')</code></td></tr>
+              <tr><td><strong>6</strong></td><td><code>I ∩ F ≠ ∅</code></td><td><code>Σ → λ</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>6. Transformaciones de GLC, Equivalencia Fuerte y Algoritmos de Simplificación <span class="badge b-siosi">SÍ O SÍ</span></h3>
+      <div class="def-box">
+        <div class="def-title">Definiciones Fundamentales de LLC (Preguntas cortas de 5 pts en 2012–2024)</div>
+        <ul style="margin-bottom:0;">
+          <li><strong>Regla <code>A</code> de <code>G</code>:</strong> Producción de la forma <code>A → α</code> donde <code>A ∈ N ∪ {Σ}</code> y <code>α ∈ (N ∪ T)*</code>.</li>
+          <li><strong>"Handle" (mango / cabeza de producción):</strong> El primer símbolo <code>x</code> de la parte derecha en la producción <code>A → xβ</code>, donde <code>x ∈ (N ∪ T)</code> y <code>β ∈ (N ∪ T)*</code>.</li>
+          <li><strong>Producción útil:</strong> <code>A → α ∈ P</code> es útil si <code>G</code> permite una derivación <strong><code>Σ ⇒* φ A ψ ⇒ φ α ψ ⇒* ω</code> con <code>ω ∈ T*</code></strong> (es alcanzable desde <code>Σ</code> Y genera un string terminal). Si no cumple ambas, es <strong>inútil</strong>. <strong>No terminal útil:</strong> parte izquierda de al menos una producción útil.</li>
+          <li><strong>Producción no generativa (unitaria):</strong> Producción de la forma <code>A → B</code> con <code>A, B ∈ N</code>.</li>
+          <li><strong>NT recursivo por izquierda:</strong> <code>A ⇒+ Aψ</code> (o <code>A ⇒* Aψ</code> no trivial). <strong>Por derecha:</strong> <code>A ⇒+ ψA</code>. <strong>NT cíclico:</strong> <code>A ⇒+ A</code>.</li>
+          <li><strong>Derivación por izquierda mínima:</strong> Derivación por izquierda en la que <strong>ninguna forma sentencial se repite</strong>. <em>(MC: si dice solo "ninguna forma sentencial se repite en una derivación", marcar <strong>derivación mínima</strong> — ¡y si la opción es "derivación por izquierda mínima" cuando no está "derivación mínima", elegir esa!).</em></li>
+          <li><strong>Gramáticas débilmente equivalentes:</strong> <code>L(G_1) = L(G_2)</code>.</li>
+          <li><strong>Gramáticas fuertemente equivalentes:</strong> Son débilmente equivalentes Y para cada <code>ω ∈ L(G_1)</code> existe una correspondencia <strong>uno a uno</strong> entre las derivaciones por izquierda mínimas de <code>ω</code> en <code>G_1</code> y en <code>G_2</code> (preserva la ambigüedad / estructura de árboles).</li>
+        </ul>
+      </div>
+
+      <h4>TABLA MAESTRA: ¿Puede perderse la equivalencia fuerte al transformar una GLC? <span class="badge b-siosi">2P 2023 y 2026 (14 pts)</span></h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Transformación elemental</th><th>¿Puede perder equiv. fuerte?</th><th>Justificación oficial de la cátedra</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Sustitución</strong></td><td><span class="badge b-siosi">SÍ</span></td><td>Proposición 1: si una producción introducida al sustituir ya existía previamente (duplicado), se pierden derivaciones distintas → <strong>puede perderse la equivalencia fuerte</strong>.</td></tr>
+            <tr><td><strong>Expansión</strong></td><td><span class="badge b-media">NO</span></td><td>Proposición 2: introducir nuevos NT para descomponer una producción SIEMPRE preserva equivalencia fuerte.</td></tr>
+            <tr><td><strong>Eliminación de producciones inútiles</strong></td><td><span class="badge b-media">NO</span></td><td>Proposición 4: en <strong>ningún caso</strong>, porque las reglas inútiles nunca participan de ninguna derivación que llegue a un string terminal <code>ω ∈ T*</code>.</td></tr>
+            <tr><td><strong>Eliminación de no generativas (método AEF <code>M(G)</code>)</strong></td><td><span class="badge b-media">NO (con M(G))</span> / <span class="badge b-siosi">SÍ (por sustitución)</span></td><td>Proposición 5: con el <strong>procedimiento de la asignatura (AEF <code>M(G)</code>)</strong> SIEMPRE se mantiene la equivalencia fuerte. <strong>PERO si se eliminan por SUSTITUCIÓN puede perderse la equivalencia fuerte</strong> (si se duplican producciones). <em>¡Esta distinción salió en 2022, 2024 y 2025!</em></td></tr>
+            <tr><td><strong>Factorización por izquierda</strong></td><td><span class="badge b-media">NO</span></td><td>Agrupar prefijo común <code>A→βα_i</code> en <code>A→βA', A'→α_i</code> siempre preserva equivalencia fuerte.</td></tr>
+            <tr><td><strong>Eliminación de recursión por izquierda</strong></td><td><span class="badge b-media">NO</span></td><td>Proposición 7: reemplazar <code>X→α_i | Xβ_j</code> por <code>X→α_i | α_iZ; Z→β_j | β_jZ</code> siempre produce una gramática fuertemente equivalente.</td></tr>
+            <tr><td><strong>Eliminación de producciones λ</strong></td><td><span class="badge b-siosi">SÍ</span></td><td>Solo garantiza <strong>equivalencia débil</strong> (puede introducir ambigüedades o duplicados al expandir anulables).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Algoritmo Marcado T y Marcado Σ (Producciones Inútiles)</div>
+          <p style="font-size:13.5px;"><strong>1) Marcado T</strong> (producciones que generan strings de <code>T*</code>):</p>
+          <pre class="formula" style="margin:4px 0 8px;">1. P_0 = ∅ ; N_0 = ∅ ; i = 0
+2. P_{i+1} = { A → α ∈ P / α ∈ (N_i ∪ T)* }
+3. N_{i+1} = { A ∈ N / A → α ∈ P_{i+1} }
+4. Si P_{i+1} ≠ P_i: i = i+1, ir a 2
+5. P_T = P_{i+1} ; N_T = N_{i+1}</pre>
+          <p style="font-size:13.5px;"><strong>2) Marcado Σ</strong> (producciones de <code>P_T</code> alcanzables desde <code>Σ</code>):</p>
+          <pre class="formula" style="margin:4px 0 6px;">1. Q_1 = { Σ → α ∈ P_T } ; i = 1
+2. Q_{i+1} = Q_i ∪ { A → α ∈ P_T / B → φAψ ∈ Q_i }
+3. Si Q_{i+1} ≠ Q_i: i = i+1, ir a 2
+4. P_Σ = Q_{i+1}  (Producciones útiles = P_Σ)</pre>
+          <p style="margin-bottom:0;font-size:13px;"><strong>Test de vacío (Teorema 1):</strong> Para cualquier GLC es decidible si <code>L(G,A)=∅</code> (o <code>L(G)=∅</code>): basta aplicar Marcado T y ver si <code>A ∈ N_T</code> (o si <code>Σ</code> tiene regla en <code>P_T</code>).</p>
+        </div>
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Eliminación de No Generativas (AEF M(G)) y Anulables (λ)</div>
+          <p style="font-size:13.5px;"><strong>AEF <code>M(G) = (Q, ∅, P', I, F)</code></strong> para eliminar no generativas:</p>
+          <pre class="formula" style="margin:4px 0 6px;">Q  = { A / A→B ∈ P  ∨  B→A ∈ P ; A, B ∈ N }
+P' = { A —λ→ B / A → B ∈ P ; A, B ∈ N }
+I  = { A ∈ Q / Σ→A ∈ P  ∨  B→φAψ ∈ P con φψ ≠ λ }
+F  = { A ∈ Q / A→β ∈ P con β ∉ N }</pre>
+          <p style="font-size:13px;margin-bottom:8px;">Nuevos NT: caminos simples <code>[X_1…X_n]</code> con <code>X_1∈I, X_n∈F</code> sin repetir estados (y <code>[XX]</code> si <code>X∈I∩F</code>). Se conservan las reglas sin símbolos de <code>Q</code>, y las generativas se reescriben reemplazando los NT de <code>I</code> y <code>F</code> por sus cadenas compatibles.</p>
+          <p style="font-size:13.5px;"><strong>Identificación de No Terminales Anulables (<code>A ⇒* λ</code>):</strong></p>
+          <pre class="formula" style="margin:4px 0 0;">1. ANUL_1 = { A ∈ N ∪ {Σ} / A → λ ∈ P }
+2. ANUL_{i+1} = ANUL_i ∪ { A / A→ω ∈ P, ω ∈ (ANUL_i)* }
+3. Repetir hasta ANUL_{i+1} = ANUL_i → ANUL = ANUL_{i+1}
+Eliminación: por cada A→α_1…α_n agregar todas las combinaciones
+omitiendo o no cada α_i ∈ ANUL; borrar toda A→λ; si Σ∈ANUL dejar Σ→λ.</pre>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <strong class="trap-head">DOS TRAMPAS MC ULTRA REPETIDAS (2022, 2023, 2024, 2025, 2026):</strong>
+        <br>1. <strong>Marcado Σ — ¿Cuál NO es correcta?</strong> → La opción que agrega <code>con φψ ≠ λ</code> (<code>Q_{i+1} = Q_i ∪ { A→α ∈ P_T / B→φAψ ∈ Q_i <u>con φψ ≠ λ</u> }</code>). ¡En Marcado Σ NO se exige <code>φψ ≠ λ</code> (si <code>B→A</code> está en <code>Q_i</code>, <code>A</code> también es alcanzable!). La condición <code>φψ ≠ λ</code> pertenece al conjunto <code>I</code> de <em>no generativas</em>, NO al Marcado Σ!
+        <br>2. <strong>No Generativas — ¿Cuál NO es correcta?</strong> → <code>P' = { A→B ∨ B→A ; A,B∈N }</code> (¡eso es la condición de <code>Q</code>, no de <code>P'</code>! <code>P'</code> son transiciones <code>A —λ→ B</code>). También salió en Finales 06/12/2012 y 20/12/2012 la variante donde <code>I = {A∈Q / B→φAψ∈P con φψ≠λ}</code> es INCORRECTA porque <strong>omite <code>Σ→A ∈ P</code></strong>!
+        <br>3. <strong>Factorización por izquierda (Encontrá el error):</strong> Correcto: si <code>A → βα_1, …, A → βα_k</code> (<code>k&gt;1</code>), cambiar por <strong><code>A → βA'</code></strong> y <strong><code>A' → α_1 | … | α_k</code></strong> (en el examen invierten <code>A</code> y <code>A'</code>!).
+      </div>
+
+      <h3>7. Formas Canónicas: GBC vs Forma Normal (Chomsky) vs Forma Stándard (Greibach) <span class="badge b-siosi">SÍ O SÍ (SSL.pdf pp. 90–93)</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Forma Canónica</th>
+              <th>Definición formal exacta (cátedra Tomaselli)</th>
+              <th>Objetivo principal (MC oficial SSL.pdf)</th>
+              <th>Pasos de derivación para string terminal de longitud <code>n</code></th>
+              <th>Teorema equiv. fuerte</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gramática Bien Conformada (GBC)</strong></td>
+              <td><code>Σ → λ</code> ; <code>Σ → A</code> (<code>A∈N</code>) ; <code>A → α</code> con <strong><code>α ∈ (N ∪ T)* − N</code></strong> (o bien <code>A → α</code> con <strong><code>|α| ≥ 2</code></strong> y <code>A → a</code> con <code>a ∈ T</code>) y <strong>cada producción es útil</strong>.<br><em>(= sin λ salvo Σ→λ, sin no generativas, sin inútiles).</em></td>
+              <td><strong>Obtener una gramática limpia para simplificar su estudio</strong> (removiendo inútiles y no generativas).</td>
+              <td><strong>Como máximo <code>2n</code> pasos</strong><br><em>(1 inicial + máx <code>n−1</code> expansiones + máx <code>n</code> terminales)</em></td>
+              <td>Teorema 1: SÍ, siempre fuertemente equivalente.</td>
+            </tr>
+            <tr>
+              <td><strong>Forma Normal (GFN / Chomsky)</strong></td>
+              <td><code>Σ → λ</code><br><code>Σ → A</code> (<code>A ∈ N</code>)<br><code>A → BC</code> (<code>A, B, C ∈ N</code>)<br><code>A → a</code> (<code>a ∈ T</code>)</td>
+              <td><strong>Facilitar el análisis teórico de sus propiedades y comportamiento</strong> (reglas restringidas a formas muy simples; permite <strong>CYK</strong>).</td>
+              <td><strong>Exactamente <code>2n</code> pasos</strong><br><em>(1 inicial <code>Σ→A</code> + <code>n−1</code> reglas <code>A→BC</code> + <code>n</code> reglas <code>A→a</code>)</em></td>
+              <td>Teorema 2: SÍ, siempre fuertemente equivalente (solo usa expansión).</td>
+            </tr>
+            <tr>
+              <td><strong>Forma Stándard (GFS / Greibach)</strong></td>
+              <td><code>Σ → λ</code><br><code>Σ → A</code> (<code>A ∈ N</code>)<br><code>A → aβ</code> (<code>a ∈ T</code>, <code>β ∈ (N ∪ T)*</code>)</td>
+              <td><strong>Hacer más eficiente el análisis sintáctico</strong> (no permite recursión por izquierda; todo handle es terminal).</td>
+              <td><strong>Como máximo <code>n + 1</code> pasos</strong><br><em>(1 inicial <code>Σ→A</code> + máx <code>n</code> pasos porque cada paso genera al menos 1 terminal)</em></td>
+              <td>Teorema 3: SÍ, siempre fuertemente equivalente.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="trap-box">
+        <strong class="trap-head">¡ATENCIÓN CON LOS ERRORES CLÁSICOS EN GBC (2013, 2022, 2024, 2026) Y LOS PASOS DE DERIVACIÓN!</strong>
+        <br>• En "Encontrá UN error en GBC": si dice <code>A → α</code> con <code>|α| ≥ 1</code> → error, debe ser <strong><code>|α| ≥ 2</code></strong> (si no, permitiría <code>A → B</code> no generativa). Si dice <code>α ∈ (N∪T)* − λ</code> → error, debe ser <strong><code>α ∈ (N∪T)* − N</code></strong> (o <code>|α|≥2</code> y <code>A→a</code>). Si dice <code>A → Bβ</code> con <code>β ∈ (N∪T)*</code> → error, debe ser <strong><code>β ≠ λ</code></strong>!
+        <br>• <strong>Nota BNF:</strong> La Forma de Backus-Naur (FBN) <strong>NO</strong> es una forma canónica de GLC; es solo una notación alternativa.
+        <br>• <strong>Memorizá el trío exacto de pasos de <code>SSL.pdf</code>:</strong> GBC = <strong>como máximo <code>2n</code></strong> · GFN = <strong>exactamente <code>2n</code></strong> · GFS = <strong>como máximo <code>n+1</code></strong>.
+      </div>
+
+      <h3>8. Otros Analizadores Sintácticos (LL / LR) y Análisis Semántico <span class="badge b-media">V/F Y COMPLETAR</span></h3>
+      <div class="grid-2">
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Parsing Descendente vs Ascendente (LL(1) y LR)</div>
+          <ul style="margin-bottom:0;">
+            <li><strong>Universales:</strong> CYK y Earley (sirven para cualquier GLC, pero son lentos <code>O(n³)</code> para compiladores reales).</li>
+            <li><strong>Descendentes (Top-Down):</strong> construyen el árbol de la raíz a las hojas (derivación por izquierda). Ej: predictivos recursivos y no recursivos con tabla <code>M[A, a]</code>.</li>
+            <li><strong>Gramática LL(1):</strong> Gramática cuya tabla de análisis sintáctico predictivo <strong>NO tiene entradas con definiciones múltiples</strong>. (L=izq→der, L=derivación por izquierda, 1=un símbolo de preanálisis). Ninguna gramática ambigua ni recursiva por izquierda puede ser LL(1).</li>
+            <li><strong>Ascendentes (Bottom-Up / Desplazamiento-Reducción):</strong> de las hojas a la raíz; trazan una <strong>derivación por derecha en orden inverso</strong> mediante poda del <strong>mango</strong> (substring que concuerda con el lado derecho de una producción).</li>
+            <li><strong>Analizadores LR:</strong> Son más generales que LL (<strong>LR NO es un subconjunto de los predictivos</strong>; ¡al revés!). <strong>Un analizador LR NO examina la pila completa para encontrar los mangos</strong> (un autómata finito sobre la pila recuerda el estado). Jerarquía de poder: <strong><code>SLR &lt; LALR &lt; LR Canónico</code></strong> (LR canónico es el más poderoso; <strong>LR describe MÁS lenguajes que LL</strong>). <em>Trampa MC Final 20/12/2012:</em> el análisis predictivo no recursivo es <strong>descendente</strong> (NO ascendente; ascendentes son desplazamiento-reducción y precedencia de operadores).</li>
+          </ul>
+        </div>
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">Análisis Semántico — Texto Cloze Oficial (SSL.pdf p. 109)</div>
+          <p style="font-size:13.5px;margin-bottom:8px;">«La fase de <strong><u>análisis semántico</u></strong> de un procesador de lenguaje es aquélla que computa la <strong><u>información adicional</u></strong> necesaria para el procesamiento de un lenguaje, una vez que la <strong><u>estructura sintáctica</u></strong> de un programa haya sido obtenida. Es por tanto la fase posterior a la de <strong><u>análisis sintáctico</u></strong>.»</p>
+          <p style="font-size:13.5px;margin-bottom:8px;">«<strong><u>Sintaxis</u></strong> de un LP es el conjunto de reglas formales que especifican la <strong><u>estructura</u></strong> de los programas. <strong><u>Semántica</u></strong> es el conjunto de reglas que especifican el <strong><u>significado</u></strong> de cualquier sentencia sintácticamente válida.»</p>
+          <p style="font-size:13.5px;margin-bottom:0;">• Estructura de datos auxiliar clave: <strong>Tabla de símbolos</strong> (almacena identificadores, tipos, ámbitos).<br>• Objetivo del <strong>analizador semántico</strong> (V/F repetido!): asegurar que el programa satisfaga las reglas de la especificación del lenguaje (declaración en ámbito, <em>lvalue</em>, compatibilidad de tipos / coerciones) para garantizar su correcta ejecución. <em>(Si el V/F dice "analizador sintáctico", es <strong>FALSO</strong>!).</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== UT V ==================== -->
+    <div class="card" id="ut5">
+      <h2><span class="badge b-unit">UT V</span> Máquinas de Turing (John Martin — Cap. 9) <span class="badge b-alta">MC EN FINALES + CUESTIONARIO</span></h2>
+      <div class="def-box">
+        <div class="def-title">Definición Formal 9.1 y 9.2 (Exacta del Cuestionario UTN-FRRe 2012–2024)</div>
+        <ul>
+          <li><strong>Máquina de Turing (MT):</strong> 5-tupla <strong><code>T = (Q, Σ, Γ, q_0, δ)</code></strong> donde:
+            <ul>
+              <li><code>Q</code>: conjunto finito de estados. <strong><code>h_a</code> (aceptación) y <code>h_r</code> (rechazo) NO pertenecen a <code>Q</code></strong>.</li>
+              <li><code>Σ</code> alfabeto de entrada y <code>Γ</code> alfabeto de cinta, con <strong><code>Σ ⊆ Γ</code></strong>, y el símbolo blanco <strong><code>Δ ∉ Γ</code></strong>.</li>
+              <li><strong><code>q_0 ∈ Q</code></strong> es el estado inicial (sí pertenece a <code>Q</code>).</li>
+              <li><strong>Función de transición parcial:</strong>
+                <pre class="formula" style="margin:5px 0;">δ : Q × (Γ ∪ {Δ})  →  (Q ∪ {h_a, h_r}) × (Γ ∪ {Δ}) × {R, L, S}</pre>
+                <em>(¡MC del Final 04/04/2024! Ojo con incluir <code>{h_a, h_r}</code> y <code>(Γ ∪ {Δ})</code> en ambos lados).</em>
+              </li>
+            </ul>
+          </li>
+          <li><strong>Convención del diagrama de transición:</strong> Una flecha de <code>q</code> a <code>q'</code> rotulada <strong><code>x / y, D</code></strong> significa <code>δ(q, x) = (q', y, D)</code> (lee <code>x</code>, escribe <code>y</code>, mueve el cabezal en dirección <code>D ∈ {R, L, S}</code>: derecha, izquierda o quieto <em>Stay</em>).</li>
+          <li><strong>Configuración:</strong> Par <code>(q, φ <u>s</u> ψ)</code> — la MT está en el estado <code>q</code>, el contenido de la cinta es <code>φsψ</code> y el cabezal lecto/escritor apunta al símbolo subrayado <code>s</code>.</li>
+          <li><strong>Configuración INICIAL para entrada <code>ω</code>:</strong> <strong><code>(q_0, <u>Δ</u>ω)</code></strong> (un blanco <code>Δ</code> al extremo izquierdo con el cabezal apuntando a ese <code>Δ</code>, seguido de <code>ω</code>).</li>
+          <li><strong>Aceptación:</strong> Una MT acepta <code>ω</code> si existen cadenas <code>φ, ψ</code> y símbolo <code>s</code> tales que <strong><code>(q_0, <u>Δ</u>ω) ⇒_T* (h_a, φ<u>s</u>ψ)</code></strong>.</li>
+          <li><strong>Casos de NO aceptación (preguntas repetidas!):</strong>
+            <ul>
+              <li>Si la MT <strong>no se detiene</strong> (entra en bucle infinito) → <strong>el string NO es aceptado</strong>.</li>
+              <li>Si el cabezal está en el extremo izquierdo y ejecuta un movimiento hacia la izquierda <code>L</code> (intenta salir de la cinta por la izquierda) → <strong>la máquina rechaza el string</strong> (pasa a <code>h_r</code> / se detiene anormalmente).</li>
+              <li>Si <code>δ(q, s)</code> no está definida → la MT rechaza el string (pasa a <code>h_r</code>).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="def-box">
+        <div class="def-title">Computabilidad, Tesis de Church-Turing y Decidibilidad</div>
+        <ul style="margin-bottom:0;">
+          <li><strong>MT Universal:</strong> Una MT capaz de simular el comportamiento de cualquier otra MT <code>M</code> sobre una entrada <code>ω</code> recibiendo en su cinta la codificación <code>⟨M, ω⟩</code> (fundamento de la computadora de programa almacenado).</li>
+          <li><strong>Variaciones equivalentes:</strong> MT multicinta, MT con cinta infinita hacia ambos lados, MT no determinística — todas tienen el <strong>mismo poder computacional</strong> que la MT estándar.</li>
+          <li><strong>Tesis de Church-Turing:</strong> Todo procedimiento efectivo / algoritmo intuitivamente computable puede ser computado por una Máquina de Turing.</li>
+          <li><strong>Decidibilidad y Problema de la Parada (Halting Problem):</strong> Un lenguaje es <em>decidible (recursivo)</em> si existe una MT que siempre se detiene (acepta en <code>h_a</code> o rechaza en <code>h_r</code>). Es <em>semidecidible (recursivamente enumerable)</em> si una MT acepta los strings del lenguaje pero puede no detenerse para los que no pertenecen. El <strong>Problema de la Parada</strong> (decidir si una MT arbitraria <code>M</code> se detiene con entrada <code>ω</code>) es <strong>indecidible</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- =========================================================
+       TAB 3: PRÁCTICA COMPLETA, RECETAS Y SIMULACROS (2019–2026)
+       ========================================================= -->
+  <section id="tab-practica" class="tab-panel">
+    <div class="print-section-banner">SECCIÓN 3 — PRÁCTICA COMPLETA: RECETAS, GUÍA 2025 Y EXÁMENES REALES (2019–2026)</div>
+
+    <div class="subnav no-print">
+      <a href="#pr-gram">1. Diseño de Gramáticas (Filtro)</a>
+      <a href="#pr-apd">2. Diseño de APD (Filtro)</a>
+      <a href="#pr-aefd">3. Diseño de AEFD (Filtro)</a>
+      <a href="#pr-ut3">4. Algoritmos UT III</a>
+      <a href="#pr-ut4">5. Algoritmos UT IV + CYK</a>
+      <a href="#pr-modelos">6. Simulacros de Finales y Parciales 2019–2026</a>
+    </div>
+
+    <!-- 1. DISEÑO DE GRAMÁTICAS -->
+    <div class="card" id="pr-gram">
+      <h2>1. Diseño de Gramáticas del Tipo Más Simple <span class="badge b-siosi">#1 · FILTRO EN FINALES</span></h2>
+      <p><strong>Guía 2025:</strong> Práctico 1(II) ejercicios 10 al 17. En finales y 1P (2023–2026) siempre piden <em>"construir una gramática del tipo más simple posible"</em> (Regular si no hay emparejamiento de exponentes, o GLC si hay índices acoplados).</p>
+
+      <div class="def-box">
+        <div class="def-title">Receta infalible para descomponer exponentes acoplados</div>
+        <ol style="margin-bottom:0;">
+          <li><strong>Reescribí cada exponente sumando/restando constantes</strong> hasta dejar el mismo parámetro en bloques pareados (anidados de afuera hacia adentro, o consecutivos).
+            <br>• Ejemplo (1P 2026): <code>L = { x^(a+2) z^(b-1) y^i x^(b+1) z^a / a≥0, b≥1, i≥0 }</code>
+            <br>→ Separá constantes: <code>x² · [ x^a · ( z^(b-1) · y^i · x^(b-1) · x² ) · z^a ]</code>.
+            <br>→ Externo (<code>a≥0</code>): <code>A → xAz | B</code> (con <code>Σ → xxA</code>).
+            <br>→ Medio (<code>b≥1</code>, sea <code>b' = b−1 ≥ 0</code>): <code>B → zBx | Yxx | xx</code>.
+            <br>→ Interno (<code>i≥0</code>): <code>Y → yY | y</code> (sin reglas λ innecesarias!).</li>
+          <li><strong>Chequeá los límites mínimos (<code>≥0</code> vs <code>≥1</code>, <code>&gt;0</code>, <code>par/impar</code>):</strong> Probá siempre el string más corto posible (ej. <code>a=0, b=1, i=0 ⇒ xxxx</code>) y verificá que <strong>ninguna producción genere λ fuera de <code>Σ → λ</code></strong>.</li>
+          <li><strong>Si piden <code>L_2^R · L_1</code> (1P 2023):</strong> Primero invertí <code>L_2</code> algebraicamente (ej. si <code>L_2 = {1^(n+2) 0^n}</code>, entonces <code>L_2^R = {0^n 1^(n+2)}</code>) y concatená <code>Σ → A B</code> con <code>A</code> generando <code>L_2^R</code> y <code>B</code> generando <code>L_1</code>!</li>
+          <li><strong>Si es Regular (Tipo 3):</strong> ¡No mezcles lineal por izquierda y derecha ni uses <code>A → BC</code>! Mantené SIEMPRE lineal por derecha (<code>A → tB | t</code>) o por izquierda (<code>A → Bt | t</code>).</li>
+        </ol>
+      </div>
+
+      <details open>
+        <summary><span>Ejemplos Reales Resueltos (Parciales y Finales 2023–2026)</span><span class="badge b-unit">UT II</span></summary>
+        <div class="details-body">
+          <p><strong>A) Final 05/04/2023 (ej. 5):</strong> <code>L = { a^(n+m) b^(m+t) a^t b^n / n,t &gt; 0; m ≥ 0 }</code><br>
+          <em>Descomposición:</em> <code>a^n · (a^m b^m) · (b^t a^t) · b^n</code> → <code>n</code> envuelve todo; adentro van dos bloques consecutivos <code>M</code> (<code>m≥0</code>) y <code>T</code> (<code>t&gt;0</code>):
+          <pre class="formula">Σ → A
+A → aAb | aMTb | aTb     (porque m≥0 puede ser 0, t≥1 nunca es 0)
+M → aMb | ab
+T → bTa | ba             → Tipo 2 (GLC)</pre></p>
+
+          <p><strong>B) 1er Parcialito ISI A 2023 (solución aprobada):</strong> <code>L = { a^i b^k c^j / i impar; k ≥ 0; j = 1 + i + 2k }</code><br>
+          <em>Descomposición:</em> <code>a^i · b^k · c · c^(2k) · c^i</code> → <code>i</code> impar envuelve <code>(b^k c c^(2k))</code>:
+          <pre class="formula">Σ → A
+A → aBc | aXc            (i=1 o i≥3 impar: A va a X y X vuelve a A, sumando de a 2)
+X → aAc
+B → bBcc | c             (k≥0 con un c fijo en el medio) → Tipo 2 (GLC)</pre></p>
+
+          <p><strong>C) 1P 2024 F2:</strong> <code>L = { (0∪1)^x 1^(k-1) 2^m 0^(2k) (0∪1)^(x+1) / x,m≥0; k≥1 }</code><br>
+          <em>Descomposición:</em> <code>(0∪1)^x · [ 1^(k-1) · 2^m · 0^(2(k-1)) · 00 ] · (0∪1)^x · (0∪1)</code>:
+          <pre class="formula">Σ → A0 | A1
+A → 0A0 | 0A1 | 1A0 | 1A1 | B
+B → 1B00 | M00 | 00
+M → 2M | 2               → Tipo 2 (GLC)</pre></p>
+
+          <p style="margin-bottom:0;"><strong>D) Recup 1P 2023 (Regular):</strong> <code>L = { (ab)^n 2^(2m) b^x / n,m≥0, x&gt;0 }</code> (pide Gramática REGULAR):
+          <pre class="formula" style="margin-bottom:0;">Σ → A | B | C
+A → aA1 ;  A1 → bA | bB | bC
+B → 2B1 ;  B1 → 2B | 2C
+C → bC | b               → Tipo 3 (Regular lineal por derecha)</pre></p>
+        </div>
+      </details>
+    </div>
+
+    <!-- 2. DISEÑO DE APD -->
+    <div class="card" id="pr-apd">
+      <h2>2. Diseño de Autómatas Pushdown (APD) + Programa <span class="badge b-siosi">#2 · FILTRO EN 2P Y FINALES</span></h2>
+      <p><strong>Guía 2025:</strong> Práctico 3(I) ejercicios 1 al 9. En 2P 2024–2026 vale 18–20 pts con mínimo 8–10 para aprobar. <strong>Siempre entregá: diagrama + programa completo + <code>I = {...}</code> + <code>F = {...}</code> + traza de un string de prueba.</strong></p>
+
+      <div class="def-box">
+        <div class="def-title">Patrones clave para diseñar cualquier APD en 5 minutos</div>
+        <ol style="margin-bottom:0;">
+          <li><strong>Relaciones lineales con desigualdad o constantes (ej. <code>j ≥ 2i − 1</code> o <code>x = k + z − 1</code>):</strong>
+            <ul>
+              <li>Si un bloque aparece con factor <code>2</code> (ej. <code>2i</code>): por cada símbolo leído de <code>i</code> hacé <strong>dos <code>WRITE</code> seguidos</strong> (o leé de a dos en la etapa de <code>READ</code>).</li>
+              <li>Si hay un <code>− 1</code> o <code>+ 1</code> (ej. <code>x = k + z − 1</code> ⇒ <code>x + 1 = k + z</code>): precargá 1 marca al inicio con un <code>WRITE</code> antes del primer <code>SCAN</code>, o consumí 1 símbolo extra sin hacer <code>READ</code>.</li>
+              <li>Si hay un <code>≥</code> (ej. <code>j ≥ 2i − 1</code>): agregá un lazo de <code>SCAN</code> libre <em>sin</em> tocar la pila para absorber el excedente (no determinísticamente o al final tras vaciar la pila).</li>
+              <li><strong>Regla de oro de la pila:</strong> ¡NUNCA te olvides de que para aceptar la pila tiene que quedar <strong>vacía (<code>σ = λ</code>)</strong>!</li>
+            </ul>
+          </li>
+          <li><strong>Problemas aplicados con energía/recursos (clásico histórico: Mario Bros 2007 → Pikachu 2023 → Charmander 2025):</strong>
+            <ul>
+              <li>La pila almacena las unidades de energía (símbolo <code>e</code>). Los estados de control recuerdan la racha de símbolos de espera (<code>0</code>, <code>1</code> o <code>2</code> símbolos <code>-</code> / <code>#</code> seguidos).</li>
+              <li>Al llegar el 3er <code>#</code> seguido: ejecutás <code>READ(e)</code> (1 o 2 veces según el enunciado; si la pila no tiene suficientes <code>e</code>, el <code>READ</code> se traba → rechaza/muere!). Al recibir energía <code>e</code>: hacés <code>WRITE(e)</code> y reseteás el contador de espera a <code>0</code>.</li>
+              <li>En la fase de fuego/pisos: por cada <code>B</code> (o <code>I</code>), hacés 2 <code>READ(e)</code> (y si sobra energía al final, agregá un estado de limpieza que vacíe los <code>e</code> sobrantes si el enunciado permite sobrante, o no si pide exacto!).</li>
+            </ul>
+          </li>
+          <li><strong>Estructuras anidadas (2P 2026: <code>si</code>, <code>sino</code>, <code>fin_si</code>, <code>mientras</code>, <code>fin_mientras</code>):</strong>
+            <ul>
+              <li>Cada estructura abierta apila un marcador distinto: <code>si</code> apila <code>S</code>; <code>mientras</code> apila <code>M</code>.</li>
+              <li><code>sino</code> (opcional y a lo sumo uno por <code>si</code>): hace <code>READ(S)</code> y luego <code>WRITE(E)</code> (cambia el tope de "si sin sino" a "si con sino", impidiendo dos <code>sino</code> seguidos para el mismo <code>si</code> y rechazando <code>sino</code> si en el tope hay <code>M</code> o pila vacía!).</li>
+              <li><code>fin_si</code> hace <code>READ(S)</code> o <code>READ(E)</code>; <code>fin_mientras</code> hace <code>READ(M)</code>. Acepta en el estado principal cuando la pila queda vacía!</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <details>
+        <summary><span>Soluciones completas: 2P 2026 (si-sino-mientras) y 2P 2024 F1 (x=k+z-1)</span><span class="badge b-unit">UT IV</span></summary>
+        <div class="details-body">
+          <p><strong>A) 2P 02/07/2026 (ej. 4): <code>si, sino, fin_si, mientras, fin_mientras</code></strong> (Alfabeto de pila <code>U = {S, E, M}</code>):</p>
+          <pre class="formula">1] SCAN(si, 2) (mientras, 3) (sino, 4) (fin_si, 6) (fin_mientras, 7)
+2] WRITE(S, 1)            // abrió un 'si' (sin 'sino' todavía)
+3] WRITE(M, 1)            // abrió un 'mientras'
+4] READ(S, 5)             // 'sino' solo válido si el tope es 'S' (un 'si' sin 'sino')
+5] WRITE(E, 1)            // marca que ese 'si' ya usó su 'sino'
+6] READ(S, 1) (E, 1)      // 'fin_si' cierra tanto 'S' como 'E'
+7] READ(M, 1)             // 'fin_mientras' solo cierra 'M'
+I = {1},  F = {1}         (o I={0} con 0] SCAN(si,2)(mientras,3) para rechazar λ si no se acepta vacía)</pre>
+
+          <p style="margin-bottom:4px;"><strong>B) 2P 28/06/2024 F1 (ej. 4): <code>L = { (a∪b)^x 1^z 2^y (21)^k / x = k + z − 1; y &gt; 0; x ≥ 1; k,z ≥ 0 }</code></strong><br>
+          <em>Truco:</em> <code>x + 1 = z + k</code>. Apilo un <code>*</code> extra al arrancar, apilo un <code>*</code> por cada <code>a/b</code> (mínimo 1), desapilo un <code>*</code> por cada <code>1</code>, leo <code>2^y</code> (<code>y&gt;0</code>) sin tocar pila, y desapilo un <code>*</code> por cada par <code>21</code>:</p>
+          <pre class="formula" style="margin-bottom:0;">1] WRITE(*, 2)            // el "+1" de x + 1 = z + k
+2] SCAN(a, 3) (b, 3)      // exige x ≥ 1
+3] WRITE(*, 4)
+4] SCAN(a, 3) (b, 3) (1, 5) (2, 6)   // sigue x, o pasa a z (si z>0) o directo a 2^y (si z=0)
+5] READ(*, 7)
+7] SCAN(1, 5) (2, 6)      // más 1's (z), o primer '2' de 2^y (exige y ≥ 1)
+6] SCAN(2, 6) (2, 8)      // absorbe 2's de 2^y (ND) o empieza el par '21' (k>0)
+8] SCAN(1, 9)
+9] READ(*, 10)
+10] SCAN(2, 8)            // más pares '21'
+I = {1},  F = {6, 10}     (Acepta solo si toda la pila quedó vacía ⇒ x + 1 = z + k!)</pre>
+        </div>
+      </details>
+    </div>
+
+    <!-- 3. DISEÑO DE AEFD -->
+    <div class="card" id="pr-aefd">
+      <h2>3. Diseño de AEF / AEFD <span class="badge b-siosi">#3 · FILTRO EN 1P Y FINALES</span></h2>
+      <p><strong>Guía 2025:</strong> Práctico 2 ejercicios 12, 13, 14 (14.1–14.18), 32 y 33.</p>
+
+      <div class="def-box">
+        <div class="def-title">Las 3 familias de AEFD que aparecen en 2019–2026</div>
+        <ol style="margin-bottom:0;">
+          <li><strong>Producto cartesiano de contadores modulares (1P 2024 F2, 1P 2025 F1, 1P 2026 F2):</strong>
+            <br>Ej. 1P 2026: <code>ω ∈ {1,2,3}*</code> con <code>suma ≡ 2 (mod 5)</code> Y <code>longitud par</code>.
+            <br>→ Definí estados como pares <strong><code>(r, p)</code></strong> con <code>r ∈ {0,1,2,3,4}</code> (resto mod 5) y <code>p ∈ {P, I}</code> (par/impar). Total = <code>5 × 2 = 10</code> estados.
+            <br>→ Inicial: <code>(0, P)</code>. Final: <code>(2, P)</code>.
+            <br>→ Transición desde <code>(r, p)</code> con dígito <code>d ∈ {1,2,3}</code>: <strong><code>((r + d) mod 5, ¬p)</code></strong>. ¡Imposible equivocarse!</li>
+          <li><strong>Única subcadena de dos o más <code>#</code> / <code>*</code> / <code>a</code> / <code>c</code> + conteo entre separadores (1P 2023 F1/F2, Final 05/04/2023):</strong>
+            <br>→ Dividí el autómata en <strong>dos mitades</strong>: <em>"antes de ver el grupo ≥2"</em> y <em>"después de haber visto el grupo ≥2"</em> (más estado trampa si aparece un segundo grupo ≥2!).
+            <br>→ Dentro de cada mitad, si además exige <em>"cantidad de <code>b</code> entre <code>c</code>'s múltiplo de 3"</em>, poné 3 estados para el resto mod 3 de <code>b</code> desde la última <code>c</code>; al leer una nueva <code>c</code> solo permitís pasar si el resto es 0 (o al revés si exige NO múltiplo de 3).</li>
+          <li><strong>ADN / Complemento / Patrones prohibidos (1P 2019, Final 21/02/2019, Finales tarjeta magnética):</strong>
+            <br>→ Si piden <em>"RECHACE si tiene la marca genética (condición A Y condición B)"</em>: construí primero el <strong>AEFD completo</strong> (con todas las transiciones definidas!) que <strong>ACEPTA</strong> la marca, y al final <strong>invertí los estados finales</strong> (<code>F' = Q − F</code>). ¡Recordá: el complemento solo funciona sobre un AEFD completo!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 4. ALGORITMOS UT III -->
+    <div class="card" id="pr-ut3">
+      <h2>4. Procedimientos Mecánicos de UT III (Puntos Seguros) <span class="badge b-siosi">SÍ O SÍ</span></h2>
+      <div class="grid-2">
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">A) AEF-λ → AEF → AEFD (Guía P2 ej. 7–10)</div>
+          <ol style="margin-bottom:0;font-size:13.8px;">
+            <li>Calculá <strong><code>λ[q]</code></strong> para cada estado <code>q</code> (todos los alcanzables con 0 o más <code>λ</code>).</li>
+            <li>Para cada <code>q</code> y cada símbolo <code>s ∈ S</code>: mirá a qué estados llegan desde <code>λ[q]</code> con <code>s</code>, y a eso aplicale <code>λ[...]</code> (o sin la segunda clausura si ya tomaste <code>λ</code> a la entrada; si pasás directo a AEFD, el estado inicial es <code>I_d = λ[I]</code> y cada transición <code>X —s→ λ[⋃_{q∈X} δ(q,s)]</code>!).</li>
+            <li><strong>Finales:</strong> todo estado <code>q</code> (o subconjunto <code>X</code>) que intersecte a <code>F</code> (<code>λ[q] ∩ F ≠ ∅</code>).</li>
+          </ol>
+        </div>
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">B) GRLI ↔ AEF (¡MUY TOMADO 2025–2026! Guía P2 ej. 26–27)</div>
+          <ol style="margin-bottom:0;font-size:13.8px;">
+            <li><strong>De GRLI a AEF:</strong>
+              <br>• Invertí cada lado derecho de <code>G</code> para obtener <code>G^R</code> (GRLD): <code>A → Bs</code> pasa a <code>A → sB</code>; <code>A → s</code> queda igual.
+              <br>• Aplicá <strong>Tabla 2 (UT III)</strong> sobre <code>G^R</code> → obtenés AEF <code>M^R</code>.
+              <br>• <strong>Invertí todas las flechas</strong> de <code>M^R</code> e <strong>intercambiá <code>I</code> y <code>F</code></strong> → ¡listo, ese es el AEF de la GRLI!</li>
+            <li><strong>De AEF a GRLI:</strong> Invertí flechas e intercambiá <code>I ↔ F</code> → aplicá <strong>Tabla 1 (UT III)</strong> → invertí el lado derecho de cada producción.</li>
+          </ol>
+        </div>
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">C) Sistema de Ecuaciones → ER Mínima (Guía P2 ej. 29–31)</div>
+          <ol style="margin-bottom:0;font-size:13.8px;">
+            <li>Escribí una ecuación por estado (Proposición 2): <code>E(q) = ⋃ s·E(q') [∪ λ si q∈F]</code>.</li>
+            <li>Empezá por la ecuación de un estado más "profundo" (o el que tenga menos incógnitas). Si aparece <code>X = P·X ∪ Q</code>, aplicá <strong>Arden: <code>X = P*·Q</code></strong>.</li>
+            <li>Sustituí en las demás ecuaciones hasta despejar <code>E(q_I)</code> (y si hay varios iniciales, <code>L(M) = ⋃_{q∈I} E(q)</code>).</li>
+            <li>Simplificá usando identidades: <code>(a*b)*a* = (a∪b)*</code>, <code>a*a* = a*</code>, <code>λ ∪ aa* = a*</code>, <code>∅·X = ∅</code>, <code>X ∪ ∅ = X</code>.</li>
+          </ol>
+        </div>
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">D) Minimización (Particiones) y Mt → Ms (Guía P2 ej. 1–6)</div>
+          <ol style="margin-bottom:0;font-size:13.8px;">
+            <li><strong>Eliminar inaccesibles</strong> desde <code>q_I</code> primero!</li>
+            <li><strong><code>P_1</code>:</strong> en AEF = <code>{ F, Q−F }</code>; en <code>M_t</code> = agrupar estados con idéntica fila de salidas; en <code>M_s</code> = agrupar por igual salida <code>h(q)</code>.</li>
+            <li><strong>Refinar <code>P_{k+1}</code>:</strong> separar dos estados del mismo bloque si para algún <code>s</code> sus sucesores caen en bloques distintos de <code>P_k</code>. Parar cuando <code>P_{k+1} = P_k</code>.</li>
+            <li><strong><code>M_t → M_s</code>:</strong> crear un estado <code>(q, r)</code> por cada salida distinta <code>r</code> con la que se <em>entra</em> a <code>q</code> (y el inicial si hace falta); salida <code>h(q, r) = r</code>; desde <code>(q, r')</code> con entrada <code>s</code> va a <code>(f_T(q,s), g(q,s))</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. ALGORITMOS UT IV + CYK -->
+    <div class="card" id="pr-ut4">
+      <h2>5. Procedimientos Mecánicos de UT IV (APD, Simplificaciones, GFN + CYK y GFS) <span class="badge b-siosi">SÍ O SÍ</span></h2>
+
+      <div class="grid-2">
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">A) APD → APDP y APDP → GLC (Guía P3(I) ej. 10–11)</div>
+          <ul style="margin-bottom:0;font-size:13.8px;">
+            <li><strong>APD → APDP:</strong> Listá todas las impropias <code>q] WRITE(u, q')</code> con <code>q'</code> de tipo <code>READ</code>. Trazá los caminos balanceados <code>W…R</code> sin <code>SCAN</code> (secuencias sin resultado neto <code>q ⇝ r</code>). Copiá en <code>q</code> las transiciones salientes de <code>r</code> (y si <code>r∈F</code>, <code>q∈F</code>). Borrá las impropias y estados muertos.</li>
+            <li><strong>APDP → GLC (Tabla 2):</strong>
+              <br>1) Calculá <strong><code>B = I ∪ {destinos de WRITE}</code></strong>.
+              <br>2) Aplicá Reglas 1 a 6 solo para <code>q ∈ B</code>!
+              <br>3) Si te piden comprobar con un string: hacé primero la secuencia de configuraciones en el APDP y usá esa traza para derivarlo en <code>G</code>.</li>
+          </ul>
+        </div>
+        <div class="def-box" style="margin:0;">
+          <div class="def-title">B) Orden exacto para convertir a GBC (Guía P3(II) ej. 1–9)</div>
+          <ol style="margin-bottom:0;font-size:13.8px;">
+            <li><strong>Eliminar producciones λ</strong> (si las hay): hallar <code>ANUL_1, ANUL_2…</code> y expandir combinaciones (dejar <code>Σ→λ</code> solo si <code>Σ∈ANUL</code>).</li>
+            <li><strong>Expandir reglas de <code>Σ</code></strong> a la forma <code>Σ → A</code> (si hiciera falta).</li>
+            <li><strong>Eliminar No Generativas (<code>A → B</code>):</strong> armar AEF <code>M(G)</code> con <code>Q, P', I, F</code>, hallar todos los caminos simples <code>[X_1…X_n]</code> de <code>I</code> a <code>F</code> (incl. <code>[XX]</code> si <code>X∈I∩F</code>), y reescribir las producciones generativas.</li>
+            <li><strong>Eliminar Inútiles:</strong> primero <strong>Marcado T</strong> (generan terminales → <code>P_T</code>) y luego <strong>Marcado Σ</strong> (alcanzables desde <code>Σ</code> en <code>P_T</code> → <code>P_Σ</code>). <em>(Tip: podés hacer inútiles antes de no generativas para achicar <code>M(G)</code>, y repetir al final para garantizar que todo es útil!).</em></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="def-box">
+        <div class="def-title">C) Forma Normal (Chomsky) + Algoritmo CYK — Ejemplo REAL de Final (05/04/2023 y Final Pikachu)</div>
+        <p><strong>Consigna repetida literalmente 2 veces en finales + Guía P3(II) ej. 10:</strong> Dada <code>G: Σ→S ; S→SAc | BbB ; A→SS | d ; B→Ae</code>, llevar a Forma Normal y evaluar <code>ω = debde</code> con CYK.</p>
+        <p><strong>Paso 1 — Forma Normal (solo expansión, <code>|α| &gt; 2</code> y terminales mezclados):</strong></p>
+        <pre class="formula">Σ → S
+S → S[Ac] | B[bB]       [Ac] → A[c]       [bB] → [b]B
+A → SS | d              B → A[e]
+[b] → b    [c] → c      [e] → e</pre>
+        <p><strong>Paso 2 — Tabla Triangular CYK para <code>ω = d e b d e</code> (<code>n = 5</code>):</strong><br>
+        En la fila <code>i</code> (longitud del substring), celda <code>(i, j)</code> (empieza en posición <code>j</code>, longitud <code>i</code>):
+        <br>• <strong>Fila 1 (<code>i=1</code>):</strong> NT que producen directamente el terminal <code>ω_j</code>.
+        <br>• <strong>Fila <code>i &gt; 1</code>:</strong> probás todas las particiones <code>k = 1 … i−1</code> combinando <code>celda(k, j) × celda(i−k, j+k)</code> y ponés todo NT <code>X</code> con regla <code>X → YZ</code> donde <code>Y</code> está en la primera y <code>Z</code> en la segunda.</p>
+        <div class="table-wrap" style="margin:6px 0;">
+          <table>
+            <thead><tr><th>Long. <code>i</code></th><th>j=1 (<code>d</code>)</th><th>j=2 (<code>e</code>)</th><th>j=3 (<code>b</code>)</th><th>j=4 (<code>d</code>)</th><th>j=5 (<code>e</code>)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>i = 5</strong></td><td><strong><code>S</code></strong> <em>(de <code>B</code>[1..2] × <code>[bB]</code>[3..5])</em> ✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td><strong>i = 4</strong></td><td><code>∅</code></td><td><code>∅</code></td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td><strong>i = 3</strong></td><td><code>∅</code></td><td><code>∅</code></td><td><code>[bB]</code> <em>(de <code>[b]</code>×<code>B</code>)</em></td><td>—</td><td>—</td></tr>
+              <tr><td><strong>i = 2</strong></td><td><code>B</code> <em>(de <code>A</code>×<code>[e]</code>)</em></td><td><code>∅</code></td><td><code>∅</code></td><td><code>B</code> <em>(de <code>A</code>×<code>[e]</code>)</em></td><td>—</td></tr>
+              <tr><td><strong>i = 1</strong></td><td><code>A</code> (<code>d</code>)</td><td><code>[e]</code> (<code>e</code>)</td><td><code>[b]</code> (<code>b</code>)</td><td><code>A</code> (<code>d</code>)</td><td><code>[e]</code> (<code>e</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0;"><strong>Conclusión:</strong> Como <code>S ∈ celda(5, 1)</code> y <code>Σ → S ∈ G</code>, entonces <strong><code>ω = debde ∈ L(G)</code></strong>! <em>(Tip: si piden "todos los árboles de derivación posibles", simplemente bajás desde la celda superior siguiendo cada par <code>(Y, Z)</code> que generó a <code>S</code>).</em></p>
+      </div>
+
+      <div class="def-box">
+        <div class="def-title">D) Forma Stándard (Greibach) — Receta con Proposición 7 (Guía P3(II) ej. 11–12)</div>
+        <ol style="margin-bottom:0;">
+          <li>Asegurate de que <code>G</code> esté <strong>Bien Conformada</strong> (sin λ, sin no generativas, sin inútiles).</li>
+          <li><strong>Ordená los NT</strong> (<code>A_1, A_2, …, A_k</code>) e identificá los recursivos por izquierda.</li>
+          <li>Para cada NT <code>X</code> en orden:
+            <ul>
+              <li><strong>Paso 1 (Sustituir handles menores):</strong> si <code>X → Yβ</code> con <code>Y</code> ya procesado (en <code>M</code>), sustituí <code>Y</code> por todas sus partes derechas.</li>
+              <li><strong>Paso 2 (Proposición 7 — Eliminar recursión izquierda directa en <code>X</code>):</strong> si quedan reglas <code>X → α_1 | … | α_n</code> (sin handle <code>X</code>) y <code>X → Xβ_1 | … | Xβ_m</code>, reemplazalas por:
+                <br><code>X → α_1 | … | α_n | α_1 Z | … | α_n Z</code> y <code>Z → β_1 | … | β_m | β_1 Z | … | β_m Z</code>.</li>
+            </ul>
+          </li>
+          <li><strong>Sustitución hacia atrás:</strong> ahora ningún NT es recursivo por izquierda; sustituí los handles no terminales restantes en un número finito de pasos hasta que TODAS las reglas (salvo <code>Σ→A/λ</code>) empiecen con un terminal <code>A → aβ</code>!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 6. SIMULACROS COMPLETOS -->
+    <div class="card" id="pr-modelos">
+      <h2>6. Simulacros Reales de Finales y Parciales (2019–2026) <span class="badge b-alta">CRONOMETRÁ 2 HS</span></h2>
+      <p>Hacé al menos 2 de estos simulacros en papel (sin mirar apuntes) antes de decidir entre el 10/12 y el 17/12.</p>
+
+      <details open>
+        <summary><span>Simulacro 1 — Final Real 05/04/2023 (Práctica) + Final Real 04/04/2024 (Teoría)</span><span class="badge b-siosi">RECOMENDADO #1</span></summary>
+        <div class="details-body">
+          <p><strong>PARTE PRÁCTICA (Final 05/04/2023 — mín. 5 pts en ejs. 4 y 5):</strong></p>
+          <ol>
+            <li>Minimizar un AEF dado (estados A..E; D final — practicar con Guía P2 ej. 5).</li>
+            <li>Dada <code>G: Σ→S|λ ; S→AbaC|Aba|baC|ba ; A→bC|d ; C→d|Cd</code>, obtener un APD con <code>L(M)=L(G)</code>. <em>Los <code>W</code> deben estar expandidos (un símbolo por transición).</em></li>
+            <li>Obtener la GFN equivalente a <code>G: Σ→S ; S→SAc|BbB ; A→SS|d ; B→Ae</code> y evaluar <code>ω=debde ∈ L(G)</code> con CYK.</li>
+            <li><strong>(FILTRO)</strong> Diseñar un autómata sobre <code>S={0, 1, *}</code> que reconozca strings con un <strong>único grupo de varios asteriscos consecutivos</strong> (acepta <code>**</code>, <code>*10*1**</code>, <code>10***00</code>; rechaza <code>**1**</code>, <code>0****0**1</code>, <code>0101</code>, <code>1*1</code>, <code>λ</code>).</li>
+            <li><strong>(FILTRO)</strong> Diseñar gramática del tipo más simple posible para <code>L = { a^(n+m) b^(m+t) a^t b^n / n,t &gt; 0; m ≥ 0 }</code>.</li>
+          </ol>
+          <p><strong>PARTE TEÓRICA (Final 04/04/2024):</strong></p>
+          <ol style="margin-bottom:0;">
+            <li>(14p) Defina formalmente derivación por izquierda; explique con sus palabras las dos definiciones alternativas de ambigüedad y cómo se relacionan.</li>
+            <li>(6p) Encontrar UN error y corregir en 3 enunciados: (a) concepto de lenguaje/Chomsky; (b) analizador sintáctico reconoce palabras; (c) gramática como enfoque analítico.</li>
+            <li>(10p) Completar Proposición 2: sistema de ecuaciones lineales de conjuntos <code>E(q)</code>, <code>V(q,q')</code>, <code>W(q)</code>.</li>
+            <li>(20p) 10 Multiple Choice: <code>L(G,A)</code>, GLC <code>φ,ψ=λ ∧ ω≠λ</code>, derivación mínima, <code>f_S((q,r'),s)</code>, k-equivalentes, AEF→AEFD, <code>L(G,A) ⊇ sL(G,B)</code>, formas de traverse, máquina conectada, <code>δ</code> de MT.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary><span>Simulacro 2 — Final Real 02/03/2023 + Final Pikachu (2023)</span><span class="badge b-unit">FINALES 2023</span></summary>
+        <div class="details-body">
+          <p><strong>Final 02/03/2023 (Práctica):</strong></p>
+          <ol>
+            <li>(10p) AEF-λ → AEF (sin λ).</li>
+            <li>(10p) AEF → Gramática con <code>L(M) = L(G)</code> (Tabla 1 UT III).</li>
+            <li>(10p) <code>G: Σ→A|λ ; A→aBb|ab ; B→Bb|b</code> → APD Propio equivalente (aplicando reglas).</li>
+            <li>(10p — FILTRO) Gramática más simple para <code>L = { a^(p-2) e^(2k+1) a^k d^(2p) b^n / n,k ≥ 0, p ≥ 2 }</code>.</li>
+            <li>(10p — FILTRO) APD + programa para <code>L = { 1^(2n-1) 0^(n+x) (11)^(m+2) / n ≥ 1, x ≥ 0, m &gt; x }</code>.</li>
+          </ol>
+          <p style="margin-bottom:0;"><strong>Final Pikachu (ej. 3 — 15p):</strong> Cadena <code>I^n φ</code> con <code>φ ∈ {E, -}*</code>. Cada <code>E</code> da 1 energía; 2 energías suben 1 piso (<code>I</code>). Tres <code>-</code> seguidos sin <code>E</code> quitan 1 energía (si no tiene energía, muere). Diseñar APD que acepte cuando alcanza energía para los <code>n</code> pisos y escribir secuencia de configuraciones para <code>α = II-E--E-EE</code>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span>Simulacro 3 — Parciales 2026 (1P 28/05/2026 + 2P 02/07/2026 — Lo más reciente!)</span><span class="badge b-siosi">AÑO 2026</span></summary>
+        <div class="details-body">
+          <p><strong>1er Parcial 28/05/2026 (Fila 2):</strong></p>
+          <ol>
+            <li>(10%) AEF-λ → AEF no determinístico (tabla X,Y,Z,W con 0,1,λ).</li>
+            <li>(10%) GRLI → AEF: <code>Σ→S ; S→0|1|A1|A0|C1 ; A→1|B0 ; B→D0 ; C→D1|C1 ; D→C1|0</code>.</li>
+            <li>(15%) AEFD para <code>L = { ω∈{1,2,3}* / suma ≡ 2 (mod 5) ∧ |ω| par }</code>.</li>
+            <li>(15%) Gramática más simple para <code>L = { x^(a+2) z^(b-1) y^i x^(b+1) z^a / a≥0, b≥1, i≥0 }</code>.</li>
+          </ol>
+          <p><strong>2do Parcial 02/07/2026 (Fila 1 — Práctica + Teoría):</strong></p>
+          <ol style="margin-bottom:0;">
+            <li><strong>Práctica:</strong> (1) CYK para <code>baaba</code> con <code>Σ→X; X→aAP|PA; P→AX|b; A→PPP|a</code> (¡ojo: primero llevar a FNC!); (2) APD → APDP; (3) APDP → GLC; (4) APD para <code>si, sino, fin_si, mientras, fin_mientras</code> (mín. 8/18 pts).</li>
+            <li><strong>Teoría:</strong> (1) Config. inicial APD con sus palabras y gráfico (5p); (2) Encontrar 1 error en cada una de las 4 formas de traverse (8p); (3) Clasificar las 7 transformaciones según puedan perder equiv. fuerte (14p); (4) Encontrar 1 error en def. de GBC (3p); (5) Definir formalmente GFN y GFS + semejanzas y diferencias (10p); (6) 5 MC: derivación mínima, Marcado Σ (trampa <code>φψ≠λ</code>), No generativas (trampa <code>P'</code>), pasos GBC (<code>≤2n</code>), objetivo GFN (análisis teórico).</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary><span>Simulacro 4 — Finales 2019–2020 (20/02/2020, 19/12/2019, 12/12/2019, 05/11/2019)</span><span class="badge b-media">COMPLEMENTO</span></summary>
+        <div class="details-body">
+          <ul style="margin-bottom:0;">
+            <li><strong>Final 20/02/2020:</strong> (1) ER para binarios con substring de solo 1's de long. &gt;0 y múltiplo de 3; (2) GRLI → AEF (<code>Σ→Ca|Ba|Bb|a|c; A→Ca|a; B→Ba|Bb|c; C→Ab</code>); (3) Eliminar No Generativas por método de la cátedra <strong>y</strong> por sustitución (<code>Σ→A|B; A→B|BaBB|b; B→aBa|C; C→Aa|B</code>) y explicar la principal diferencia (equivalencia fuerte!); (4) <code>L={(a∪b)^m c^(2n) d^o (a∪b)^p / m≥0, n&gt;0, o=2n−1, p≥m}</code>: APD + gramática.</li>
+            <li><strong>Final 19/12/2019:</strong> (1) ER binarios no vacíos: empieza con 0 → long. impar; empieza con 1 → long. par; (2) Minimizar AEF; (3) APD → APDP + secuencias de configuraciones de ambos; (4) Strings binarios de longitud impar con substring central imagen especular con marcador <code>#</code>: APD + gramática.</li>
+            <li><strong>Final 12/12/2019:</strong> (1) AEF-λ → AEFD; (2) APDP → GLC + configuraciones y derivación; (3) ER <code>(1 ∪ (01)*)1*</code> → AEF-λ por gráficas de transición; (4) <code>L={0^i 1^j / n≥0, i=2n+1, j=2i+1}</code>: máquina + gramática.</li>
+            <li><strong>Final 05/11/2019:</strong> (1) ER de <code>{1^(2i+1){a,b}^j 0^(2k)}</code>; (2) Sistema de ecuaciones → ER; (3) Eliminar producciones λ (<code>Σ→S; S→ACA; A→aAa|B|C; B→bB|b; C→cC|λ</code>) e indicar si mantiene equivalencia fuerte (<strong>NO necesariamente</strong>); (4) Máquina para LSC <code>{0^x 1^y 2^x 3^z / z=2y}</code>; (5) Gramática más simple para binarios (0→impar, 1→par).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+  <!-- =========================================================
+       TAB 4: ENTRENADOR INTERACTIVO DE TEORÍA (EXÁMENES REALES)
+       ========================================================= -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="print-section-banner">SECCIÓN 4 — BANCO DE PREGUNTAS REALES DE TEORÍA (V/F, MC, ENCONTRÁ EL ERROR Y CLOZE)</div>
+
+    <div class="card">
+      <h2>Entrenador Interactivo de Teoría (Banco Real 2012–2026)</h2>
+      <p>Preguntas textuales tomadas en Finales, 1er Parcial, 2do Parcial y Cuestionarios de Máquinas de Turing de UTN-FRRe. Apuntá a <strong>≥ 80%</strong> antes del examen (la cátedra aprueba con 60%).</p>
+
+      <div class="quiz-controls no-print" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-top:10px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button class="pill-filter active" data-qcat="all">Todas (42)</button>
+          <button class="pill-filter" data-qcat="vf">Verdadero / Falso (10)</button>
+          <button class="pill-filter" data-qcat="ut13">MC UT I–III (13)</button>
+          <button class="pill-filter" data-qcat="ut4">MC y Errores UT IV (13)</button>
+          <button class="pill-filter" data-qcat="ut5">Turing UT V (6)</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-size:13.5px;font-weight:700;" id="quiz-live-badge">Puntaje: 0 / 0</span>
+          <button class="btn" id="btn-reset-quiz" style="font-size:12.5px;padding:5px 10px;">Reiniciar Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <!-- CLOZE INTERACTIVO -->
+    <div class="card">
+      <h2>Práctica Cloze: Textos para Completar (tocá cada hueco para revelar)</h2>
+      <p style="font-size:13.5px;color:var(--ink-muted);" class="no-print">Hacé clic en los espacios punteados para probar tu memoria, o tocá "Revelar todos".</p>
+      <div class="no-print" style="margin-bottom:10px;">
+        <button class="btn" id="btn-toggle-cloze">Revelar / Ocultar todos los huecos</button>
+      </div>
+
+      <div class="def-box">
+        <div class="def-title">Texto 1 — Introducción a AEF (SSL2 / 1P 2012–2013 / Final Ago-2013)</div>
+        <p style="margin-bottom:8px;">Dado que ninguna señal puede ser medida con gran exactitud dentro de tolerancias arbitrariamente <span class="cloze-blank">pequeñas</span>, los diseñadores de dispositivos físicos se limitan a un número reducido de <span class="cloze-blank">valores</span> fácilmente distinguibles, tanto en el caso de las <span class="cloze-blank">señales</span> propiamente dichas como en el de las condiciones internas (<span class="cloze-blank">estados</span>) de los dispositivos. La realidad física impone una ineludible <span class="cloze-blank">finitud</span> en los sistemas físicos.</p>
+        <p style="margin-bottom:8px;">Una dada señal o estado requiere de un intervalo pequeño (pero no nulo) para su medida. Nuevamente, la realidad física impone <span class="cloze-blank">discretitud</span> en los sistemas, no sólo en los <span class="cloze-blank">símbolos</span> que ellos pueden procesar, o en los <span class="cloze-blank">estados</span> que ellos pueden asumir, sino también en los <span class="cloze-blank">tiempos</span> en los cuales ellos pueden cambiar de estado.</p>
+        <p style="margin-bottom:0;">La descomposición en etapas se manifiesta mediante <span class="cloze-blank">acciones secuenciales</span>. Operar una etapa por vez hace que su comportamiento sea <span class="cloze-blank">determinístico</span>, es decir, no sujeto a <span class="cloze-blank">incertidumbre</span>.</p>
+      </div>
+
+      <div class="def-box" style="margin-bottom:0;">
+        <div class="def-title">Texto 2 — Análisis Semántico (SSL.pdf p. 109 / Final Ago-2013)</div>
+        <p style="margin-bottom:0;">La fase de <span class="cloze-blank">análisis semántico</span> de un procesador de lenguaje computa la <span class="cloze-blank">información adicional</span> necesaria una vez obtenida la <span class="cloze-blank">estructura sintáctica</span>. Es posterior al <span class="cloze-blank">análisis sintáctico</span>. <span class="cloze-blank">Sintaxis</span> es el conjunto de reglas formales que especifican la <span class="cloze-blank">estructura</span> de los programas. <span class="cloze-blank">Semántica</span> es el conjunto de reglas que especifican el <span class="cloze-blank">significado</span> de cualquier sentencia sintácticamente válida. La estructura de datos auxiliar central que gestiona identificadores, tipos y ámbitos es la <span class="cloze-blank">tabla de símbolos</span>.</p>
+        <p style="margin-top:8px;margin-bottom:0;"><strong>Frase exacta del Final 01/08/2013 (6 huecos):</strong> El objetivo principal del <span class="cloze-blank">analizador semántico</span> de un <span class="cloze-blank">procesador de lenguaje</span> es asegurarse de que el <span class="cloze-blank">programa</span> satisfaga las <span class="cloze-blank">reglas</span> requeridas por la especificación del <span class="cloze-blank">lenguaje</span>, para garantizar su correcta <span class="cloze-blank">ejecución</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    Sintaxis y Semántica de los Lenguajes · UTN-FRRe (Cátedra Ing. Gabriela Tomaselli) · Consolidado de apuntes oficiales (SSL1/2/3, SSL.pdf, Guía 2025) y exámenes 2000–2026.
+  </footer>
+</div>
+
+<script>
+(function() {
+  /* ===== THEME ===== */
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('ssl_theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('ssl_theme', next);
+  });
+
+  /* ===== TABS ===== */
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  function switchTab(id) {
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    tabPanels.forEach(p => p.classList.toggle('active', p.id === id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+  /* ===== CHECKLIST PERSISTENCE ===== */
+  const checks = document.querySelectorAll('.check-item input[type="checkbox"]');
+  const savedChecks = JSON.parse(localStorage.getItem('ssl_checks') || '{}');
+  function updateProgress() {
+    let done = 0;
+    checks.forEach(ch => {
+      const item = ch.closest('.check-item');
+      item.classList.toggle('done', ch.checked);
+      if (ch.checked) done++;
+    });
+    const total = checks.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('prog-count').textContent = `${done} / ${total}`;
+    document.getElementById('prog-pct').textContent = `${pct}%`;
+    document.getElementById('prog-fill').style.width = `${pct}%`;
+  }
+  checks.forEach(ch => {
+    if (savedChecks[ch.dataset.id]) ch.checked = true;
+    ch.addEventListener('change', () => {
+      savedChecks[ch.dataset.id] = ch.checked;
+      localStorage.setItem('ssl_checks', JSON.stringify(savedChecks));
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  document.getElementById('btn-reset-prog').addEventListener('click', () => {
+    if (!confirm('¿Reiniciar el checklist y el puntaje del entrenador?')) return;
+    localStorage.removeItem('ssl_checks');
+    checks.forEach(ch => ch.checked = false);
+    updateProgress();
+    resetQuiz();
+  });
+
+  /* ===== GLOBAL SEARCH ===== */
+  const searchInput = document.getElementById('global-search');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    const cards = document.querySelectorAll('.tab-panel .card, .quiz-card');
+    if (!q) {
+      cards.forEach(c => { c.classList.remove('hidden-by-search', 'search-hit'); });
+      return;
+    }
+    let firstMatchPanel = null;
+    cards.forEach(c => {
+      const match = c.textContent.toLowerCase().includes(q);
+      c.classList.toggle('hidden-by-search', !match);
+      c.classList.toggle('search-hit', match);
+      if (match && !firstMatchPanel) {
+        const panel = c.closest('.tab-panel');
+        if (panel) firstMatchPanel = panel.id;
+      }
+    });
+    if (firstMatchPanel) {
+      const activePanel = document.querySelector('.tab-panel.active');
+      if (activePanel && !activePanel.querySelector('.search-hit')) {
+        tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === firstMatchPanel));
+        tabPanels.forEach(p => p.classList.toggle('active', p.id === firstMatchPanel));
+      }
+    }
+  });
+
+  /* ===== CLOZE ===== */
+  document.querySelectorAll('.cloze-blank').forEach(el => {
+    el.addEventListener('click', () => el.classList.toggle('revealed'));
+  });
+  let clozeAll = false;
+  document.getElementById('btn-toggle-cloze').addEventListener('click', () => {
+    clozeAll = !clozeAll;
+    document.querySelectorAll('.cloze-blank').forEach(el => el.classList.toggle('revealed', clozeAll));
+  });
+
+  /* ===== QUIZ BANK (36 PREGUNTAS REALES DE EXÁMENES 2012–2026) ===== */
+  const QUIZ = [
+    // --- VERDADERO / FALSO (10) ---
+    { cat:'vf', tag:'UT I · Final 04/04/2024 & 1P 2024', q:'[V/F] "El concepto de lenguaje procede de los estudios de Chomsky en su búsqueda de una descripción formalizada de las oraciones de un lenguaje natural."', opts:['Verdadero','Falso'], ans:1, exp:'FALSO (corregido en rojo en dic-2012, 1P 2024 y Final 04/04/2024): el que procede de Chomsky es el concepto de GRAMÁTICA, no el de lenguaje.' },
+    { cat:'vf', tag:'UT I · Final 04/04/2024 & 1P 2023', q:'[V/F] "Un analizador sintáctico es un autómata que se utiliza para el reconocimiento de las palabras empleadas en un lenguaje de programación."', opts:['Verdadero','Falso'], ans:1, exp:'FALSO: el que reconoce palabras (tokens) es el analizador LÉXICO (usando Autómatas Finitos). El sintáctico verifica la estructura de las sentencias.' },
+    { cat:'vf', tag:'UT I · Final 04/04/2024 & 1P 2012', q:'[V/F] "La definición de lenguaje por medio de una gramática es un enfoque analítico a la representación del lenguaje."', opts:['Verdadero','Falso'], ans:1, exp:'FALSO: definir un lenguaje por gramática es un enfoque GENERATIVO (sintético). El enfoque analítico corresponde a los autómatas/reconocedores.' },
+    { cat:'vf', tag:'UT I · 1P 2024 & 1P 2013', q:'[V/F] "La noción de suficiencia considerada en relación a la descripción de un lenguaje tiene en cuenta la semántica de las sentencias."', opts:['Verdadero','Falso'], ans:1, exp:'FALSO: la suficiencia se ocupa únicamente de decidir si ω ∈ L según reglas sintácticas e IGNORA la semántica (el significado).' },
+    { cat:'vf', tag:'UT I · 1P 2012', q:'[V/F] "Se pueden identificar los lenguajes de Tipo 1 con la clase de lenguajes reconocidos por Autómatas Pushdown."', opts:['Verdadero','Falso'], ans:1, exp:'FALSO: Tipo 1 (Sensibles al contexto) ↔ Autómatas Linealmente Acotados (ALA). Los APD corresponden a Tipo 2 (GLC).' },
+    { cat:'vf', tag:'UT II · 1P 2012 & 2013', q:'[V/F] "Un lenguaje L es inherentemente ambiguo si todas las gramáticas libres de contexto que lo generan son ambiguas."', opts:['Verdadero','Falso'], ans:0, exp:'VERDADERO: definición exacta de lenguaje inherentemente ambiguo.' },
+    { cat:'vf', tag:'UT IV · Finales 2012–2015', q:'[V/F] "Una gramática cuya tabla de análisis sintáctico predictivo no tiene entradas con definiciones múltiples se define como LL(1)."', opts:['Verdadero','Falso'], ans:0, exp:'VERDADERO (SSL.pdf p. 100): una tabla M[A,a] sin entradas múltiples define una gramática LL(1).' },
+    { cat:'vf', tag:'UT IV · Finales 2012–2015', q:'[V/F] "Los analizadores LR constituyen un subconjunto propio de los analizadores predictivos (LL)."', opts:['Verdadero','Falso'], ans:1, exp:'FALSO: es al revés; la clase LR es estrictamente más general que la clase LL.' },
+    { cat:'vf', tag:'UT IV · Finales 2012–2015', q:'[V/F] "Un analizador LR no necesita examinar la pila completa en cada paso para encontrar los mangos."', opts:['Verdadero','Falso'], ans:0, exp:'VERDADERO: el estado en el tope de la pila resume la historia necesaria (autómata finito de prefijos viables).' },
+    { cat:'vf', tag:'UT IV · Final Feb-2014 & Dic-2012', q:'[V/F] "El objetivo del analizador semántico es asegurar que el programa satisfaga las reglas de la especificación del lenguaje para garantizar su correcta ejecución."', opts:['Verdadero','Falso'], ans:0, exp:'VERDADERO (ojo: si en el examen cambian "semántico" por "sintáctico", como hicieron en Feb-2014, pasa a ser FALSO!).' },
+
+    // --- MC UT I–III (13) ---
+    { cat:'ut13', tag:'UT II · 1P 2012', q:'¿Cuál de las siguientes NO es una propiedad válida de la concatenación de lenguajes?', opts:['A·(B ∪ C) = A·B ∪ A·C','A·(B ∩ C) = A·B ∩ A·C','(A·B)·C = A·(B·C)','A·{λ} = {λ}·A = A'], ans:1, exp:'La concatenación distribuye sobre la UNIÓN, pero NO sobre la intersección (en general solo vale A·(B∩C) ⊆ A·B ∩ A·C).' },
+    { cat:'ut13', tag:'UT II · Final 04/04/2024', q:'El conjunto de frases de tipo A en una gramática G = (N, T, P, Σ) se define formalmente como:', opts:['L(G, A) = { ω ∈ T* / A ⇒* ω }','L(G, A) = { ω ∈ (N∪T)* / A ⇒* ω }','L(G, A) = { ω ∈ T* / Σ ⇒* ω }'], ans:0, exp:'L(G, A) son todos los strings de TERMINALES (ω ∈ T*) derivables a partir del no terminal A.' },
+    { cat:'ut13', tag:'UT II · Final 04/04/2024 & 1P 2024', q:'Una gramática formal cuyas producciones son de la forma φAψ → φωψ con φ, ψ = λ ∧ ω ≠ λ se denomina:', opts:['Gramática no restringida (Tipo 0)','Gramática sensible al contexto (Tipo 1)','Gramática libre de contexto (Tipo 2)'], ans:2, exp:'Como φ = ψ = λ, las producciones quedan A → ω (sin contexto) con ω ≠ λ: definición exacta de GLC (Tipo 2).' },
+    { cat:'ut13', tag:'UT II · 1P 2024 (Clasificación)', q:'¿Cuál es el tipo más simple de gramática para L = { a^x b^y c^z / x ≥ 0, y = 2n−1, n, z ≥ 1 }?', opts:['Tipo 3 (Regular)','Tipo 2 (Libre de Contexto)','Tipo 1 (Sensible al Contexto)'], ans:0, exp:'Tipo 3 (Regular): no existe dependencia entre exponentes no acotados; solo exige x≥0, y impar ≥1 y z≥1.' },
+    { cat:'ut13', tag:'UT III · Final 04/04/2024 & 1P 2024', q:'La expresión f_S((q, r\'), s) = (f_T(q, s), g(q, s)) = (q\', r) se utiliza en:', opts:['Secuencias de estados admisibles','Construcción de M_s (Moore) a partir de M_t (Mealy)','Construcción de M_t (Mealy) a partir de M_s (Moore)'], ans:1, exp:'Los estados pares (q, r\') pertenecen a M_s construida desde M_t. (En sentido inverso M_s → M_t se usa g(q,s) = h(f(q,s))).' },
+    { cat:'ut13', tag:'UT III · 1P 2012 & 2013', q:'¿Cuál de las siguientes NO es una condición del Teorema de equivalencia de estados?', opts:['∀ s ∈ S, f(q_a, s) ∼ f(q_b, s)','∀ s ∈ S, f(q_a, s) = f(q_b, s)','∀ s ∈ S, g(q_a, s) = g(q_b, s)'], ans:1, exp:'Los s-sucesores deben ser EQUIVALENTES (∼), NO necesariamente el mismo estado (=)!' },
+    { cat:'ut13', tag:'UT III · Final 04/04/2024', q:'Si NO existe ω ∈ S* con |ω| = k tal que las respuestas de M_a y M_b a ω difieran en al menos un símbolo, entonces q_a y q_b son:', opts:['k-equivalentes','k-distinguibles','Equivalentes (para todo k)'], ans:0, exp:'Si ningún string de longitud ≤ k los distingue, son k-equivalentes. Si existiera uno, serían k-distinguibles.' },
+    { cat:'ut13', tag:'UT III · Final 04/04/2024 & 1P 2024', q:'La condición "∀ q ∈ Q : ∃ ω ∈ S* / q_I ⇒^ω q" define formalmente:', opts:['Máquina reducida','Máquina conectada','Estado accesible'], ans:1, exp:'Máquina conectada: TODOS los estados q ∈ Q son accesibles desde q_I.' },
+    { cat:'ut13', tag:'UT III · 1P 2013 & 2024', q:'¿Cuál de las siguientes expresiones NO corresponde correctamente a la conversión AEF → AEFD?', opts:['I_d = { X[λ] }','F_d = { X ∈ Q_d / X ∩ F_n ≠ ∅ }','Q_d = { X[φs] / q\'\' —s→ q\' para algún q\'\' ∈ X[φ] }'], ans:2, exp:'Q_d está mal escrita: esa expresión mezcla la definición de cada conjunto X[φs] = { q\' / q\'\'—s→q\' ... } con Q_d (que es la colección de todos los X[φ] distintos).' },
+    { cat:'ut13', tag:'UT III · Final 04/04/2024 & 1P 2012', q:'En la Tabla 2 (AEF desde GRLD), la razón por la que si G tiene A → sB entonces M tiene q_A —s→ q_B es:', opts:['L(G, A) ⊆ L(G)','L(G, A) ⊇ s·L(G, B)','L(G, A) ⊆ s·L(G, B)'], ans:1, exp:'L(G, A) CONTIENE (⊇) a s·L(G, B), porque cualquier string que derive de B precedido por s pertenece a L(G, A).' },
+
+    { cat:'ut13', tag:'UT III · Final 20/12/2012', q:'¿Cuál de las siguientes definiciones NO corresponde a la función de salida de una máquina Mt (Mealy)?', opts:['r(t+1) = g(q(t), s(t+1))  para t ≥ 0','r(t+1) = g(q(t−1), s(t))  para t > 0','r(t) = g(q(t−1), s(t))  para t > 0'], ans:1, exp:'La B está desfasada: con q(t−1) y s(t) se obtiene la salida en el instante t (r(t)), NO en t+1.' },
+    { cat:'ut13', tag:'UT III · Final 06/12/2012', q:'Indique la definición CORRECTA de la λ-clausura de un estado q en un AEF-λ M:', opts:['λ[q] = { q\' ∈ Q / q ⇒^λ* q\' en M }','λ[q] = P(q, λ)','λ[q] = { q\' ∈ Q / q —λ→ q\' en un solo paso }'], ans:0, exp:'La λ-clausura incluye a q mismo y a todos los estados alcanzables mediante 0 o más transiciones λ (⇒^λ*).' },
+    { cat:'ut13', tag:'UT III · Final 20/12/2012', q:'¿Cuál de las siguientes equivalencias de Expresiones Regulares NO es correcta?', opts:['(α ∪ β)* = α*(βα*)*','(α ∪ β)* = α*(αβ*)*','(α ∪ β)* = (α*β)*α*'], ans:1, exp:'α*(αβ*)* es INCORRECTA: todo string con β debe ir precedido por α, por lo que no genera el string "β" solo.' },
+
+    // --- MC Y ERRORES UT IV (13) ---
+    { cat:'ut4', tag:'UT IV · Final 04/04/2024 & 2P 2026', q:'Si ninguna forma sentencial se repite en una derivación, se denomina:', opts:['Derivación por izquierda','Derivación mínima','Derivación canónica'], ans:1, exp:'Derivación mínima (y si además es por izquierda, derivación por izquierda mínima).' },
+    { cat:'ut4', tag:'UT IV · 2P 2022–2026', q:'¿Cuál de las siguientes formas de TRAVERSE es INCORRECTA?', opts:['(q, φ, σ) —T→ (q\'\', φψ, σ) —S→ (q\', φψs, σ)','(q, φ, σ) —W→ (p, φθ, σu) —T→ (p\', φθ, σu) —R→ (q\', φθ, σ)','(q, φ, σ) —T→ (q\'\', φψ, σ) —W→ (p, φψ, σu) —T→ (p\', φψθ, σu) —R→ (q\', φψθ, σ)'], ans:1, exp:'La opción B es INCORRECTA: después del primer —W→ no se leyó ningún símbolo de entrada, por lo que debe ser (p, φ, σu) y NO (p, φθ, σu)!' },
+    { cat:'ut4', tag:'UT IV · 2P 2022–2026', q:'¿Cuál de las siguientes afirmaciones NO es correcta respecto del procedimiento de Marcado Σ?', opts:['Q_{i+1} = Q_i ∪ { A→α ∈ P_T / B→φAψ ∈ Q_i }','Q_{i+1} = Q_i ∪ { A→α ∈ P_T / B→φAψ ∈ Q_i con φψ ≠ λ }','Q_1 = { Σ→α ∈ P_T }'], ans:1, exp:'La trampa clásica: agregar "con φψ ≠ λ" es INCORRECTO en Marcado Σ (si B→A está en Q_i, A también es alcanzable!). φψ ≠ λ pertenece al conjunto I de No Generativas.' },
+    { cat:'ut4', tag:'UT IV · 2P 2023–2026', q:'¿Cuál de las siguientes expresiones NO es correcta en la eliminación de producciones no generativas (AEF M(G))?', opts:['I = { A ∈ Q / Σ→A ∈ P ∨ B→φAψ ∈ P con φψ ≠ λ }','F = { A ∈ Q / A→β ∈ P con β ∉ N }','P\' = { A→B ∨ B→A ; A, B ∈ N }'], ans:2, exp:'P\' son las transiciones λ: P\' = { A —λ→ B / A→B ∈ P }. La disyunción "A→B ∨ B→A" corresponde a la definición de los estados Q, no a P\'.' },
+    { cat:'ut4', tag:'UT IV · 2P 2022, 2024, 2025', q:'¿En qué caso la eliminación de producciones NO GENERATIVAS puede dar una gramática que NO sea fuertemente equivalente?', opts:['Nunca, bajo ningún método','Cuando se eliminan por SUSTITUCIÓN (si se duplican producciones preexistentes)','Cuando se usa el procedimiento del AEF M(G)'], ans:1, exp:'Con el procedimiento del AEF M(G) (Prop. 5) SIEMPRE se preserva equivalencia fuerte; pero si se eliminan por SUSTITUCIÓN puede perderse la equivalencia fuerte (duplicación de reglas).' },
+    { cat:'ut4', tag:'UT IV · 2P 2022 & 2024', q:'¿En qué caso la eliminación de producciones INÚTILES puede dar lugar a una gramática no fuertemente equivalente?', opts:['En ningún caso (Proposición 4)','Cuando hay no terminales cíclicos','Cuando Σ → λ pertenece a la gramática'], ans:0, exp:'En NINGÚN caso: las producciones inútiles jamás intervienen en ninguna derivación de un string terminal ω ∈ T*.' },
+    { cat:'ut4', tag:'UT IV · 2P 2013–2026 (SSL.pdf p. 90)', q:'[Encontrá el error en GBC] "Una GLC es Bien Conformada si cada producción es: Σ→λ, Σ→A, A→a, A→α con α∈(N∪T)*, |α|≥1 y toda producción es útil." ¿Cuál es el error?', opts:['Debe decir |α| ≥ 2 (o α ∈ (N∪T)* − N)','Σ → λ no está permitida en GBC','No es necesario que cada producción sea útil'], ans:0, exp:'Si |α| ≥ 1 permitiría A → B (producción no generativa!). Debe ser |α| ≥ 2 (junto con A → a), o bien α ∈ (N∪T)* − N.' },
+    { cat:'ut4', tag:'UT IV · 2P 2023 & 2026 (SSL.pdf p. 90–93)', q:'En la cátedra Tomaselli, ¿cuántos pasos de derivación requiere un string terminal de n símbolos en GBC, Forma Normal y Forma Stándard respectivamente?', opts:['GBC: máx 2n · GFN: exact. 2n · GFS: máx n+1','GBC: exact. 2n · GFN: máx 2n−1 · GFS: exact. n','GBC: máx n+1 · GFN: exact. 2n · GFS: máx 2n'], ans:0, exp:'Verificado verbatim en SSL.pdf pp. 90, 91 y 93: GBC = como máximo 2n; GFN = exactamente 2n (1 paso Σ→A + n−1 reglas A→BC + n reglas A→a); GFS = como máximo n+1.' },
+    { cat:'ut4', tag:'UT IV · 2P 2022–2026 (SSL.pdf p. 90)', q:'¿Cuál es el objetivo principal de convertir una GLC a Forma Normal (GFN) vs Forma Stándard (GFS) vs GBC?', opts:['GBC: gramática limpia para simplificar estudio · GFN: facilitar análisis teórico · GFS: hacer más eficiente el análisis sintáctico','GBC: análisis sintáctico · GFN: gramática limpia · GFS: análisis teórico','Las tres tienen exactamente el mismo objetivo'], ans:0, exp:'Exacto de SSL.pdf p. 90: GBC simplifica el estudio (limpia); GFN facilita el trabajo teórico; GFS es útil para el análisis sintáctico (sin recursión izquierda).' },
+    { cat:'ut4', tag:'UT IV · 2P 2013 (Error)', q:'[Encontrá el error] "Factorización por izquierda: si A → βα_1, …, A → βα_k (k>1), reemplazar por A\' → βA y A → α_1 | … | α_k."', opts:['Los NT están invertidos: debe ser A → βA\' y A\' → α_1 | … | α_k','Solo aplica para k = 2','Pierde equivalencia fuerte'], ans:0, exp:'Debe ser A → βA\' y A\' → α_1 | … | α_k. Además, la factorización por izquierda SIEMPRE conserva equivalencia fuerte.' },
+
+    { cat:'ut4', tag:'UT IV · Finales 06/12/2012 y 20/12/2012', q:'En eliminación de no generativas (AEF M(G)), ¿por qué es INCORRECTA la expresión I = { A ∈ Q / B → φAψ ∈ P con φψ ≠ λ }?', opts:['Porque omite los estados iniciales que vienen de Σ → A ∈ P','Porque debería pedir φψ = λ','Porque I siempre es igual a Q'], ans:0, exp:'La definición completa de I es { A ∈ Q / Σ→A ∈ P  ∨  B→φAψ ∈ P con φψ ≠ λ }. Sin "Σ→A ∈ P" faltarían estados iniciales.' },
+    { cat:'ut4', tag:'UT IV · Final 20/12/2012', q:'¿Cuál de los siguientes NO es un método de análisis sintáctico ASCENDENTE?', opts:['Análisis sintáctico por desplazamiento y reducción','Análisis sintáctico predictivo no recursivo','Análisis sintáctico por precedencia de operadores'], ans:1, exp:'El análisis sintáctico predictivo no recursivo (con tabla M[A,a] y pila) es DESCENDENTE (Top-Down), no ascendente.' },
+    { cat:'ut4', tag:'UT IV · Finales 06/12/2012 y 20/12/2012', q:'Respecto al poder descriptivo de las gramáticas LR frente a las LL:', opts:['Las gramáticas LR pueden describir menos lenguajes que las LL','Las gramáticas LR y LL describen exactamente los mismos lenguajes','Las gramáticas LR pueden describir más lenguajes que las LL'], ans:2, exp:'Las gramáticas LR son estrictamente más generales que las LL (y dentro de LR, el método más poderoso es LR canónico).' },
+
+    // --- UT V TURING (6) ---
+    { cat:'ut5', tag:'UT V · Final 04/04/2024 & Cuestionario MT', q:'En una Máquina de Turing T = (Q, Σ, Γ, q_0, δ), la función de transición parcial δ está definida como:', opts:['Q × (Γ ∪ {Δ}) → Q × (Γ ∪ {Δ}) × {R, L, S}','Q × (Γ ∪ {Δ}) → (Q ∪ {h_a, h_r}) × Γ × {R, L, S}','Q × (Γ ∪ {Δ}) → (Q ∪ {h_a, h_r}) × (Γ ∪ {Δ}) × {R, L, S}'], ans:2, exp:'C es la única completa: puede transicionar a estados de detención h_a / h_r (que NO pertenecen a Q) y puede escribir el blanco Δ en la cinta.' },
+    { cat:'ut5', tag:'UT V · Cuestionario MT 2012–2024', q:'Respecto de q_0, h_a, h_r, Σ y Γ en una Máquina de Turing (John Martin):', opts:['q_0 ∈ Q; h_a y h_r ∉ Q; Σ ⊆ Γ y Δ ∉ Γ','q_0 ∉ Q; h_a, h_r ∈ Q; Σ = Γ','q_0 ∈ Q; h_a, h_r ∈ Q; Δ ∈ Γ'], ans:0, exp:'q_0 pertenece a Q; los estados de detención h_a (aceptación) y h_r (rechazo) NO pertenecen a Q; Σ ⊆ Γ y el blanco Δ no pertenece a Γ.' },
+    { cat:'ut5', tag:'UT V · Cuestionario MT 2012–2024', q:'La configuración inicial de una MT para un string de entrada ω es:', opts:['(q_0, Δω) con cabezal en Δ','(q_0, ΔωΔ) con cabezal al final','(q_0, ω) sin blanco inicial'], ans:0, exp:'En John Martin, la configuración inicial es (q_0, Δω) con el cabezal apuntando al blanco Δ inicial.' },
+    { cat:'ut5', tag:'UT V · Cuestionario MT 2012–2024', q:'Si una Máquina de Turing NO se detiene para un string de entrada ω:', opts:['El string no es aceptado','El string es aceptado si pasó por q_0','El string se acepta al infinito'], ans:0, exp:'Si no se detiene (bucle infinito), nunca alcanza h_a → el string NO es aceptado.' },
+    { cat:'ut5', tag:'UT V · Cuestionario MT 2012–2024', q:'Si una MT tiene el cabezal en el extremo izquierdo de la cinta e intenta ejecutar una transición con movimiento L (izquierda):', opts:['No sucede nada y queda en el mismo lugar','La máquina rechaza el string de entrada (pasa a h_r)','La máquina pasa al estado de aceptación h_a'], ans:1, exp:'Intentar mover la cabeza más allá del extremo izquierdo hace que la MT se cuelgue/rechace el string (pasa a h_r).' },
+    { cat:'ut5', tag:'UT V · Cuestionario MT 2012–2024', q:'Si una MT está en la configuración (q, aab<u>a</u>Δa) y aplica δ(q, a) = (r, Δ, L), ¿a qué configuración pasa?', opts:['(r, aa<u>b</u>ΔΔa)','(r, aab<u>Δ</u>Δa)','(r, aa<u>a</u>ΔΔa)'], ans:0, exp:'Sobrescribe la "a" subrayada con Δ (queda aabΔΔa) y mueve el cabezal una posición a la izquierda (L), quedando apuntando a la "b": (r, aa<u>b</u>ΔΔa).' }
+  ];
+
+  const quizContainer = document.getElementById('quiz-container');
+  let quizState = { answered: {}, filter: 'all' };
+
+  function updateQuizScore() {
+    const keys = Object.keys(quizState.answered);
+    const correct = keys.filter(k => quizState.answered[k]).length;
+    const text = `${correct} / ${keys.length}` + (keys.length ? ` (${Math.round(correct/keys.length*100)}%)` : '');
+    document.getElementById('quiz-live-badge').textContent = `Puntaje: ${text}`;
+    document.getElementById('quiz-score-top').textContent = text;
+  }
+
+  function renderQuiz() {
+    quizContainer.innerHTML = '';
+    QUIZ.forEach((item, idx) => {
+      if (quizState.filter !== 'all' && item.cat !== quizState.filter) return;
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
+      card.innerHTML = `
+        <div class="quiz-meta"><span class="badge b-unit">${item.tag}</span><span>Pregunta #${idx + 1}</span></div>
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-opts">
+          ${item.opts.map((o, oi) => `<button class="quiz-opt" data-idx="${idx}" data-oi="${oi}">${String.fromCharCode(97 + oi)}) ${o}</button>`).join('')}
+        </div>
+        <div class="quiz-exp" id="qexp-${idx}"><strong>Explicación:</strong> ${item.exp}</div>
+      `;
+      quizContainer.appendChild(card);
+
+      const btns = card.querySelectorAll('.quiz-opt');
+      if (idx in quizState.answered) {
+        btns.forEach((b, oi) => {
+          b.disabled = true;
+          if (oi === item.ans) b.classList.add('correct');
+        });
+        card.querySelector(`#qexp-${idx}`).classList.add('show');
+      } else {
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = Number(btn.dataset.oi);
+            const isOk = chosen === item.ans;
+            quizState.answered[idx] = isOk;
+            btns.forEach((b, oi) => {
+              b.disabled = true;
+              if (oi === item.ans) b.classList.add('correct');
+              else if (oi === chosen && !isOk) b.classList.add('wrong');
+            });
+            card.querySelector(`#qexp-${idx}`).classList.add('show');
+            updateQuizScore();
+          });
+        });
+      }
+    });
+  }
+
+  function resetQuiz() {
+    quizState.answered = {};
+    /* ===== PRINT: OPEN ALL DETAILS AUTOMATICALLY ===== */
+  window.addEventListener("beforeprint", () => {
+    document.querySelectorAll("details").forEach(d => d.setAttribute("open", ""));
+  });
+  if (window.matchMedia) {
+    window.matchMedia("print").addEventListener("change", e => {
+      if (e.matches) document.querySelectorAll("details").forEach(d => d.setAttribute("open", ""));
+    });
+  }
+  renderQuiz();
+    updateQuizScore();
+  }
+
+  document.querySelectorAll('.pill-filter').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('.pill-filter').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      quizState.filter = p.dataset.qcat;
+      /* ===== PRINT: OPEN ALL DETAILS AUTOMATICALLY ===== */
+  window.addEventListener("beforeprint", () => {
+    document.querySelectorAll("details").forEach(d => d.setAttribute("open", ""));
+  });
+  if (window.matchMedia) {
+    window.matchMedia("print").addEventListener("change", e => {
+      if (e.matches) document.querySelectorAll("details").forEach(d => d.setAttribute("open", ""));
+    });
+  }
+  renderQuiz();
+    });
+  });
+  document.getElementById('btn-reset-quiz').addEventListener('click', resetQuiz);
+
+  /* ===== PRINT: OPEN ALL DETAILS AUTOMATICALLY ===== */
+  window.addEventListener("beforeprint", () => {
+    document.querySelectorAll("details").forEach(d => d.setAttribute("open", ""));
+  });
+  if (window.matchMedia) {
+    window.matchMedia("print").addEventListener("change", e => {
+      if (e.matches) document.querySelectorAll("details").forEach(d => d.setAttribute("open", ""));
+    });
+  }
+  renderQuiz();
+  updateQuizScore();
+})();
+</script>
+</body>
+</html>
