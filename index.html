@@ -599,28 +599,64 @@
   .tab-btn[data-tab="tab-glosario"].active { box-shadow: inset 0 4px 0 var(--ink-muted); }
   @media print { .gl { text-decoration: none; } .gl-pop { display: none !important; } }
 
+
+
+
   /* ============ Teoría sí o sí ============ */
-  .ss-card { scroll-margin-top: 80px; }
-  #ss-top { scroll-margin-top: 80px; }
-  .ss-how { background: var(--alta-bg); border: 1px solid var(--alta-border); border-radius: 4px; padding: 10px 14px; font-size: 15.5px; }
-  .ss-src { font-size: 14px; color: var(--ink-soft); margin-top: -4px; }
-  .ss-index { list-style: none; padding-left: 0; margin: 0 0 16px; counter-reset: none; }
-  .ss-index li { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--border-strong); }
-  .ss-index a { color: var(--ink); text-decoration: none; font-weight: 600; flex: 1; }
-  .ss-index a:hover { color: var(--accent); text-decoration: underline; }
+  .ss-layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+  @media (min-width: 980px) {
+    .ss-layout { grid-template-columns: 300px minmax(0, 1fr); }
+    .ss-side { position: sticky; top: 124px; max-height: calc(100vh - 140px); overflow-y: auto; }
+    .ss-index-wrap > summary { pointer-events: none; }
+    .ss-index-wrap > summary::after { display: none; }
+  }
+  .ss-side {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 16px; box-shadow: var(--shadow); scrollbar-width: thin;
+  }
+  .ss-side h2 { font-size: 1.35rem; margin-bottom: 6px; }
+  .ss-intro { font-size: 14.5px; color: var(--ink-muted); margin-bottom: 12px; }
+  .ss-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .ss-pill { font-size: 13.5px; padding: 5px 11px; }
+  .ss-pill span { opacity: .65; font-weight: 600; margin-left: 2px; }
+  .ss-progress { font-size: 14px; margin-bottom: 6px; }
+  .ss-index-wrap { border: none; background: transparent; margin: 0; overflow: visible; }
+  .ss-index-wrap > summary { background: transparent; padding: 6px 0; font-family: var(--font-display); }
+  .ss-index-count { font: 600 13px var(--font-sans); color: var(--ink-soft); margin-left: 6px; }
+  .ss-group h3 { margin: 12px 0 4px; }
+  .ss-group[hidden], .ss-index li[hidden] { display: none; }
+  .ss-index { list-style: none; padding-left: 0; margin: 0; }
+  .ss-index li { display: flex; align-items: flex-start; gap: 9px; padding: 7px 6px; border-radius: 4px; margin: 0; }
+  .ss-index li.current { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+  .ss-index a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14.5px; line-height: 1.35; flex: 1; }
+  .ss-index a:hover { color: var(--accent); }
   .ss-index li.done a { text-decoration: line-through; text-decoration-color: var(--margin-red); color: var(--ink-soft); }
-  .ss-unit { font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+  .ss-unit { font-size: 12px; color: var(--ink-soft); white-space: nowrap; padding-top: 2px; }
   .ss-check input, .ss-done input {
-    appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin: 0;
+    appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin: 1px 0 0;
     border: 2px solid var(--ink); border-radius: 3px; background: var(--surface); cursor: pointer;
-    display: inline-grid; place-items: center; vertical-align: -3px;
+    display: inline-grid; place-items: center; flex: none;
   }
   .ss-check input:checked, .ss-done input:checked { background: var(--hl-green); }
   .ss-check input:checked::after, .ss-done input:checked::after { content: "✓"; font: 800 13px/1 var(--font-sans); color: var(--ink); }
-  .ss-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 12px; border-top: 1px dashed var(--border-strong); font-size: 15px; }
+  .ss-main { min-width: 0; scroll-margin-top: 124px; }
+  .ss-main .ss-card { display: none; }
+  .ss-main .ss-card.ss-show { display: block; }
+  #tab-siosi.ss-searching .ss-card:not(.hidden-by-search) { display: block; }
+  #tab-siosi.ss-searching .ss-pager { display: none; }
+  .ss-pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 16px; }
+  .ss-pager:last-child { margin: 0; }
+  .ss-pos { font-size: 14px; color: var(--ink-muted); text-align: center; }
+  .ss-pager .btn:disabled { opacity: .35; cursor: default; }
+  .ss-how { background: var(--alta-bg); border: 1px solid var(--alta-border); border-radius: 4px; padding: 10px 14px; font-size: 15.5px; }
+  .ss-src { font-size: 14px; color: var(--ink-soft); margin-top: -4px; }
+  .ss-foot { margin-top: 22px; padding-top: 12px; border-top: 1px dashed var(--border-strong); font-size: 15px; }
   .ss-done { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }
-  .ss-progress { font-size: 15px; }
-  @media print { .ss-foot, .ss-check, .ss-progress { display: none !important; } }
+  @media print {
+    .ss-layout { display: block; }
+    .ss-side, .ss-pager, .ss-foot { display: none !important; }
+    .ss-main .ss-card { display: block !important; }
+  }
 </style>
 </head>
 <body>
@@ -1001,13 +1037,19 @@
        ========================================================= -->
   <section id="tab-siosi" class="tab-panel">
     <div class="print-section-banner">TEORÍA SÍ O SÍ — CONTENIDO COMPLETO DEL APUNTE</div>
-    <div class="card" id="ss-top">
-      <h2>Teoría para estudiar sí o sí</h2>
-      <p>Todo el contenido teórico que más se toma, sacado del apunte oficial de la cátedra (<code>SSL.pdf</code>), ordenado de lo más tomado a lo menos. Cada tema trae cómo lo toman en los exámenes, las definiciones formales tal como están en el apunte, una explicación en criollo y las trampas típicas.</p>
-      <p class="ss-progress">Estudiados: <strong id="ss-count">0 / 19</strong></p>
-      <h3><span class="badge b-siosi">Sí o sí</span></h3><ol class="ss-index" start="1"><li><label class="ss-check"><input type="checkbox" data-ss="ss-traverse" aria-label="Marcar como estudiado"></label><a href="#ss-traverse">GLC a partir de un APD: conjuntos traverse y Tabla 2</a> <span class="ss-unit">UT IV</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-inutiles" aria-label="Marcar como estudiado"></label><a href="#ss-inutiles">Eliminación de producciones inútiles y no generativas</a> <span class="ss-unit">UT IV</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-formas-canonicas" aria-label="Marcar como estudiado"></label><a href="#ss-formas-canonicas">Formas canónicas: GBC, Forma Normal de Chomsky, CYK y Forma Stándard de Greibach</a> <span class="ss-unit">UT IV</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-apd" aria-label="Marcar como estudiado"></label><a href="#ss-apd">Aceptor Push-Down (APD): definición, instrucciones y configuraciones</a> <span class="ss-unit">UT IV</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-derivacion-ambiguedad" aria-label="Marcar como estudiado"></label><a href="#ss-derivacion-ambiguedad">Derivación por izquierda y ambigüedad</a> <span class="ss-unit">UT II</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-transformaciones" aria-label="Marcar como estudiado"></label><a href="#ss-transformaciones">Transformaciones gramaticales y equivalencia de gramáticas</a> <span class="ss-unit">UT IV</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-intro" aria-label="Marcar como estudiado"></label><a href="#ss-intro">Introducción: lenguajes abstractos y máquinas abstractas</a> <span class="ss-unit">UT I</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-gramaticas" aria-label="Marcar como estudiado"></label><a href="#ss-gramaticas">Gramáticas formales y jerarquía de Chomsky</a> <span class="ss-unit">UT II</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-gramaticas-regulares" aria-label="Marcar como estudiado"></label><a href="#ss-gramaticas-regulares">AEF y Gramáticas Regulares; sistemas de ecuaciones de conjuntos</a> <span class="ss-unit">UT III</span></li></ol><h3><span class="badge b-alta">Muy alta</span></h3><ol class="ss-index" start="10"><li><label class="ss-check"><input type="checkbox" data-ss="ss-tabla1-apd" aria-label="Marcar como estudiado"></label><a href="#ss-tabla1-apd">Analizador sintáctico Push-Down a partir de una GLC (Tabla 1)</a> <span class="ss-unit">UT IV</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-apdp" aria-label="Marcar como estudiado"></label><a href="#ss-apdp">Instrucción impropia y Aceptor Push-Down Propio (APDP)</a> <span class="ss-unit">UT IV</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-mef" aria-label="Marcar como estudiado"></label><a href="#ss-mef">Máquinas de Estados Finitos: propiedades, Mt y Ms</a> <span class="ss-unit">UT III</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-equivalencia" aria-label="Marcar como estudiado"></label><a href="#ss-equivalencia">Equivalencia de Máquinas de Estados Finitos</a> <span class="ss-unit">UT III</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-aef" aria-label="Marcar como estudiado"></label><a href="#ss-aef">Aceptores de Estados Finitos (AEF, AEFD, AEF-λ)</a> <span class="ss-unit">UT III</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-er" aria-label="Marcar como estudiado"></label><a href="#ss-er">Expresiones Regulares</a> <span class="ss-unit">UT III</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-turing" aria-label="Marcar como estudiado"></label><a href="#ss-turing">Máquina de Turing</a> <span class="ss-unit">UT V</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-lambda-factorizacion" aria-label="Marcar como estudiado"></label><a href="#ss-lambda-factorizacion">Definiciones básicas, factorización por izquierda y eliminación de producciones λ</a> <span class="ss-unit">UT IV</span></li></ol><h3><span class="badge b-media">Media</span></h3><ol class="ss-index" start="18"><li><label class="ss-check"><input type="checkbox" data-ss="ss-strings" aria-label="Marcar como estudiado"></label><a href="#ss-strings">Strings y lenguajes</a> <span class="ss-unit">UT II</span></li><li><label class="ss-check"><input type="checkbox" data-ss="ss-analizadores-semantica" aria-label="Marcar como estudiado"></label><a href="#ss-analizadores-semantica">Otros analizadores sintácticos e Introducción a las Semánticas</a> <span class="ss-unit">UT IV</span></li></ol>
-    </div>
-    <div class="card ss-card" id="ss-traverse">
+    <div class="ss-layout">
+      <aside class="ss-side" id="ss-top">
+        <h2>Teoría sí o sí</h2>
+        <p class="ss-intro">Contenido completo del apunte (<code>SSL.pdf</code>), de lo más tomado a lo menos. Elegí una unidad y un tema.</p>
+        <div class="ss-pills" role="group" aria-label="Filtrar por unidad"><button type="button" class="pill-filter ss-pill active" data-unit="all">Todas <span>19</span></button><button type="button" class="pill-filter ss-pill" data-unit="I">UT I <span>1</span></button><button type="button" class="pill-filter ss-pill" data-unit="II">UT II <span>3</span></button><button type="button" class="pill-filter ss-pill" data-unit="III">UT III <span>5</span></button><button type="button" class="pill-filter ss-pill" data-unit="IV">UT IV <span>9</span></button><button type="button" class="pill-filter ss-pill" data-unit="V">UT V <span>1</span></button></div>
+        <p class="ss-progress">Estudiados: <strong id="ss-count">0 / 19</strong></p>
+        <details class="ss-index-wrap" open><summary>Temas <span class="ss-index-count"></span></summary>
+        <div class="ss-group"><h3><span class="badge b-siosi">Sí o sí</span></h3><ol class="ss-index"><li data-id="ss-traverse"><label class="ss-check"><input type="checkbox" data-ss="ss-traverse" aria-label="Marcar como estudiado"></label><a href="#ss-traverse">GLC a partir de un APD: conjuntos traverse y Tabla 2</a> <span class="ss-unit">UT IV</span></li><li data-id="ss-inutiles"><label class="ss-check"><input type="checkbox" data-ss="ss-inutiles" aria-label="Marcar como estudiado"></label><a href="#ss-inutiles">Eliminación de producciones inútiles y no generativas</a> <span class="ss-unit">UT IV</span></li><li data-id="ss-formas-canonicas"><label class="ss-check"><input type="checkbox" data-ss="ss-formas-canonicas" aria-label="Marcar como estudiado"></label><a href="#ss-formas-canonicas">Formas canónicas: GBC, Forma Normal de Chomsky, CYK y Forma Stándard de Greibach</a> <span class="ss-unit">UT IV</span></li><li data-id="ss-apd"><label class="ss-check"><input type="checkbox" data-ss="ss-apd" aria-label="Marcar como estudiado"></label><a href="#ss-apd">Aceptor Push-Down (APD): definición, instrucciones y configuraciones</a> <span class="ss-unit">UT IV</span></li><li data-id="ss-derivacion-ambiguedad"><label class="ss-check"><input type="checkbox" data-ss="ss-derivacion-ambiguedad" aria-label="Marcar como estudiado"></label><a href="#ss-derivacion-ambiguedad">Derivación por izquierda y ambigüedad</a> <span class="ss-unit">UT II</span></li><li data-id="ss-transformaciones"><label class="ss-check"><input type="checkbox" data-ss="ss-transformaciones" aria-label="Marcar como estudiado"></label><a href="#ss-transformaciones">Transformaciones gramaticales y equivalencia de gramáticas</a> <span class="ss-unit">UT IV</span></li><li data-id="ss-intro"><label class="ss-check"><input type="checkbox" data-ss="ss-intro" aria-label="Marcar como estudiado"></label><a href="#ss-intro">Introducción: lenguajes abstractos y máquinas abstractas</a> <span class="ss-unit">UT I</span></li><li data-id="ss-gramaticas"><label class="ss-check"><input type="checkbox" data-ss="ss-gramaticas" aria-label="Marcar como estudiado"></label><a href="#ss-gramaticas">Gramáticas formales y jerarquía de Chomsky</a> <span class="ss-unit">UT II</span></li><li data-id="ss-gramaticas-regulares"><label class="ss-check"><input type="checkbox" data-ss="ss-gramaticas-regulares" aria-label="Marcar como estudiado"></label><a href="#ss-gramaticas-regulares">AEF y Gramáticas Regulares; sistemas de ecuaciones de conjuntos</a> <span class="ss-unit">UT III</span></li></ol></div><div class="ss-group"><h3><span class="badge b-alta">Muy alta</span></h3><ol class="ss-index"><li data-id="ss-tabla1-apd"><label class="ss-check"><input type="checkbox" data-ss="ss-tabla1-apd" aria-label="Marcar como estudiado"></label><a href="#ss-tabla1-apd">Analizador sintáctico Push-Down a partir de una GLC (Tabla 1)</a> <span class="ss-unit">UT IV</span></li><li data-id="ss-apdp"><label class="ss-check"><input type="checkbox" data-ss="ss-apdp" aria-label="Marcar como estudiado"></label><a href="#ss-apdp">Instrucción impropia y Aceptor Push-Down Propio (APDP)</a> <span class="ss-unit">UT IV</span></li><li data-id="ss-mef"><label class="ss-check"><input type="checkbox" data-ss="ss-mef" aria-label="Marcar como estudiado"></label><a href="#ss-mef">Máquinas de Estados Finitos: propiedades, Mt y Ms</a> <span class="ss-unit">UT III</span></li><li data-id="ss-equivalencia"><label class="ss-check"><input type="checkbox" data-ss="ss-equivalencia" aria-label="Marcar como estudiado"></label><a href="#ss-equivalencia">Equivalencia de Máquinas de Estados Finitos</a> <span class="ss-unit">UT III</span></li><li data-id="ss-aef"><label class="ss-check"><input type="checkbox" data-ss="ss-aef" aria-label="Marcar como estudiado"></label><a href="#ss-aef">Aceptores de Estados Finitos (AEF, AEFD, AEF-λ)</a> <span class="ss-unit">UT III</span></li><li data-id="ss-er"><label class="ss-check"><input type="checkbox" data-ss="ss-er" aria-label="Marcar como estudiado"></label><a href="#ss-er">Expresiones Regulares</a> <span class="ss-unit">UT III</span></li><li data-id="ss-turing"><label class="ss-check"><input type="checkbox" data-ss="ss-turing" aria-label="Marcar como estudiado"></label><a href="#ss-turing">Máquina de Turing</a> <span class="ss-unit">UT V</span></li><li data-id="ss-lambda-factorizacion"><label class="ss-check"><input type="checkbox" data-ss="ss-lambda-factorizacion" aria-label="Marcar como estudiado"></label><a href="#ss-lambda-factorizacion">Definiciones básicas, factorización por izquierda y eliminación de producciones λ</a> <span class="ss-unit">UT IV</span></li></ol></div><div class="ss-group"><h3><span class="badge b-media">Media</span></h3><ol class="ss-index"><li data-id="ss-strings"><label class="ss-check"><input type="checkbox" data-ss="ss-strings" aria-label="Marcar como estudiado"></label><a href="#ss-strings">Strings y lenguajes</a> <span class="ss-unit">UT II</span></li><li data-id="ss-analizadores-semantica"><label class="ss-check"><input type="checkbox" data-ss="ss-analizadores-semantica" aria-label="Marcar como estudiado"></label><a href="#ss-analizadores-semantica">Otros analizadores sintácticos e Introducción a las Semánticas</a> <span class="ss-unit">UT IV</span></li></ol></div>
+        </details>
+      </aside>
+      <div class="ss-main" id="ss-main">
+      <nav class="ss-pager" aria-label="Navegar temas"><button type="button" class="btn ss-prev">Anterior</button><span class="ss-pos" aria-live="polite"></span><button type="button" class="btn ss-next">Siguiente</button></nav>
+<div class="card ss-card" data-units="IV" id="ss-traverse">
   <h2>GLC a partir de un APD: conjuntos traverse y Tabla 2 <span class="badge b-siosi">SÍ O SÍ</span> <span class="badge b-unit">UT IV</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> EL TEMA #1 DE TEORÍA. Completar la definición de traverse; detectar UN error en las 4 formas (2022–2026); diferencia entre los casos 1°–2° y 3°–4°; MC 'cuál de estas formas de traverse es incorrecta'; completar la Tabla 2 (B y N(q,q')).</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 72–79 (Unidad IV, I.5)</p>
@@ -1215,9 +1257,9 @@ Regla 6:  Ι ∩ F = {1} ≠ ∅                   Σ → λ</pre>
           S → S(S)     S → S[S]</pre>
     <p>No es la más simple (Σ → λ | S;  S → SS | (S) | [S] | () | [] también genera L<sub>dp</sub>), pero esa gramática simple es <strong>ambigua</strong>, mientras que la obtenida con la Tabla 2 no lo es (se puede garantizar) porque M<sub>dp</sub> opera determinísticamente.</p>
   </div></details>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-traverse"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-traverse"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-inutiles">
+<div class="card ss-card" data-units="IV" id="ss-inutiles">
   <h2>Eliminación de producciones inútiles y no generativas <span class="badge b-siosi">SÍ O SÍ</span> <span class="badge b-unit">UT IV</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> Definir inútiles + explicar marcados T y Σ (12p); MC paso 2 del marcado T/Σ; MC definición incorrecta de I (trampa: omitir Σ→A, o φψ ≠ λ); cuándo se pierde la equivalencia fuerte.</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 80, 83–87</p>
@@ -1355,9 +1397,9 @@ Regla 2: Por cada producción generativa de G:
     </tbody>
   </table></div>
   <div class="trap-box"><strong class="trap-head">Trampa de examen:</strong> "¿En qué caso la eliminación de no generativas puede dar una gramática que no sea fuertemente equivalente?" Respuesta: cuando se eliminan por <strong>sustitución</strong> (duplicación de producciones). Con el AEF M(G) nunca. La eliminación de inútiles, en cambio, nunca pierde la equivalencia fuerte.</div>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-inutiles"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-inutiles"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-formas-canonicas">
+<div class="card ss-card" data-units="IV" id="ss-formas-canonicas">
   <h2>Formas canónicas: GBC, Forma Normal de Chomsky, CYK y Forma Stándard de Greibach <span class="badge b-siosi">SÍ O SÍ</span> <span class="badge b-unit">UT IV</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> "Encontrá el error" en la definición de GBC (|α| &gt; 1 ó α ∈ T); comparar FN vs FS; MC de pasos de derivación (GBC ≤ 2n, GFN = 2n, GFS ≤ n+1 — así lo dice el apunte, aunque otros libros dan 2n−1 y n).</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 90–98 (incluye el Anexo del algoritmo CYK)</p>
@@ -1592,9 +1634,9 @@ G2 (forma stándard, fuertemente equivalente a G1):
     </tbody>
   </table></div>
   <div class="trap-box"><strong class="trap-head">Trampa de examen:</strong> en el MC de pasos de derivación respondé con lo que dice el apunte: <strong>GBC ≤ 2n</strong>, <strong>GFN = 2n</strong> (exactamente), <strong>GFS ≤ n+1</strong>. Otros libros dan 2n−1 y n porque no cuentan el paso inicial Σ → A; en este final vale la versión del apunte.</div>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-formas-canonicas"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-formas-canonicas"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-apd">
+<div class="card ss-card" data-units="IV" id="ss-apd">
   <h2>Aceptor Push-Down (APD): definición, instrucciones y configuraciones <span class="badge b-siosi">SÍ O SÍ</span> <span class="badge b-unit">UT IV</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> Definir y graficar la configuración inicial o final (6–10p, salió 2022, 2023, 2024, 2026); semejanzas/diferencias APD vs AEF; cuándo es aplicable un READ; completar el esquema del APD (cinta, unidad de control, pila).</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 63–67 (Unidad IV, I.1 y I.2)</p>
@@ -1763,9 +1805,9 @@ G<sub>cm</sub>:  Σ → S     S → aSa     S → bSb     S → c</pre>
     <p>En el estado 5 hay que hacer read (a, 4), pero el tope de la pila es b: no hay instrucción aplicable, se detiene con pila no vacía y se rechaza.</p>
     <p>Para M<sub>mi</sub> con ω = aabbaa se alcanzan configuraciones de aceptación para los strings aa y aabbaa por medio de secuencias únicas; todas las otras secuencias terminan en rechazo (Figura 6 del apunte).</p>
   </div></details>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-apd"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-apd"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-derivacion-ambiguedad">
+<div class="card ss-card" data-units="II" id="ss-derivacion-ambiguedad">
   <h2>Derivación por izquierda y ambigüedad <span class="badge b-siosi">SÍ O SÍ</span> <span class="badge b-unit">UT II</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> Final 04/04/2024 (14p): derivación por izquierda + las 2 definiciones de ambigüedad; MC "si ninguna forma sentencial se repite → derivación mínima".</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 20–22 (impresas); derivación mínima: pág. 81 (Unidad de transformaciones de GLC)</p>
@@ -1845,9 +1887,9 @@ G<sub>cm</sub>:  Σ → S     S → aSa     S → bSb     S → c</pre>
       <li>Una gramática regular sólo puede ser ambigua por rótulos, nunca estructuralmente.</li>
     </ul>
   </div>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-derivacion-ambiguedad"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-derivacion-ambiguedad"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-transformaciones">
+<div class="card ss-card" data-units="IV" id="ss-transformaciones">
   <h2>Transformaciones gramaticales y equivalencia de gramáticas <span class="badge b-siosi">SÍ O SÍ</span> <span class="badge b-unit">UT IV</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> Tabla para clasificar las 7 transformaciones según pierdan o no la equivalencia fuerte (14p en 2023 y 2026); MC "se puede perder la equivalencia fuerte por: sustitución (sí), factorización (no), eliminación λ (sí)"; definir gramáticas débil y fuertemente equivalentes.</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 80–90 (Unidad IV, II.- Lenguajes Libres de Contexto, puntos 1 y 2)</p>
@@ -1956,9 +1998,9 @@ A → φX    X → ψ</pre>
     </tbody>
   </table></div>
   <div class="trap-box"><strong class="trap-head">Trampa de examen:</strong> en el MC "se puede perder la equivalencia fuerte por…": <strong>sustitución → sí</strong>, <strong>eliminación de λ → sí</strong> (porque es una sustitución encubierta), <strong>factorización → no</strong> (es una expansión), <strong>expansión e inútiles → no</strong>. Para no generativas, la respuesta depende del método: con M(G) no se pierde; por sustitución sí se puede perder.</div>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-transformaciones"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-transformaciones"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-intro">
+<div class="card ss-card" data-units="I" id="ss-intro">
   <h2>Introducción: lenguajes abstractos y máquinas abstractas <span class="badge b-siosi">SÍ O SÍ</span> <span class="badge b-unit">UT I</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> Banco fijo de V/F y "encontrá el error": gramática viene de Chomsky (V) pero lenguaje no (F), los AF se usan en analizadores léxicos (V) no sintácticos (F), definir con gramática es enfoque generativo (no analítico), la suficiencia no considera la semántica, ALA ↔ gramáticas sensibles al contexto.</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 1–5 (impresas) y pág. 10 (enfoques analítico/generativo)</p>
@@ -2068,9 +2110,9 @@ A → φX    X → ψ</pre>
       <li>Los lenguajes formales no evolucionan; los naturales existen "per se" y sus reglas son posteriores.</li>
     </ul>
   </div>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-intro"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-intro"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-gramaticas">
+<div class="card ss-card" data-units="II" id="ss-gramaticas">
   <h2>Gramáticas formales y jerarquía de Chomsky <span class="badge b-siosi">SÍ O SÍ</span> <span class="badge b-unit">UT II</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> Definir Tipo 1 y Tipo 2 + diferencia (12p en 2023 y 2024); MC de φAψ→φωψ y L(G,A); clasificar 3 lenguajes en el tipo más simple y justificar (12p en 1P 2023, 2024 y Final 2023).</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 9–19 (impresas), Unidad II – II. Gramáticas Formales</p>
@@ -2257,9 +2299,9 @@ G2 (izquierda): Σ → B1   Σ → 1   A → B1   B → A0   A → 1</pre>
       <li>Decidir si un string pertenece al lenguaje: posible para todas las gramáticas salvo la forma más general (tipo 0). Decidir si dos gramáticas arbitrarias generan el mismo lenguaje: no existe procedimiento general.</li>
     </ul>
   </div>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-gramaticas"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-gramaticas"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-gramaticas-regulares">
+<div class="card ss-card" data-units="III" id="ss-gramaticas-regulares">
   <h2>AEF y Gramáticas Regulares; sistemas de ecuaciones de conjuntos <span class="badge b-siosi">SÍ O SÍ</span> <span class="badge b-unit">UT III</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> Final 04/04/2024 (10p): completar la Proposición 2; 1P 2023/2024 (6p): completar Tabla 1 o Tabla 2; MC con la razón E(q) ⊇ sE(q') y L(G,A) ⊇ sL(G,B).</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 52–62</p>
@@ -2422,9 +2464,9 @@ Otro orden (B primero):  B = 1*1C ;  C = (01*1 ∪ 1)*1A ;  B = 1*1(01*1 ∪ 1)*
   <p>Los Teoremas 4, 5 y 6 permiten afirmar que por cada AEF M existe una gramática regular G con L(G) = L(M) y viceversa; de cualquier ER se construye un AEF (Teorema 3); y planteando y resolviendo el sistema de ecuaciones de conjuntos de un AEF se obtiene una ER γ con L(M) = γ. Son equivalentes: 1.- L es reconocido por algún aceptor de estados finitos; 2.- L es generado por alguna gramática regular; 3.- L es descripto por alguna expresión regular.</p>
   <pre class="formula">Corolario:  L<sub>A</sub> = L<sub>G</sub> = L<sub>E</sub></pre>
   <p>Además: 1. siempre se puede determinar si dos gramáticas regulares generan el mismo lenguaje (sí y sólo sí sus aceptores determinísticos correspondientes son equivalentes); 2. siempre se puede determinar si L(G) es vacío: lo es sí y sólo sí no existe ningún camino entre el estado inicial y el estado final del diagrama del aceptor correspondiente.</p>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-gramaticas-regulares"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-gramaticas-regulares"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-tabla1-apd">
+<div class="card ss-card" data-units="IV" id="ss-tabla1-apd">
   <h2>Analizador sintáctico Push-Down a partir de una GLC (Tabla 1) <span class="badge b-alta">MUY ALTA</span> <span class="badge b-unit">UT IV</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> 2P 2025 (12p): completar la Tabla 1 y graficar el analizador genérico.</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 69–72 (Unidad IV, I.4)</p>
@@ -2531,9 +2573,9 @@ Para hacer
                     qy] scan (y, qR)     qz] scan (z, qR)</pre>
     <p>Notar los reversos: E → iBtAeE se escribe como EeAtBi; A → T+A como A+T.</p>
   </div></details>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-tabla1-apd"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-tabla1-apd"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-apdp">
+<div class="card ss-card" data-units="IV" id="ss-apdp">
   <h2>Instrucción impropia y Aceptor Push-Down Propio (APDP) <span class="badge b-alta">MUY ALTA</span> <span class="badge b-unit">UT IV</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> 2P Recup 2024 (12p): definir instrucción impropia, APDP y el procedimiento APD→APDP.</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 67–69 (Unidad IV, I.3)</p>
@@ -2616,9 +2658,9 @@ En M es 1 ∈ Ι, luego en M':  3 ∈ Ι  y  5 ∈ Ι</pre>
     <p>se transforma en M' simplemente en:</p>
     <pre class="formula">(3, λ, λ) → (5, y, λ)</pre>
   </div></details>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-apdp"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-apdp"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-mef">
+<div class="card ss-card" data-units="III" id="ss-mef">
   <h2>Máquinas de Estados Finitos: propiedades, Mt y Ms <span class="badge b-alta">MUY ALTA</span> <span class="badge b-unit">UT III</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> Diferencia Mt vs Ms (6p en 2023/2024); MC con la fórmula de f<sub>S</sub> para construir Ms desde Mt; MC "función de salida incorrecta r(t+1)=g(q(t−1),s(t))"; completar el texto de finitud/discretitud.</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 23–33</p>
@@ -2759,9 +2801,9 @@ Mt:  q<sub>I</sub> ──s/r──→ q'     ⟹   Ms:  ((q<sub>I</sub>,r<sub>0<
     </tbody></table></div>
   </div></details>
   <p><strong>Conclusión:</strong> los dos modelos tienen una potencia computacional equivalente; la única excepción es que la máquina con salida asociada a estado brinda una respuesta específica para el string vacío (por eso se usa más en el estudio de reconocedores de lenguajes).</p>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-mef"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-mef"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-equivalencia">
+<div class="card ss-card" data-units="III" id="ss-equivalencia">
   <h2>Equivalencia de Máquinas de Estados Finitos <span class="badge b-alta">MUY ALTA</span> <span class="badge b-unit">UT III</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> Definir k-distinguibles, string de distinción, k-equivalentes y el teorema; MC "máquina conectada: ∀q ∃ω q<sub>I</sub> ⇒<sup>ω</sup> q'"; MC "cuál NO es condición del teorema de equivalencia".</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 33–39</p>
@@ -2883,9 +2925,9 @@ P<sub>5</sub> = P<sub>4</sub> = P<sub>f</sub>         ⇒  B ∼ D ,  E ∼ G , 
     </tbody></table></div>
   </div></details>
   <p><strong>Conclusión:</strong> siempre es posible decidir cuándo dos autómatas de estados finitos son equivalentes: la construcción de la máquina reducida más la detección de estados inaccesibles lleva cualquier autómata a una forma stándard esencialmente única (el autómata finito mínimo), representante de su clase de equivalencia.</p>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-equivalencia"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-equivalencia"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-aef">
+<div class="card ss-card" data-units="III" id="ss-aef">
   <h2>Aceptores de Estados Finitos (AEF, AEFD, AEF-λ) <span class="badge b-alta">MUY ALTA</span> <span class="badge b-unit">UT III</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> MC siempre presente (2013, 2023, 2024): cuál NO corresponde a la conversión AEF→AEFD (Q<sub>d</sub> mal escrita) y la definición incorrecta de λ[q] (la correcta es λ[q] = {q' ∈ Q / q ⇒<sup>λ*</sup> q'}, no P(q,λ)).</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 39–47</p>
@@ -2987,9 +3029,9 @@ P'(A,c) = λ[P({A,B,C},c)] = λ[{C}] = {C}
 P'(B,a) = λ[∅] = ∅      P'(B,b) = {B,C}      P'(B,c) = {C}
 P'(C,a) = ∅             P'(C,b) = ∅          P'(C,c) = {C}</pre>
   </div></details>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-aef"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-aef"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-er">
+<div class="card ss-card" data-units="III" id="ss-er">
   <h2>Expresiones Regulares <span class="badge b-alta">MUY ALTA</span> <span class="badge b-unit">UT III</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> MC "ER incorrecta: (α∪β)* = α*(αβ*)*"; definir ER, conjunto regular, ER equivalentes; transformaciones elementales ER→AEF.</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 47–52</p>
@@ -3057,9 +3099,9 @@ Si α y β son expresiones regulares, también lo son:
   <details><summary>Ejemplo 8 (Thompson): a*(ab ∪ ba)* ∪ a(b ∪ a*)</summary><div class="details-body">
     <p>Se arma por partes: autómata para ab, para ba, para ab ∪ ba (paralelo), para (ab ∪ ba)* (clausura), para a*(ab ∪ ba)* (serie), para b ∪ a*, para a(b ∪ a*), y finalmente la unión de ambos. Para simplificar, a* puede representarse con un único estado inicial-final con lazo a. Ejemplo 9 del apunte: γ = (a ∪ ba)*bb por transformaciones elementales.</p>
   </div></details>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-er"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-er"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-turing">
+<div class="card ss-card" data-units="V" id="ss-turing">
   <h2>Máquina de Turing <span class="badge b-alta">MUY ALTA</span> <span class="badge b-unit">UT V</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> Aparece en el bloque de MC del final (Final 04/04/2024; finales 2012–2014) y en el cuestionario obligatorio (4 pts).</p>
   <p class="ss-src">Fuente: guía de cátedra (John Martin, cap. 9) y banco de preguntas</p>
@@ -3134,9 +3176,9 @@ Si α y β son expresiones regulares, también lo son:
       <tr><td>(q, aab<u>a</u>Δa) con δ(q, a) = (r, Δ, L) pasa a…</td><td>(r, aa<u>b</u>ΔΔa)</td></tr>
     </tbody>
   </table></div>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-turing"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-turing"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-lambda-factorizacion">
+<div class="card ss-card" data-units="IV" id="ss-lambda-factorizacion">
   <h2>Definiciones básicas, factorización por izquierda y eliminación de producciones λ <span class="badge b-alta">MUY ALTA</span> <span class="badge b-unit">UT IV</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> Preguntas cortas de 5p: Regla A / Handle / NT recursivo / cíclico (2022); procedimiento de identificación de anulables (2013); "corregí el error" en la definición de factorización por izquierda.</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 80, 87–90</p>
@@ -3271,9 +3313,9 @@ G': Σ → AB | ACA | ab | B | CA | AA | AC | A | C | λ
     C → cC | c
     D → aDc | CC | ABb | ac | C | Bb</pre>
   </div></details>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-lambda-factorizacion"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-lambda-factorizacion"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-strings">
+<div class="card ss-card" data-units="II" id="ss-strings">
   <h2>Strings y lenguajes <span class="badge b-media">MEDIA</span> <span class="badge b-unit">UT II</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> MC de W<sub>k</sub> y W; propiedad falsa A·(B∩C) = A·B ∩ A·C; definir concatenación/reverso/clausura.</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 6–9 (impresas), Unidad II – I. Strings y Lenguajes</p>
@@ -3409,9 +3451,9 @@ C = {0, 1}:   C* = {λ, 0, 1, 00, 01, 10, 11, 000, …}</pre>
       <li>|ω| se mide en símbolos del alfabeto (V' = {a, bc}: |abcbc| = 3).</li>
     </ul>
   </div>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-strings"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-strings"> Ya lo estudié</label></div>
 </div>
-<div class="card ss-card" id="ss-analizadores-semantica">
+<div class="card ss-card" data-units="IV" id="ss-analizadores-semantica">
   <h2>Otros analizadores sintácticos e Introducción a las Semánticas <span class="badge b-media">MEDIA</span> <span class="badge b-unit">UT IV</span></h2>
   <p class="ss-how"><strong>Cómo lo toman:</strong> V/F: LL(1) = tabla sin entradas múltiples (V); LR es subconjunto de los predictivos (F); el LR no examina la pila completa para encontrar mangos (V); el objetivo del analizador semántico es cumplir las reglas del lenguaje (V). Completar el texto de análisis semántico (Final 01/08/2013).</p>
   <p class="ss-src">Fuente: SSL.pdf, págs. 99–105 (III.- Otros tipos de Analizadores Sintácticos; IV.- Introducción a las Semánticas)</p>
@@ -3589,8 +3631,11 @@ Derivación por derecha en orden inverso:
   </div></details>
   <div class="tip-box"><strong class="tip-head">En criollo:</strong> la sintaxis dice si el programa "está bien escrito" (forma); la semántica, qué significa. El analizador semántico revisa lo que una GLC no puede: que las variables estén declaradas (con la tabla de símbolos), que los tipos sean compatibles, que haya un return. Su objetivo: que el programa cumpla las reglas de la especificación del lenguaje.</div>
   <div class="trap-box"><strong class="trap-head">Trampa de examen:</strong> en el "completar el texto" las palabras clave son: <strong>posterior</strong> al análisis sintáctico y <strong>la última</strong> dentro del proceso de síntesis; sintaxis = conjunto de reglas <strong>formales</strong> que especifican la <strong>estructura</strong>; semántica = conjunto de reglas que especifican el <strong>significado</strong> de cualquier sentencia <strong>sintácticamente válida</strong>; análisis semántico = detectar la <strong>validez semántica</strong> de las sentencias <strong>aceptadas por el analizador sintáctico</strong>; estructura adicional = <strong>tabla de símbolos</strong> (una entrada por cada identificador declarado). Las gramáticas sensibles al contexto (tipo 1) podrían hacerlo, pero serían computacionalmente más complejas que un autómata de pila.</div>
-<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-analizadores-semantica"> Ya lo estudié</label><a href="#ss-top">Volver al índice</a></div>
+<div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-analizadores-semantica"> Ya lo estudié</label></div>
 </div>
+      <nav class="ss-pager" aria-label="Navegar temas"><button type="button" class="btn ss-prev">Anterior</button><span class="ss-pos" aria-live="polite"></span><button type="button" class="btn ss-next">Siguiente</button></nav>
+      </div>
+    </div>
   </section>
 
   <section id="tab-teoria" class="tab-panel">
@@ -5211,29 +5256,90 @@ A → SS | d              B → A[e]
 </script>
 <script id="ss-js">
 (function () {
-  const KEY = 'ssl_siosi';
-  let st = {};
-  try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
-  const boxes = document.querySelectorAll('input[data-ss]');
-  function sync() {
+  const sec = document.getElementById('tab-siosi');
+  if (!sec) return;
+  const KEY = 'ssl_siosi', VIEW = 'ssl_siosi_view';
+  const load = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const st = load(KEY);
+  const view = Object.assign({ unit: 'all', current: null }, load(VIEW));
+  const boxes = sec.querySelectorAll('input[data-ss]');
+  const items = [...sec.querySelectorAll('.ss-index li')];
+  const cards = new Map([...sec.querySelectorAll('.ss-card')].map(c => [c.id, c]));
+  const order = items.map(li => li.dataset.id);
+  const main = document.getElementById('ss-main');
+  const idxWrap = sec.querySelector('.ss-index-wrap');
+  const wide = matchMedia('(min-width: 980px)');
+
+  const unitsOf = id => (cards.get(id).dataset.units || '').split(' ');
+  const visibleIds = () => order.filter(id => view.unit === 'all' || unitsOf(id).includes(view.unit));
+  const titleOf = id => { const li = items.find(l => l.dataset.id === id); return li ? li.querySelector('a').textContent : ''; };
+
+  function syncChecks() {
     boxes.forEach(b => { b.checked = !!st[b.dataset.ss]; });
-    document.querySelectorAll('.ss-index li').forEach(li => {
-      const b = li.querySelector('input[data-ss]'); li.classList.toggle('done', b.checked);
-    });
-    const ids = new Set([...boxes].map(b => b.dataset.ss));
-    const done = [...ids].filter(i => st[i]).length;
-    const c = document.getElementById('ss-count'); if (c) c.textContent = done + ' / ' + ids.size;
+    items.forEach(li => li.classList.toggle('done', !!st[li.dataset.id]));
+    const vis = visibleIds();
+    const done = vis.filter(i => st[i]).length;
+    document.getElementById('ss-count').textContent =
+      done + ' / ' + vis.length + (view.unit === 'all' ? '' : ' (UT ' + view.unit + ')');
   }
-  boxes.forEach(b => b.addEventListener('change', () => {
-    st[b.dataset.ss] = b.checked;
-    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
-    sync();
+
+  function render(scroll) {
+    const vis = visibleIds();
+    if (!vis.includes(view.current)) view.current = vis[0];
+    sec.querySelectorAll('.ss-pill').forEach(p => {
+      const on = p.dataset.unit === view.unit;
+      p.classList.toggle('active', on);
+      p.setAttribute('aria-pressed', on);
+    });
+    items.forEach(li => {
+      li.hidden = !vis.includes(li.dataset.id);
+      li.classList.toggle('current', li.dataset.id === view.current);
+    });
+    sec.querySelectorAll('.ss-group').forEach(g => { g.hidden = !g.querySelector('li:not([hidden])'); });
+    sec.querySelector('.ss-index-count').textContent = '(' + vis.length + ')';
+    cards.forEach((c, id) => c.classList.toggle('ss-show', id === view.current));
+    const pos = vis.indexOf(view.current);
+    sec.querySelectorAll('.ss-pager').forEach(pg => {
+      pg.querySelector('.ss-pos').textContent = 'Tema ' + (pos + 1) + ' de ' + vis.length;
+      const prev = pg.querySelector('.ss-prev'), next = pg.querySelector('.ss-next');
+      prev.disabled = pos <= 0;
+      next.disabled = pos >= vis.length - 1;
+      prev.title = pos > 0 ? titleOf(vis[pos - 1]) : '';
+      next.title = pos < vis.length - 1 ? titleOf(vis[pos + 1]) : '';
+    });
+    syncChecks();
+    save(VIEW, view);
+    if (scroll) main.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+
+  function go(id) {
+    if (!id) return;
+    view.current = id;
+    if (!wide.matches) idxWrap.open = false;
+    render(true);
+  }
+
+  sec.querySelectorAll('.ss-pill').forEach(p => p.addEventListener('click', () => {
+    view.unit = p.dataset.unit;
+    view.current = null;
+    idxWrap.open = true;
+    render(false);
   }));
-  document.querySelectorAll('#tab-siosi a[href^="#"]').forEach(a => a.addEventListener('click', ev => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (t) { ev.preventDefault(); t.scrollIntoView({ behavior: 'instant', block: 'start' }); history.replaceState(null, '', a.getAttribute('href')); }
+  items.forEach(li => li.querySelector('a').addEventListener('click', ev => { ev.preventDefault(); go(li.dataset.id); }));
+  sec.querySelectorAll('.ss-prev').forEach(b => b.addEventListener('click', () => {
+    const v = visibleIds(); go(v[v.indexOf(view.current) - 1]);
   }));
-  sync();
+  sec.querySelectorAll('.ss-next').forEach(b => b.addEventListener('click', () => {
+    const v = visibleIds(); go(v[v.indexOf(view.current) + 1]);
+  }));
+  boxes.forEach(b => b.addEventListener('change', () => { st[b.dataset.ss] = b.checked; save(KEY, st); syncChecks(); }));
+
+  const search = document.getElementById('global-search');
+  if (search) search.addEventListener('input', () => sec.classList.toggle('ss-searching', search.value.trim().length > 0));
+
+  if (!wide.matches && view.current) idxWrap.open = false;
+  render(false);
 })();
 </script>
 </body>
