@@ -602,6 +602,7 @@
 
 
 
+
   /* ============ Teoría sí o sí ============ */
   .ss-layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
   @media (min-width: 980px) {
@@ -609,6 +610,14 @@
     .ss-side { position: sticky; top: 124px; max-height: calc(100vh - 140px); overflow-y: auto; }
     .ss-index-wrap > summary { pointer-events: none; }
     .ss-index-wrap > summary::after { display: none; }
+  }
+  @media (min-width: 1200px) {
+    .ss-layout {
+      width: min(calc(100vw - 48px), 1760px);
+      margin-left: calc(50% - min(50vw - 24px, 880px));
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 28px;
+    }
   }
   .ss-side {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
