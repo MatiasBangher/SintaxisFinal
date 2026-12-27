@@ -666,6 +666,53 @@
     .ss-side, .ss-pager, .ss-foot { display: none !important; }
     .ss-main .ss-card { display: block !important; }
   }
+
+  /* ============ Receta visual (gramáticas) ============ */
+  .rx { border-left-width: 3px; }
+  .rx h4 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.08rem; }
+  .rx > h4 { margin-top: 22px; }
+  .rx-step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px dashed var(--border-strong); }
+  .rx-step:first-of-type { border-top: none; }
+  .rx-num {
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--ink); color: var(--surface); font: 800 15px/1 var(--font-display);
+  }
+  .rx-body p { margin-bottom: 8px; }
+  .rx-ex { font-size: 15px; color: var(--ink-muted); }
+  .rx-line {
+    font: 600 1.15rem/2.1 var(--font-mono); background: var(--surface); border: 1px solid var(--border);
+    border-radius: 4px; padding: 6px 12px; overflow-x: auto; white-space: nowrap;
+  }
+  .rx-line sup { font-size: .72em; }
+  .rx-a, .rx-b, .rx-i { padding: 0 4px; border-radius: 3px; color: var(--ink); font-weight: 700; }
+  .rx-a { background: var(--hl-pink); }
+  .rx-b { background: var(--hl-yellow); }
+  .rx-i { background: var(--hl-green); }
+  :root[data-theme="dark"] .rx-a, :root[data-theme="dark"] .rx-b, :root[data-theme="dark"] .rx-i { color: #fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rx-a, :root:not([data-theme="light"]) .rx-b, :root:not([data-theme="light"]) .rx-i { color: #fff; } }
+  .rx-k { border: 1.5px dashed var(--ink-soft); border-radius: 3px; padding: 0 4px; color: var(--ink-muted); font-family: var(--font-mono); }
+  .rx-fork { display: grid; gap: 8px; margin: 8px 0 10px; }
+  .rx-opt { border: 1px solid var(--border); border-left: 4px solid; border-radius: 4px; padding: 9px 12px; background: var(--surface); font-size: 15px; }
+  .rx-ok { border-left-color: var(--media); }
+  .rx-mid { border-left-color: var(--alta); }
+  .rx-bad { border-left-color: var(--siosi); }
+  .rx-arrow { display: block; margin-top: 4px; }
+  .rx-onion { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 600 1.05rem var(--font-mono); padding: 6px 0; }
+  .rx-box {
+    position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    border: 2px solid; border-radius: 8px; padding: 6px 10px 10px;
+  }
+  .rx-box-a { border-color: var(--siosi); background: color-mix(in srgb, var(--hl-pink) 14%, transparent); }
+  .rx-box-b { border-color: var(--alta); background: color-mix(in srgb, var(--hl-yellow) 18%, transparent); }
+  .rx-box-i { border-color: var(--media); background: color-mix(in srgb, var(--hl-green) 20%, transparent); }
+  .rx-tag { flex-basis: 100%; font: 600 12px/1.2 var(--font-sans); color: var(--ink-muted); white-space: nowrap; }
+  .rx-tag b { color: var(--ink); }
+  @media (max-width: 640px) {
+    .rx-step { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .rx-body { min-width: 0; }
+    .rx-onion { font-size: .95rem; }
+  }
+  @media print { .rx-box, .rx-a, .rx-b, .rx-i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
 </head>
 <body>
@@ -4495,19 +4542,116 @@ omitiendo o no cada α_i ∈ ANUL; borrar toda A→λ; si Σ∈ANUL dejar Σ→�
       <h2>1. Diseño de Gramáticas del Tipo Más Simple <span class="badge b-siosi">#1 · FILTRO EN FINALES</span></h2>
       <p><strong>Guía 2025:</strong> Práctico 1(II) ejercicios 10 al 17. En finales y 1P (2023–2026) siempre piden <em>"construir una gramática del tipo más simple posible"</em> (Regular si no hay emparejamiento de exponentes, o GLC si hay índices acoplados).</p>
 
-      <div class="def-box">
-        <div class="def-title">Receta infalible para descomponer exponentes acoplados</div>
-        <ol style="margin-bottom:0;">
-          <li><strong>Reescribí cada exponente sumando/restando constantes</strong> hasta dejar el mismo parámetro en bloques pareados (anidados de afuera hacia adentro, o consecutivos).
-            <br>• Ejemplo (1P 2026): <code>L = { x^(a+2) z^(b-1) y^i x^(b+1) z^a / a≥0, b≥1, i≥0 }</code>
-            <br>→ Separá constantes: <code>x² · [ x^a · ( z^(b-1) · y^i · x^(b-1) · x² ) · z^a ]</code>.
-            <br>→ Externo (<code>a≥0</code>): <code>A → xAz | B</code> (con <code>Σ → xxA</code>).
-            <br>→ Medio (<code>b≥1</code>, sea <code>b' = b−1 ≥ 0</code>): <code>B → zBx | Yxx | xx</code>.
-            <br>→ Interno (<code>i≥0</code>): <code>Y → yY | y</code> (sin reglas λ innecesarias!).</li>
-          <li><strong>Chequeá los límites mínimos (<code>≥0</code> vs <code>≥1</code>, <code>&gt;0</code>, <code>par/impar</code>):</strong> Probá siempre el string más corto posible (ej. <code>a=0, b=1, i=0 ⇒ xxxx</code>) y verificá que <strong>ninguna producción genere λ fuera de <code>Σ → λ</code></strong>.</li>
-          <li><strong>Si piden <code>L_2^R · L_1</code> (1P 2023):</strong> Primero invertí <code>L_2</code> algebraicamente (ej. si <code>L_2 = {1^(n+2) 0^n}</code>, entonces <code>L_2^R = {0^n 1^(n+2)}</code>) y concatená <code>Σ → A B</code> con <code>A</code> generando <code>L_2^R</code> y <code>B</code> generando <code>L_1</code>!</li>
-          <li><strong>Si es Regular (Tipo 3):</strong> ¡No mezcles lineal por izquierda y derecha ni uses <code>A → BC</code>! Mantené SIEMPRE lineal por derecha (<code>A → tB | t</code>) o por izquierda (<code>A → Bt | t</code>).</li>
-        </ol>
+      <div class="def-box rx">
+        <div class="def-title">Receta visual para diseñar la gramática del tipo más simple</div>
+        <p>Sirve para cualquier lenguaje con exponentes. Ejemplo que la recorre entera (1P 2026): <code>L = { x<sup>a+2</sup> z<sup>b−1</sup> y<sup>i</sup> x<sup>b+1</sup> z<sup>a</sup> / a ≥ 0, b ≥ 1, i ≥ 0 }</code></p>
+
+        <div class="rx-step">
+          <div class="rx-num">0</div>
+          <div class="rx-body">
+            <h4>¿Regular o libre de contexto?</h4>
+            <p>Mirá si algún parámetro aparece en <strong>dos bloques distintos</strong>.</p>
+            <div class="rx-fork">
+              <div class="rx-opt rx-ok"><strong>Ninguno se repite</strong> (cada bloque tiene su propio exponente libre, o solo piden par, impar o múltiplo de k)<span class="rx-arrow">→ <b>Regular (tipo 3)</b>. Lineal por derecha: <code>A → tB | t</code>, sin mezclar con lineal por izquierda.</span></div>
+              <div class="rx-opt rx-mid"><strong>Uno se repite</strong> y sus bloques se pueden <strong>anidar</strong> como paréntesis: <span class="rx-a">a</span> … <span class="rx-b">b</span> … <span class="rx-b">b</span> … <span class="rx-a">a</span><span class="rx-arrow">→ <b>GLC (tipo 2)</b>. Seguí con los pasos 1 a 5.</span></div>
+              <div class="rx-opt rx-bad"><strong>Se cruzan</strong>: <span class="rx-a">a</span> … <span class="rx-b">b</span> … <span class="rx-a">a</span> … <span class="rx-b">b</span><span class="rx-arrow">→ <b>No sale con una GLC.</b> Revisá el enunciado: en el final siempre se pueden anidar.</span></div>
+            </div>
+            <p class="rx-ex">En el ejemplo: <span class="rx-a">a</span> está en x<sup>a+2</sup> y en z<sup>a</sup>, y <span class="rx-b">b</span> en z<sup>b−1</sup> y en x<sup>b+1</sup>, así que es <b>tipo 2</b>.</p>
+          </div>
+        </div>
+
+        <div class="rx-step">
+          <div class="rx-num">1</div>
+          <div class="rx-body">
+            <h4>Pintá cada parámetro de un color</h4>
+            <p class="rx-line">x<sup class="rx-a">a+2</sup> · z<sup class="rx-b">b−1</sup> · y<sup class="rx-i">i</sup> · x<sup class="rx-b">b+1</sup> · z<sup class="rx-a">a</sup></p>
+            <p class="rx-ex">Cada color tiene que aparecer en pares que se encierran: <span class="rx-a">a</span> afuera de todo, <span class="rx-b">b</span> adentro y <span class="rx-i">i</span> solo en el centro (es un bloque libre).</p>
+          </div>
+        </div>
+
+        <div class="rx-step">
+          <div class="rx-num">2</div>
+          <div class="rx-body">
+            <h4>Pelá las constantes</h4>
+            <p>Escribí cada exponente como "parámetro + número" para que los dos bloques de un mismo color tengan <strong>el mismo exponente</strong>. Lo que sobra son constantes fijas.</p>
+            <div class="table-wrap"><table><tbody>
+              <tr><td>x<sup class="rx-a">a+2</sup></td><td>=</td><td><span class="rx-k">xx</span> · x<sup class="rx-a">a</sup></td></tr>
+              <tr><td>x<sup class="rx-b">b+1</sup></td><td>=</td><td>x<sup class="rx-b">b−1</sup> · <span class="rx-k">xx</span> &nbsp;(para que empareje con z<sup class="rx-b">b−1</sup>)</td></tr>
+            </tbody></table></div>
+            <p class="rx-line"><span class="rx-k">xx</span> · x<sup class="rx-a">a</sup> · z<sup class="rx-b">b−1</sup> · y<sup class="rx-i">i</sup> · x<sup class="rx-b">b−1</sup> · <span class="rx-k">xx</span> · z<sup class="rx-a">a</sup></p>
+          </div>
+        </div>
+
+        <div class="rx-step">
+          <div class="rx-num">3</div>
+          <div class="rx-body">
+            <h4>Armá la cebolla: una caja por capa</h4>
+            <p>Cada par del mismo color es una caja; lo que queda adentro es la capa siguiente. Las constantes quedan pegadas a la capa donde aparecen.</p>
+            <div class="rx-onion">
+              <span class="rx-k">xx</span>
+              <div class="rx-box rx-box-a"><span class="rx-tag">capa <b>A</b> · a ≥ 0</span>
+                <span>x<sup>a</sup></span>
+                <div class="rx-box rx-box-b"><span class="rx-tag">capa <b>B</b> · b−1 ≥ 0</span>
+                  <span>z<sup>b−1</sup></span>
+                  <div class="rx-box rx-box-i"><span class="rx-tag">capa <b>Y</b> · i ≥ 0</span><span>y<sup>i</sup></span></div>
+                  <span>x<sup>b−1</sup></span>
+                  <span class="rx-k">xx</span>
+                </div>
+                <span>z<sup>a</sup></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rx-step">
+          <div class="rx-num">4</div>
+          <div class="rx-body">
+            <h4>Cada capa es un no terminal</h4>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Capa</th><th>Plantilla</th><th>En el ejemplo</th></tr></thead>
+              <tbody>
+                <tr><td>Arranque</td><td><code>Σ → (constantes de afuera) A</code></td><td><code>Σ → xxA</code></td></tr>
+                <tr><td><span class="rx-a">Par</span> con mínimo 0</td><td><code>A → izq A der | (capa de adentro)</code></td><td><code>A → xAz | B</code></td></tr>
+                <tr><td><span class="rx-b">Par</span> con mínimo 0 y constante adentro</td><td><code>B → izq B der | (adentro) const | const</code></td><td><code>B → zBx | Yxx | xx</code></td></tr>
+                <tr><td><span class="rx-i">Bloque libre</span> con mínimo 1</td><td><code>Y → yY | y</code></td><td><code>Y → yY | y</code></td></tr>
+              </tbody>
+            </table></div>
+            <div class="tip-box"><strong class="tip-head">Cómo salir de cada capa:</strong> si la capa de adentro puede no existir (mínimo 0, como i ≥ 0), agregá una salida que la saltee: por eso <code>B → … | Yxx | xx</code>. Así evitás producciones λ, que solo pueden aparecer como <code>Σ → λ</code>.</div>
+          </div>
+        </div>
+
+        <div class="rx-step">
+          <div class="rx-num">5</div>
+          <div class="rx-body">
+            <h4>Probá el string mínimo y uno completo</h4>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Valores</th><th>String esperado</th><th>Derivación</th></tr></thead>
+              <tbody>
+                <tr><td>a=0, b=1, i=0</td><td><code>xxxx</code></td><td><code>Σ ⇒ xxA ⇒ xxB ⇒ xx·xx</code> ✓</td></tr>
+                <tr><td>a=1, b=2, i=1</td><td><code>xxx z y xxx z</code></td><td><code>Σ ⇒ xxA ⇒ xx·xAz ⇒ xxx·zBx·z ⇒ xxx·z·Yxx·x·z ⇒ xxx z y xxx z</code> ✓</td></tr>
+              </tbody>
+            </table></div>
+            <p>Después escribí la clasificación con su justificación: <em>"Tipo 2: hay que recordar cuántas x se pusieron para escribir la misma cantidad de z, y una gramática regular no puede contar."</em></p>
+          </div>
+        </div>
+
+        <h4>Chuleta de patrones</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Si en el lenguaje ves…</th><th>Escribí…</th></tr></thead>
+          <tbody>
+            <tr><td>a<sup>n</sup> b<sup>n</sup>, n ≥ 1</td><td><code>S → aSb | ab</code></td></tr>
+            <tr><td>a<sup>n</sup> b<sup>n</sup>, n ≥ 0</td><td><code>Σ → S | λ</code> · <code>S → aSb | ab</code> (λ solo en Σ)</td></tr>
+            <tr><td>a<sup>n</sup> b<sup>2n</sup></td><td><code>S → aSbb | abb</code> (por cada a, dos b)</td></tr>
+            <tr><td>a<sup>n</sup> <em>(algo libre)</em> c<sup>n</sup></td><td><code>S → aSc | M</code> · <code>M → bM | b</code></td></tr>
+            <tr><td>a<sup>n</sup> b<sup>n</sup> c<sup>m</sup> d<sup>m</sup> (pares uno al lado del otro)</td><td><code>Σ → AB</code>, una capa para cada par</td></tr>
+            <tr><td>j ≥ i (o j ≥ i − 1): "al menos tantos"</td><td>el par más una vuelta extra: <code>S → 0S1 | K</code> · <code>K → K1 | M</code></td></tr>
+            <tr><td>i = j <strong>o</strong> j = k</td><td><code>Σ → A | B</code>, una gramática para cada caso</td></tr>
+            <tr><td>a<sup>k</sup> con k impar</td><td><code>M → aaM | a</code> · con (a∪b): <code>M → a | b | aaM | abM | baM | bbM</code></td></tr>
+            <tr><td>L<sub>2</sub><sup>R</sup> · L<sub>1</sub></td><td>invertí L<sub>2</sub> a mano (si L<sub>2</sub> = {1<sup>n+2</sup>0<sup>n</sup>}, L<sub>2</sub><sup>R</sup> = {0<sup>n</sup>1<sup>n+2</sup>}) y después <code>Σ → AB</code></td></tr>
+            <tr><td>Sin acoplamiento (regular)</td><td>lineal por derecha: <code>A → tB | t</code>; pensalo primero como AEF y escribí una producción por transición</td></tr>
+          </tbody>
+        </table></div>
+        <div class="trap-box"><strong class="trap-head">Antes de entregar:</strong> (1) ninguna producción genera λ salvo <code>Σ → λ</code>; (2) los mínimos ≥ 0, ≥ 1 y &gt; 0 están respetados (probá el string más corto); (3) si dijiste "regular", no hay ni <code>A → BC</code> ni mezcla de lineal por izquierda y por derecha; (4) es un problema de diseño: no uses las reglas de construcción máquina ↔ gramática.</div>
       </div>
 
       <details open>
