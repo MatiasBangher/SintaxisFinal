@@ -2159,6 +2159,20 @@ A → φX    X → ψ</pre>
       <li>Los lenguajes formales no evolucionan; los naturales existen "per se" y sus reglas son posteriores.</li>
     </ul>
   </div>
+  <h3>Analizador léxico vs. analizador sintáctico</h3>
+  <p class="ss-how"><strong>Cómo lo toman:</strong> "Encontrá UN error y corregilo" (2 puntos cada una) en el Final 04/04/2024, teoría, punto 2b; también en el banco de verdadero/falso de los primeros parciales de 2012, 2013 y 2017 y en los finales viejos.</p>
+  <div class="def-box"><div class="def-title">Lo que dice el apunte (pág. 3)</div>
+    <p>"Algunos ejemplos de las aplicaciones de los lenguajes regulares y los autómatas finitos son los analizadores léxicos que se utilizan en los compiladores de lenguajes de programación. Normalmente, un <strong>analizador léxico es un autómata que se utiliza para el reconocimiento de las palabras</strong> empleadas en un lenguaje de programación (variables, palabras reservadas, números, etc.)."</p>
+    <p>"La sintaxis de los lenguajes de programación (Pascal, C, etc.) está descrita mediante <strong>gramáticas de Tipo 2</strong> (libres de contexto) aunque también pueden contener algunos aspectos que requieran de una gramática sensible al contexto."</p>
+  </div>
+  <div class="tip-box"><strong class="tip-head">En criollo:</strong> el analizador <strong>léxico</strong> lee caracteres y reconoce las <strong>palabras</strong> (tokens) del lenguaje; se modela con <strong>autómatas finitos</strong>. El analizador <strong>sintáctico</strong> no reconoce palabras: reconoce la <strong>estructura de las sentencias</strong> según una gramática libre de contexto (tipo 2).</div>
+  <div class="table-wrap"><table><thead><tr><th>Afirmación del banco</th><th>Respuesta</th></tr></thead><tbody>
+    <tr><td>Los autómatas finitos se usan en analizadores léxicos.</td><td><strong>V</strong></td></tr>
+    <tr><td>Los autómatas finitos se usan en analizadores sintácticos.</td><td><strong>F</strong></td></tr>
+    <tr><td>"Un analizador sintáctico es un autómata que se utiliza para el reconocimiento de las palabras empleadas en un lenguaje de programación."</td><td><strong>F</strong>: el que reconoce las palabras es el analizador <strong>léxico</strong>.</td></tr>
+    <tr><td>La sintaxis de lenguajes como Pascal o C se describe con gramáticas de tipo 2, aunque con algunos aspectos sensibles al contexto.</td><td><strong>V</strong></td></tr>
+  </tbody></table></div>
+  <div class="trap-box"><strong class="trap-head">Trampa de examen:</strong> la frase del "encontrá el error" es casi idéntica a la del apunte; lo único que cambian es <em>léxico</em> por <em>sintáctico</em>. Si dice "reconocimiento de las palabras", tiene que decir analizador léxico.</div>
 <div class="ss-foot"><label class="ss-done"><input type="checkbox" data-ss="ss-intro"> Ya lo estudié</label></div>
 </div>
 <div class="card ss-card" data-units="II" id="ss-gramaticas">
