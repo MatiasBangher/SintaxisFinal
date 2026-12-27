@@ -760,6 +760,46 @@
       </div>
     </div>
 
+    <!-- FINALES DICIEMBRE 2026 -->
+    <div class="card" id="finales-dic-2026">
+      <h2>Los últimos finales: 9 y 14 de diciembre de 2026 <span class="badge b-siosi">NUEVO</span></h2>
+      <p>Las hojas de los dos finales de diciembre y lo que contó un compañero del teórico del 14/12. Están completos, con soluciones, en <strong>4. Práctica y Modelos → Simulacro 0</strong>, y las 11 preguntas cerradas del teórico del 9/12 ya están en <strong>5. Entrenador Final</strong>.</p>
+
+      <div class="tip-box"><strong class="tip-head">Lo que confirman:</strong> el formato no cambió. Práctica de 5 ejercicios de 10 puntos con la misma regla filtro (mínimo 5 puntos en cada problema de diseño y sin usar las reglas de construcción máquina ↔ gramática). En el teórico, el multiple choice del 9/12 repite casi palabra por palabra preguntas del banco de 2012: L(G,A), función de transición, teorema de equivalencia, AEF→AEFD, formas de traverse, no generativas y Turing. Estudiar el banco del entrenador rinde.</div>
+
+      <h3>Teoría</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pregunta</th><th>Final</th><th>Puntos</th><th>Dónde estudiarlo</th></tr></thead>
+          <tbody>
+            <tr><td>Derivación por izquierda y derivación por izquierda mínima (definir formalmente y con ejemplos)</td><td>9/12 y 14/12</td><td>10</td><td>Teoría sí o sí → Derivación por izquierda y ambigüedad</td></tr>
+            <tr><td>Definir formalmente el AEF con transiciones λ y explicar con tus palabras su mayor utilidad</td><td>9/12</td><td>10</td><td>Teoría sí o sí → AEF, AEFD y AEF-λ</td></tr>
+            <tr><td>Máquinas similares y equivalentes (formalmente y con ejemplos)</td><td>14/12</td><td>—</td><td>Teoría sí o sí → Mt y Ms / Equivalencia de MEF</td></tr>
+            <tr><td>Producciones inútiles; en qué caso la eliminación de producciones λ hace perder la equivalencia fuerte <em>(según el compañero, no queda claro cuál de las dos fue)</em></td><td>14/12</td><td>—</td><td>Teoría sí o sí → Inútiles / Transformaciones</td></tr>
+            <tr><td>Encontrar UN error en cada una de dos definiciones de Gramática Bien Conformada</td><td>9/12</td><td>6</td><td>Teoría sí o sí → Formas canónicas</td></tr>
+            <tr><td>Completar las transformaciones elementales ER → AEF (αβ, α∪β, α*)</td><td>9/12</td><td>6</td><td>Teoría sí o sí → Expresiones regulares</td></tr>
+            <tr><td>Multiple choice: 10 preguntas de 2 puntos (UT II a V)</td><td>9/12 y 14/12</td><td>10–20</td><td>Entrenador → filtro "Final 09/12/2026"</td></tr>
+            <tr><td>Verdadero o falso</td><td>14/12</td><td>4</td><td>Entrenador → Verdadero / Falso</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Práctica</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ejercicio</th><th>9/12</th><th>14/12</th></tr></thead>
+          <tbody>
+            <tr><td>1 (10p) · Algoritmo UT III</td><td>Sistema de ecuaciones → diagrama del AFND + ER mínima</td><td>AEF → máquina con salida asociada a transición (Mealy) y minimizarla</td></tr>
+            <tr><td>2 (10p) · Construcción</td><td>GRLI equivalente al aceptor del punto 1</td><td>GLC a partir de un APDP (Tabla 2 / traverse)</td></tr>
+            <tr><td>3 (10p) · Algoritmo UT IV</td><td>APD propio a partir de una GLC (Tabla 1)</td><td>CYK: ¿abcbb ∈ L(G)?</td></tr>
+            <tr><td>4 (10p) · <strong>Diseño (filtro)</strong></td><td>AEFD: exactamente dos "ab" y cantidad impar de c</td><td>AEF que modela el juguete de bolitas con niveladores</td></tr>
+            <tr><td>5 (10p) · <strong>Diseño (filtro)</strong></td><td>Gramática más simple para 0<sup>i</sup>(a∪b)<sup>k</sup>1<sup>j</sup>, k impar, j ≥ i−1</td><td>Gramática más simple: al menos un "ac" y cantidad impar de b</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Todo lo que se tomó ya estaba en el ranking: derivación por izquierda, GBC, traverse, no generativas y Turing en teoría; ecuaciones, GRLI, Tabla 1, Tabla 2, CYK, Mealy y los dos diseños en práctica. Lo único que subió de prioridad es <strong>máquinas similares y equivalentes</strong>, que no estaba en el top 5.</p>
+    </div>
+
     <!-- RANKING TEORIA -->
     <div class="card">
       <h2>Ranking de TEORÍA — Qué tenés que llevar SÍ O SÍ</h2>
@@ -4692,6 +4732,102 @@ A → SS | d              B → A[e]
       <h2>6. Simulacros Reales de Finales y Parciales (2019–2026) <span class="badge b-alta">CRONOMETRÁ 2 HS</span></h2>
       <p>Hacé al menos 2 de estos simulacros en papel (sin mirar apuntes) antes de decidir entre el 10/12 y el 17/12.</p>
 
+      <details open id="sim-dic-2026">
+        <summary><span>Simulacro 0 — Finales reales 09/12/2026 y 14/12/2026 (los más recientes)</span><span class="badge b-siosi">HACELO PRIMERO</span></summary>
+        <div class="details-body">
+          <p>Resolvelos en papel con 2 horas por final y recién después abrí las soluciones. Las soluciones las armé yo verificándolas contra el apunte: no son de la cátedra.</p>
+
+          <h3>Final 09/12/2026 — Práctica</h3>
+          <p><em>Para aprobar se requiere un mínimo de 5 puntos en cada una de las preguntas consistentes en problemas de diseño.</em></p>
+          <ol>
+            <li><strong>(10p)</strong> Dado el sistema de ecuaciones de un AFND con L(M) = Y, V = {0, 1}: a) dibujar el diagrama de estados del AFND; b) obtener la expresión regular mínima.
+              <pre class="formula">Y = 0V ∪ 1X     X = 0V ∪ 0X     V = 0S ∪ 1X ∪ 0W
+S = 1Z          Z = 1V ∪ 0W     W = λ</pre></li>
+            <li><strong>(10p)</strong> A partir del aceptor original del punto 1, obtener la GRLI equivalente.</li>
+            <li><strong>(10p)</strong> Obtener el APD propio equivalente a partir de la gramática:
+              <pre class="formula">Σ → A | λ      A → aAb | ab | bBa      B → abc | aBbc</pre></li>
+            <li><strong>(10p) Diseño.</strong> AEFD sobre V = {a, b, c} que acepte únicamente las cadenas que cumplan simultáneamente: contener <u>exactamente</u> dos apariciones de la subcadena ab en todo el string (pueden estar separadas o seguidas, como en abab) y contener una cantidad impar de símbolos c. Acepta: abcab, cabccab, ababc, cabcabc. Rechaza: ab, abc, abab, ababcab, cabcab.</li>
+            <li><strong>(10p) Diseño.</strong> Gramática del tipo más simple posible para L = { 0<sup>i</sup> (a ∪ b)<sup>k</sup> 1<sup>j</sup> / i ≥ 1, k no es múltiplo de 2, j ≥ i − 1 }. Indicar la clasificación y justificar por qué es la más simple.</li>
+          </ol>
+
+          <details><summary>Soluciones de la práctica del 09/12</summary><div class="details-body">
+            <p><strong>1.</strong> Estados Y (inicial), X, V, S, Z, W (final, porque W = λ). Cada término sX de la ecuación de un estado es una transición con s hacia X: Y→0 V, Y→1 X, X→0 V, X→0 X, V→0 S, V→1 X, V→0 W, S→1 Z, Z→1 V, Z→0 W. Es no determinístico porque X y V tienen dos salidas con 0.</p>
+            <p>Resolución por sustitución y regla de Arden (X = αX ∪ β ⇒ X = α*β):</p>
+            <pre class="formula">Z = 1V ∪ 0                      S = 1Z = 11V ∪ 10
+X = 0X ∪ 0V  ⇒  X = 0*0V = 0⁺V
+V = 0S ∪ 1X ∪ 0 = (011 ∪ 10⁺)V ∪ (010 ∪ 0)  ⇒  V = (011 ∪ 10⁺)*(0 ∪ 010)
+Y = 0V ∪ 1X = (0 ∪ 10⁺)V
+
+ER:  (0 ∪ 10⁺)(011 ∪ 10⁺)*(0 ∪ 010)</pre>
+            <p>Control: 00 (Y→V→W) y 100 (Y→X→V→W) son aceptados y la ER los genera.</p>
+            <p><strong>2.</strong> En la lineal por izquierda cada no terminal representa los strings que llevan del estado inicial a ese estado: por cada transición q →s q′ va la producción q′ → q s, y el inicial aporta λ. Tomando W (el final) como Σ y eliminando Y → λ, una solución es:</p>
+            <pre class="formula">Σ → V0 | Z0
+V → 0 | X0 | Z1
+X → 1 | X0 | V1
+S → V0
+Z → S1</pre>
+            <p><strong>3.</strong> Aplicar la Tabla 1 de UT IV (inicializar, expandir cada producción, matching por cada terminal, aceptar λ porque Σ → λ) y después pasar el APD a propio. Los pasos están en Teoría sí o sí → "Tabla 1 de UT IV" y "APDP".</p>
+            <p><strong>4.</strong> Es un producto de tres cosas que hay que recordar: cuántas ab llevo (0, 1, 2, o "más de 2", que es un estado trampa), si el último símbolo fue una a (para detectar la próxima ab) y la paridad de las c. Son 3 × 2 × 2 estados más la trampa. Final: exactamente 2 ab y c impar. Probalo con todos los ejemplos de acepta/rechaza del enunciado.</p>
+            <p><strong>5.</strong> Los 0 y los 1 están acoplados (j ≥ i − 1), así que no es regular: hace falta una gramática libre de contexto (tipo 2). Escribiendo 0<sup>i</sup> = 0 · 0<sup>i−1</sup> y 1<sup>j</sup> = 1<sup>i−1</sup> · 1<sup>m</sup>:</p>
+            <pre class="formula">Σ → 0S
+S → 0S1 | K                       (cada 0 extra con su 1)
+K → K1 | M                        (los 1 sobrantes, m ≥ 0)
+M → a | b | aaM | abM | baM | bbM (k impar)</pre>
+            <p>Genera 0·0<sup>n</sup> M 1<sup>m</sup> 1<sup>n</sup>: i = n + 1, j = n + m ≥ i − 1, |M| impar. Es tipo 2 y no tipo 3 porque una gramática regular no puede contar los 0 para garantizar al menos esa cantidad de 1.</p>
+          </div></details>
+
+          <h3>Final 09/12/2026 — Teoría</h3>
+          <ol>
+            <li><strong>(10p)</strong> Defina formalmente AEF con transiciones λ, y explique CON SUS PROPIAS PALABRAS cuál es la mayor utilidad de esta clase de aceptor.</li>
+            <li><strong>(10p)</strong> Defina formalmente y ejemplifique: derivación por izquierda; derivación por izquierda mínima.</li>
+            <li><strong>(6p)</strong> Dos definiciones de Gramática Bien Conformada que contienen UN error cada una; encontrarlo y corregirlo:
+              <div class="grid-2">
+                <pre class="formula">Σ → λ    Σ → A    A → α    A → a
+A ∈ N,  α ∈ (N ∪ T)*, |α| ≥ 1,  a ∈ T
+y cada producción es útil</pre>
+                <pre class="formula">Σ → λ    Σ → A    A → aα    A → Bβ
+A, B ∈ N,  α, β ∈ (N ∪ T)*,  a ∈ T
+y cada producción es útil</pre>
+              </div></li>
+            <li><strong>(6p)</strong> Complete las transformaciones elementales que permiten convertir una ER en un AEF: reemplazar el arco i →αβ j, el arco i →α∪β j y el arco i →α* j.</li>
+            <li><strong>(2p c/u)</strong> Multiple choice de 10 preguntas: están todas en <strong>5. Entrenador Final</strong>, filtro "Final 09/12/2026", con respuesta y explicación.</li>
+          </ol>
+          <details><summary>Soluciones de la teoría del 09/12</summary><div class="details-body">
+            <p><strong>1 y 2.</strong> Las definiciones completas están en Teoría sí o sí → "AEF, AEFD y AEF-λ" y → "Derivación por izquierda y ambigüedad". La utilidad del AEF-λ: permite armar el autómata por partes y pegarlas con transiciones λ sin leer nada, que es justamente lo que hace la conversión ER → AEF.</p>
+            <p><strong>3.</strong> Primera definición: el error es <code>|α| ≥ 1</code>, porque deja pasar A → B (no terminal solo, no generativa). Correcto: α ∈ (N ∪ T)* − N (apunte pág. 90); como A → a ya está aparte, equivale a pedir |α| ≥ 2. Segunda definición: falta <code>β ≠ λ</code> en A → Bβ, porque con β = λ queda otra vez A → B (apunte pág. 93).</p>
+            <p><strong>4.</strong> αβ: i →α k →β j con un estado nuevo k. α∪β: dos arcos en paralelo, i →α j e i →β j. α*: estado nuevo k con i →λ k, un lazo k →α k y k →λ j.</p>
+          </div></details>
+
+          <h3>Final 14/12/2026 — Práctica</h3>
+          <ol>
+            <li><strong>(10p)</strong> Dado un AEF (estados W, X, Y, Z en diagrama), convertirlo en una máquina con salida asociada a transición (diagrama y tabla) y luego minimizarla.</li>
+            <li><strong>(10p)</strong> Construir una GLC a partir del APDP:
+              <pre class="formula">1] Write (x, 2)     2] Write (x, 3)     3] Scan (a, 1) (b, 4)
+4] Read (x, 5)      5] Scan (b, 4)      I = {1}   F = {5}</pre></li>
+            <li><strong>(10p)</strong> Dada la gramática, evaluar si ω = abcbb ∈ L(G) usando el algoritmo CYK:
+              <pre class="formula">Σ → A      A → aBb | ab | aAb      B → bcBb | bcb</pre></li>
+            <li><strong>(10p) Diseño.</strong> Juguete de bolitas: se deja caer una bolita por A o B; los niveladores X1, X2 y X3 hacen que caiga a la derecha o a la izquierda, y cada vez que una bolita choca un nivelador éste cambia de estado, de modo que la siguiente tomará la dirección opuesta. Modelar el juguete con un AEF: una secuencia de bolitas es aceptada si la última sale por D.</li>
+            <li><strong>(10p) Diseño.</strong> Gramática del tipo más simple posible para L = { ω ∈ {a, b, c}* / ω tiene al menos una "ac" y cantidad impar de b }. Acepta: aababbaca, acacb. Rechaza: abc, aacc. (En la hoja figura también "bacb" como aceptada, pero está tachado a mano: tiene dos b, así que no cumple.)</li>
+          </ol>
+          <details><summary>Pistas y controles de la práctica del 14/12</summary><div class="details-body">
+            <p><strong>2.</strong> Para comprobar tu gramática: cada a apila dos x más, la primera b pasa a desapilar y cada b siguiente desapila una. Como la configuración final exige la pila vacía en el estado 5, el lenguaje reconocido es L = { a<sup>n</sup> b<sup>2n+2</sup> / n ≥ 0 }. Tu GLC tiene que generar exactamente eso.</p>
+            <p><strong>3.</strong> Primero hay que pasar la gramática a Forma Normal de Chomsky, porque CYK trabaja con GFN. El resultado es <strong>sí, abcbb ∈ L(G)</strong>: Σ ⇒ A ⇒ aBb ⇒ a·bcb·b. La tabla CYK tiene que llegar a Σ en la celda de longitud 5.</p>
+            <p><strong>4.</strong> El estado del AEF es la posición de los tres niveladores (2³ = 8 combinaciones, más el dato de por dónde salió la última bolita). La entrada es por dónde se tira cada bolita (A o B). Es un clásico de diseño de AEF: definí bien qué representa cada estado antes de dibujar.</p>
+            <p><strong>5.</strong> Es regular (tipo 3): alcanza con recordar si ya apareció "ac" (y si el último símbolo fue una a) y la paridad de las b. Diseñá primero el AEF de producto y después escribí la gramática lineal sin usar las reglas de construcción (es un problema de diseño).</p>
+          </div></details>
+
+          <h3>Final 14/12/2026 — Teoría (según un compañero)</h3>
+          <ul>
+            <li>Derivación por izquierda y derivación por izquierda mínima, formalmente y con ejemplos.</li>
+            <li>Máquinas similares y equivalentes, formalmente y con ejemplos.</li>
+            <li>Producciones inútiles, o en qué caso la eliminación de producciones λ hace perder la equivalencia fuerte (no quedó claro cuál de las dos).</li>
+            <li>Verdadero o falso de 4 puntos.</li>
+            <li>Multiple choice de 10 puntos.</li>
+          </ul>
+        </div>
+      </details>
+
+
       <details open>
         <summary><span>Simulacro 1 — Final Real 05/04/2023 (Práctica) + Final Real 04/04/2024 (Teoría)</span><span class="badge b-siosi">RECOMENDADO #1</span></summary>
         <div class="details-body">
@@ -4771,11 +4907,12 @@ A → SS | d              B → A[e]
 
       <div class="quiz-controls no-print" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-top:10px;">
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button class="pill-filter active" data-qcat="all">Todas (42)</button>
+          <button class="pill-filter active" data-qcat="all">Todas (53)</button>
           <button class="pill-filter" data-qcat="vf">Verdadero / Falso (10)</button>
           <button class="pill-filter" data-qcat="ut13">MC UT I–III (13)</button>
           <button class="pill-filter" data-qcat="ut4">MC y Errores UT IV (13)</button>
           <button class="pill-filter" data-qcat="ut5">Turing UT V (6)</button>
+          <button class="pill-filter" data-qcat="dic26">Final 09/12/2026 (11)</button>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
           <span style="font-size:13.5px;font-weight:700;" id="quiz-live-badge">Puntaje: 0 / 0</span>
@@ -4970,7 +5107,18 @@ A → SS | d              B → A[e]
     { cat:'ut5', tag:'UT V · Cuestionario MT 2012–2024', q:'La configuración inicial de una MT para un string de entrada ω es:', opts:['(q_0, Δω) con cabezal en Δ','(q_0, ΔωΔ) con cabezal al final','(q_0, ω) sin blanco inicial'], ans:0, exp:'En John Martin, la configuración inicial es (q_0, Δω) con el cabezal apuntando al blanco Δ inicial.' },
     { cat:'ut5', tag:'UT V · Cuestionario MT 2012–2024', q:'Si una Máquina de Turing NO se detiene para un string de entrada ω:', opts:['El string no es aceptado','El string es aceptado si pasó por q_0','El string se acepta al infinito'], ans:0, exp:'Si no se detiene (bucle infinito), nunca alcanza h_a → el string NO es aceptado.' },
     { cat:'ut5', tag:'UT V · Cuestionario MT 2012–2024', q:'Si una MT tiene el cabezal en el extremo izquierdo de la cinta e intenta ejecutar una transición con movimiento L (izquierda):', opts:['No sucede nada y queda en el mismo lugar','La máquina rechaza el string de entrada (pasa a h_r)','La máquina pasa al estado de aceptación h_a'], ans:1, exp:'Intentar mover la cabeza más allá del extremo izquierdo hace que la MT se cuelgue/rechace el string (pasa a h_r).' },
-    { cat:'ut5', tag:'UT V · Cuestionario MT 2012–2024', q:'Si una MT está en la configuración (q, aab<u>a</u>Δa) y aplica δ(q, a) = (r, Δ, L), ¿a qué configuración pasa?', opts:['(r, aa<u>b</u>ΔΔa)','(r, aab<u>Δ</u>Δa)','(r, aa<u>a</u>ΔΔa)'], ans:0, exp:'Sobrescribe la "a" subrayada con Δ (queda aabΔΔa) y mueve el cabezal una posición a la izquierda (L), quedando apuntando a la "b": (r, aa<u>b</u>ΔΔa).' }
+    { cat:'ut5', tag:'UT V · Cuestionario MT 2012–2024', q:'Si una MT está en la configuración (q, aab<u>a</u>Δa) y aplica δ(q, a) = (r, Δ, L), ¿a qué configuración pasa?', opts:['(r, aa<u>b</u>ΔΔa)','(r, aab<u>Δ</u>Δa)','(r, aa<u>a</u>ΔΔa)'], ans:0, exp:'Sobrescribe la "a" subrayada con Δ (queda aabΔΔa) y mueve el cabezal una posición a la izquierda (L), quedando apuntando a la "b": (r, aa<u>b</u>ΔΔa).' },
+    { cat:'dic26', tag:'UT II · Final 09/12/2026', q:'El conjunto de frases de tipo A se indica como:', opts:['L(G, A) = { ω ∈ A* / Σ ⇒* ω }','L(G, A) = { ω ∈ T* / A ⇒* ω }','L(G, A) = { ω ∈ T* / Σ ⇒* A }'], ans:1, exp:'Apunte pág. 17: L(G, A) = { ω ∈ T* / A ⇒* ω }, los strings de terminales que se derivan desde A. Si A es derivable desde Σ, L(G, A) ⊆ L(G), pero no al revés.' },
+    { cat:'dic26', tag:'UT III · Final 09/12/2026', q:'Cuál de las siguientes definiciones NO corresponde a la función de transición de estados:', opts:['q(t+1) = f( q(t), s(t+1) ), t ≥ 0','q(t+1) = f( q(t−1), s(t) ), t &gt; 0','q(t) = f( q(t−1), s(t) ), t &gt; 0'], ans:1, exp:'El apunte (pág. 24) da q(t+1) = f( q(t), s(t+1) ), t ≥ 0. La opción c es la misma fórmula corrida un instante. La b está desfasada: combina el estado de dos instantes antes con el estímulo actual.' },
+    { cat:'dic26', tag:'UT III · Final 09/12/2026 (igual que dic-2012)', q:'Cuál de las siguientes NO es una condición del Teorema de equivalencia de estados:', opts:['∀ s ∈ S, f(q<sub>a</sub>, s) ∼ f(q<sub>b</sub>, s)','∀ s ∈ S, f(q<sub>a</sub>, s) = f(q<sub>b</sub>, s)','∀ s ∈ S, g(q<sub>a</sub>, s) = g(q<sub>b</sub>, s)'], ans:1, exp:'El teorema pide la misma salida (g igual) y sucesores EQUIVALENTES (∼), no iguales. Exigir f(q<sub>a</sub>, s) = f(q<sub>b</sub>, s) es más fuerte de lo necesario.' },
+    { cat:'dic26', tag:'UT III · Final 09/12/2026', q:'Si NO ∃ ω ∈ S*, |ω| = k / las respuestas de M<sub>a</sub> = (Q, S, R, f, g, q<sub>a</sub>) y M<sub>b</sub> = (Q, S, R, f, g, q<sub>b</sub>) a ω difieren al menos en un símbolo, luego los estados q<sub>a</sub> y q<sub>b</sub> son:', opts:['k-distinguibles','k-equivalentes','equivalentes'], ans:1, exp:'Si existiera un string de longitud k que los distinga serían k-distinguibles; como no existe, son k-equivalentes. Para ser equivalentes no tendría que distinguirlos ningún string de ninguna longitud.' },
+    { cat:'dic26', tag:'UT III · Final 09/12/2026', q:'Cuál de las siguientes definiciones es CORRECTA en relación a la conversión de un AEF a AEFD:', opts:['Q<sub>d</sub> = { X[φs] / q″ →<sup>s</sup> q′ para algún q″ ∈ X[φ] }','I<sub>d</sub> = { X[ω] }','F<sub>d</sub> = { X ∈ Q<sub>d</sub> / X ∩ F<sub>n</sub> ≠ ∅ }'], ans:2, exp:'F<sub>d</sub> son los subconjuntos que contienen al menos un final del AEF original. La a mezcla la definición de X[φs] con la de Q<sub>d</sub> (que es { X[ω] / ω ∈ S* }), y el inicial correcto es X[λ], no X[ω].' },
+    { cat:'dic26', tag:'UT IV · Final 09/12/2026', q:'Indique cuál de las siguientes afirmaciones es CORRECTA en relación a las formas posibles de un traverse:', opts:['(q, φ, σ) →<sup>W</sup> (p, φθ, σu) ⇒<sup>T</sup> (p′, φθ, σu) →<sup>R</sup> (q′, φθ, σ)','(q, φ, σ) ⇒<sup>T</sup> (q″, φθ, σu) →<sup>S</sup> (q′, φθ, σ)','(q, φ, σ) ⇒<sup>T</sup> (q″, φψ, σ) →<sup>W</sup> (p, φψ, σu) ⇒<sup>T</sup> (p′, φψθ, σu) →<sup>R</sup> (q′, φψθ, σ)'], ans:2, exp:'La c es exactamente la forma 3 de la Proposición 6. En la a el write ya aparece leyendo θ (un write no consume entrada: debería quedar (p, φ, σu)). En la b la pila no vuelve a σ en el traverse interno y el scan no lee ningún símbolo.' },
+    { cat:'dic26', tag:'UT IV · Final 09/12/2026', q:'Cuál de las siguientes definiciones es CORRECTA en relación a la eliminación de producciones no generativas:', opts:['P′ = { A → B ∨ B → A ; A, B ∈ N }','I = { A ∈ Q / B → φAψ ∈ P con φψ ≠ λ }','F = { A ∈ Q / A → β ∈ P con β ∉ N }'], ans:2, exp:'F son los no terminales que tienen al menos una producción generativa. La b es la trampa clásica: le falta la condición Σ → A ∈ P (lo correcto es I = { A ∈ Q / Σ → A ∈ P ∨ B → φAψ ∈ P con φψ ≠ λ }).' },
+    { cat:'dic26', tag:'UT V · Final 09/12/2026', q:'En una MT la función de transición δ está definida de la siguiente manera:', opts:['Q × (Γ ∪ {Δ}) → (Q ∪ {h<sub>a</sub>, h<sub>r</sub>}) × (Γ ∪ {Δ}) × {R, L, S}','Q × (Γ ∪ {Δ}) → Q × (Γ ∪ {Δ}) × {R, L, S}','Q × (Γ ∪ {Δ}) → (Q ∪ {h<sub>a</sub>, h<sub>r</sub>}) × Γ × {R, L, S}'], ans:0, exp:'La máquina puede ir a un estado de Q o a los de parada h<sub>a</sub>/h<sub>r</sub> (que no están en Q), puede escribir cualquier símbolo de Γ o el blanco Δ, y moverse R, L o quedarse (S).' },
+    { cat:'dic26', tag:'UT V · Final 09/12/2026', q:'Si una Máquina de Turing está en la configuración (q, aab<u>a</u>Δa) y δ(q, a) = (r, Δ, R):', opts:['La máquina pasa a la configuración (r, aabΔ<u>Δ</u>a)','La máquina pasa a la configuración (r, aaba<u>Δ</u>a)','La máquina pasa a la configuración (q, aabΔ<u>Δ</u>a)'], ans:0, exp:'Escribe Δ sobre la a subrayada, se mueve a la derecha (queda sobre el Δ que ya estaba) y cambia al estado r.' },
+    { cat:'dic26', tag:'UT IV · Final 09/12/2026 · Encontrá el error', q:'"Una GLC G = (N, T, P, Σ) es bien conformada si cada producción tiene una de las formas Σ → λ, Σ → A, A → α, A → a, con A ∈ N, α ∈ (N ∪ T)*, |α| ≥ 1, a ∈ T, y cada producción es útil." ¿Cuál es el error?', opts:['|α| ≥ 1: debería ser α ∈ (N ∪ T)* − N (equivale a |α| ≥ 2, porque A → a ya está aparte)','Σ → A no está permitida en una GBC','Debería decir a ∈ N'], ans:0, exp:'Con |α| ≥ 1 se cuela A → B (un no terminal solo), que es no generativa. El apunte (pág. 90) pide α ∈ (N ∪ T)* − N.' },
+    { cat:'dic26', tag:'UT IV · Final 09/12/2026 · Encontrá el error', q:'"Una GLC G = (N, T, P, Σ) es bien conformada si cada producción tiene una de las formas Σ → λ, Σ → A, A → aα, A → Bβ, con A, B ∈ N, α, β ∈ (N ∪ T)*, a ∈ T, y cada producción es útil." ¿Cuál es el error?', opts:['Falta β ≠ λ en A → Bβ','A → aα debería ser A → αa','Σ → λ no está permitida'], ans:0, exp:'Si β = λ queda A → B, no generativa. El apunte (pág. 93) escribe esta forma con α, β ∈ (N ∪ T)*, β ≠ λ.' },
   ];
 
   const quizContainer = document.getElementById('quiz-container');
@@ -5041,9 +5189,9 @@ A → SS | d              B → A[e]
     updateQuizScore();
   }
 
-  document.querySelectorAll('.pill-filter').forEach(p => {
+  document.querySelectorAll('.pill-filter[data-qcat]').forEach(p => {
     p.addEventListener('click', () => {
-      document.querySelectorAll('.pill-filter').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.pill-filter[data-qcat]').forEach(x => x.classList.remove('active'));
       p.classList.add('active');
       quizState.filter = p.dataset.qcat;
       /* ===== PRINT: OPEN ALL DETAILS AUTOMATICALLY ===== */
